@@ -160,9 +160,9 @@
               <p class="slide-lead"><span class="peach">Novedades clave de Java 26 (marzo 2026)</span>:</p>
               <ul class="feature-list feature-list--dense feature-list--compact">
                 <li><span class="accent">JEP 512 (estable 25/26):</span> Archivos compactos con <code>void main()</code> e <code>IO.println()</code> sin boilerplate.</li>
-                <li><span class="accent">JEP 504 y 500:</span> Se elimina <code>java.applet</code> y se refuerza el encapsulamiento de campos <code>final</code>.</li>
+                <li><span class="accent">JEP 504 y 500:</span> Se elimina <code>java.applet</code> y la JVM advierte cuando se modifica un campo <code>final</code> mediante reflexión ("final significa final").</li>
                 <li><span class="accent">JEP 516, 522 y 517:</span> Caché AOT con cualquier GC (incluido ZGC), mejoras en G1 y <strong>HTTP/3</strong> nativo.</li>
-                <li><span class="accent">Ejecución directa:</span> En terminal puedes correr <code>java Archivo.java</code> sin compilar antes con <code>javac</code>.</li>
+                <li><span class="accent">Recordatorio (desde Java 11):</span> En terminal puedes correr <code>java Archivo.java</code> sin compilar antes con <code>javac</code>.</li>
               </ul>
             </div>
           </div>
@@ -272,10 +272,10 @@ public class HolaJava26 {
 &lt;/properties&gt;
 
 &lt;dependencies&gt;
-    &lt;!-- Starter Web: API REST + Tomcat embebido --&gt;
+    &lt;!-- Starter Web MVC (Spring Boot 4): API REST + Tomcat embebido --&gt;
     &lt;dependency&gt;
         &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+        &lt;artifactId&gt;spring-boot-starter-webmvc&lt;/artifactId&gt;
     &lt;/dependency&gt;
     &lt;!-- Starter Test: JUnit 5 y Mockito --&gt;
     &lt;dependency&gt;
@@ -290,11 +290,12 @@ public class HolaJava26 {
                 <span class="code-card__file">build.gradle</span>
                 <span class="code-card__tag">Gradle · DSL conciso</span>
               </div>
-              <pre><code class="language-groovy">// Plugins de Java y Spring Boot
+              <pre><code class="language-groovy">// Plugins de Java y Spring Boot (Gradle exige versiones EXACTAS;
+// usa las que genere start.spring.io; Spring Boot 4.x soporta Java 26)
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.4.x'
-    id 'io.spring.dependency-management' version '1.1.x'
+    id 'org.springframework.boot' version '4.1.0'
+    id 'io.spring.dependency-management' version '1.1.7'
 }
 
 // Fija la versión del compilador a Java 26
@@ -309,7 +310,7 @@ repositories { mavenCentral() } // repositorio oficial
 dependencies {
     // Mismas librerías de forma concisa por starter
     implementation(
-        'org.springframework.boot:spring-boot-starter-web')
+        'org.springframework.boot:spring-boot-starter-webmvc')
     testImplementation(
         'org.springframework.boot:spring-boot-starter-test')
 }</code></pre>
@@ -770,11 +771,12 @@ public class Comparacion {
               <text x="452" y="72" fill="#f47a66" font-size="13" font-family="JetBrains Mono, monospace">- titular : String</text>
               <text x="452" y="92" fill="#f47a66" font-size="13" font-family="JetBrains Mono, monospace">- saldo : double</text>
               <line x1="438" y1="104" x2="826" y2="104" stroke="#00dbc2" stroke-width="1.5"></line>
-              <text x="452" y="126" fill="#ffbc7d" font-size="12" font-family="JetBrains Mono, monospace">&lt;&lt;constructor&gt;&gt;</text>
-              <text x="452" y="147" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ Cuenta(titular:String, saldoIni:double)</text>
-              <text x="452" y="172" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ abonar(monto : double) : void</text>
-              <text x="452" y="196" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ retirar(monto : double) : boolean</text>
-              <text x="452" y="220" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ obtenerSaldo() : double</text>
+              <text x="452" y="122" fill="#ffbc7d" font-size="12" font-family="JetBrains Mono, monospace">&lt;&lt;constructor&gt;&gt;</text>
+              <text x="452" y="141" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ Cuenta(titular:String, saldoIni:double)</text>
+              <text x="452" y="162" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ abonar(monto : double) : void</text>
+              <text x="452" y="182" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ retirar(monto : double) : boolean</text>
+              <text x="452" y="202" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ obtenerTitular() : String</text>
+              <text x="452" y="222" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ obtenerSaldo() : double</text>
             </svg>
           </div>
           <p class="muted-note">Archivo ejecutable en IntelliJ: <code>ejemplos-java/src/cap03_clases_objetos/PruebaCap03.java</code></p>
@@ -904,28 +906,38 @@ public class Comparacion {
               <span class="code-card__tag">Cap. 3 · Sec. 3.8</span>
             </div>
             <pre><code class="language-java">public class Cuenta {
-    private double saldo; // almacena números decimales de doble precisión (64 bits)
+    private String titular; // nombre del dueño de la cuenta
+    private double saldo;   // números decimales de doble precisión (64 bits)
 
     // Constructor con validación: protege la integridad del objeto desde que nace.
-    public Cuenta(double saldoInicial) {
+    public Cuenta(String titular, double saldoInicial) {
+        this.titular = titular;
         // Solo aceptamos saldos mayores que 0.0; si es negativo, saldo queda en 0.0 (por defecto)
         if (saldoInicial &gt; 0.0) {
-            saldo = saldoInicial;
+            this.saldo = saldoInicial;
         }
     }
 
-    // Método para abonar (sumar) un monto al saldo actual
+    // Abona (suma) un monto positivo al saldo actual
     public void abonar(double monto) {
-        // Buena práctica defensiva: validar que el depósito sea positivo
         if (monto &gt; 0.0) {
-            saldo = saldo + monto;
+            saldo += monto; // equivale a: saldo = saldo + monto
         }
     }
 
-    // Devuelve el saldo actual para mostrarlo con printf("$%.2f", cuenta.obtenerSaldo())
-    public double obtenerSaldo() {
-        return saldo;
+    // Retira solo si el monto es positivo y hay fondos suficientes
+    public boolean retirar(double monto) {
+        if (monto &gt; 0.0 &amp;&amp; monto &lt;= saldo) {
+            saldo -= monto;
+            return true;
+        }
+        return false; // operación rechazada sin corromper el saldo
     }
+
+    public String obtenerTitular() { return titular; }
+
+    // Se muestra con printf("$%.2f", cuenta.obtenerSaldo())
+    public double obtenerSaldo() { return saldo; }
 }</code></pre>
           </div>
         </section>
@@ -1224,7 +1236,7 @@ public class AnalisisExamen {
                     <tr><th>Tipo</th><th>Tamaño</th><th>Uso / Rango</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td><code>boolean</code></td><td>1 bit*</td><td><code>true</code> o <code>false</code></td></tr>
+                    <tr><td><code>boolean</code></td><td>No definido</td><td><code>true</code> o <code>false</code> (el tamaño depende de la JVM)</td></tr>
                     <tr><td><code>byte</code></td><td>8 bits</td><td>-128 a 127</td></tr>
                     <tr><td><code>char</code></td><td>16 bits</td><td>Carácter Unicode (<code>0</code> a <code>65535</code>)</td></tr>
                     <tr><td><code>short</code></td><td>16 bits</td><td>-32,768 a 32,767</td></tr>
@@ -1298,7 +1310,7 @@ public class AnalisisExamen {
           <p class="slide-lead">Fórmula: <code>a = p (1 + r)ⁿ</code> · capital <code>p = $1,000.00</code>, tasa <code>r = 5%</code> durante <code>10</code> años.</p>
           <div class="code-card code-card--compact">
             <div class="code-card__bar">
-              <span class="code-card__file">cap05_control_parte2/ControlParte2.java</span>
+              <span class="code-card__file">Interes.java</span>
               <span class="code-card__tag">Cap. 5 · Sec. 5.4</span>
             </div>
             <pre><code class="language-java">public class Interes {
@@ -1319,7 +1331,7 @@ public class AnalisisExamen {
     }
 }</code></pre>
           </div>
-          <div class="console-out"><span class="console-out__label">SALIDA:</span>Año 1: $1,050.00  ·  Año 2: $1,102.50  ·  ...  ·  Año 10: $1,628.89</div>
+          <div class="console-out"><span class="console-out__label">SALIDA (resumida):</span>Año   Monto en depósito  |     1   1,050.00  |     2   1,102.50  |  ...  |    10   1,628.89</div>
         </section>
 
         <section>
@@ -1409,7 +1421,7 @@ public class AnalisisExamen {
 
         <section>
           <h3>Switch Moderno con Flecha (-&gt;) en Java 26</h3>
-          <p class="slide-lead">Desde Java 14–26 el <code>switch</code> puede usarse como <strong>expresión que devuelve un valor</strong>, elimina el <code>break</code> obligatorio y evita el <em>fall-through</em> accidental.</p>
+          <p class="slide-lead">Desde Java 14 el <code>switch</code> puede usarse como <strong>expresión que devuelve un valor</strong>, elimina el <code>break</code> obligatorio y evita el <em>fall-through</em> accidental.</p>
           <div class="split-grid split-grid--code">
             <div class="code-card code-card--compact">
               <div class="code-card__bar">
@@ -2315,7 +2327,7 @@ public class EmpleadoStatic {
 
     public EmpleadoStatic(String nombre) {
         this.nombre = nombre;
-        ++cuenta; // incrementa el contador global de objetos vivos
+        ++cuenta; // incrementa el contador de objetos creados
     }
 
     // Método static: se invoca como EmpleadoStatic.obtenerCuenta()
@@ -2354,7 +2366,7 @@ public class EmpleadoStatic {
                 <span class="code-card__file">IncrementoFinal.java</span>
                 <span class="code-card__tag">Fig. 8.15 · Principio de menor privilegio</span>
               </div>
-              <pre><code class="language-java">// Declara el paquete (DEBE ser la primera línea ejecutable)
+              <pre><code class="language-java">// Declara el paquete (DEBE ser la primera instrucción del archivo; solo admite comentarios antes)
 package com.deitel.cap08;
 
 public class IncrementoFinal {
@@ -2375,7 +2387,7 @@ public class IncrementoFinal {
 }</code></pre>
             </div>
             <div>
-              <p class="slide-lead"><span class="accent">Modificadores de acceso vistos hasta el Cap. 8</span>:</p>
+              <p class="slide-lead"><span class="accent">Modificadores de acceso</span> (<code>protected</code> se estudia en el Cap. 9):</p>
               <div class="table-wrap">
                 <table class="table--dense">
                   <thead>
@@ -2383,6 +2395,7 @@ public class IncrementoFinal {
                   </thead>
                   <tbody>
                     <tr><td><code>public</code></td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+                    <tr><td><code>protected</code></td><td>Sí</td><td>Sí</td><td>Solo subclases</td></tr>
                     <tr><td><em>(sin modificador)</em><br><small>acceso de paquete</small></td><td>Sí</td><td>Sí</td><td>No</td></tr>
                     <tr><td><code>private</code></td><td>Sí</td><td>No</td><td>No</td></tr>
                   </tbody>
@@ -2529,8 +2542,9 @@ public class EmpleadoBaseMasComision extends EmpleadoPorComision {
 
     public EmpleadoBaseMasComision(String nombre, String apellido, String nss,
                                    double ventas, double tarifa, double salario) {
-        // REGLA OBLIGATORIA: la llamada a super(...) DEBE ser la PRIMERA instrucción
-        // del constructor de la subclase para inicializar la parte heredada.
+        // super(...) inicializa la parte heredada. Hasta Java 24 debía ser la PRIMERA
+        // instrucción; desde Java 25 (JEP 513) puede ir precedida de validaciones,
+        // pero ninguna instrucción anterior puede usar 'this' ni los campos del objeto.
         super(nombre, apellido, nss, ventas, tarifa);
         establecerSalarioBase(salario);
     }
@@ -2586,7 +2600,7 @@ public class EmpleadoBaseMasComision extends EmpleadoPorComision {
                     <tr><td><code>equals(Object o)</code></td><td>Compara contenido (por defecto compara referencias <code>==</code>)</td></tr>
                     <tr><td><code>hashCode()</code></td><td>Entero hash usado en <code>HashMap</code> / <code>HashSet</code></td></tr>
                     <tr><td><code>getClass()</code></td><td>Devuelve metadatos de la clase real en ejecución</td></tr>
-                    <tr><td><code>clone()</code></td><td>Crea una copia campo a campo del objeto</td></tr>
+                    <tr><td><code>clone()</code></td><td>Copia campo a campo (<code>protected</code>; requiere <code>implements Cloneable</code> o lanza <code>CloneNotSupportedException</code>)</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -2707,14 +2721,16 @@ public class EmpleadoBaseMasComision extends EmpleadoPorComision {
         </section>
 
         <section>
-          <h3>Superclase Abstracta Empleado y Subclases (Figs. 10.4–10.6)</h3>
+          <h3>Superclase Abstracta Empleado y Subclases (Figs. 10.4–10.6 y 10.13)</h3>
           <div class="code-card code-card--tall">
             <div class="code-card__bar">
               <span class="code-card__file">Empleado.java · EmpleadoAsalariado.java · EmpleadoPorHoras.java</span>
-              <span class="code-card__tag">Cap. 10 · Sec. 10.5</span>
+              <span class="code-card__tag">Cap. 10 · Sec. 10.5 y 10.7</span>
             </div>
-            <pre><code class="language-java">// Clase ABSTRACTA: define atributos y lógica común, pero NO se puede instanciar con 'new'
-public abstract class Empleado {
+            <pre><code class="language-java">// Clase ABSTRACTA: define atributos y lógica común, pero NO se puede instanciar con 'new'.
+// Implementa PorPagar (Fig. 10.13) SIN dar cuerpo a obtenerMontoPago():
+// por eso sigue siendo abstracta y obliga a TODA subclase concreta a implementarlo.
+public abstract class Empleado implements PorPagar {
     private String primerNombre, apellidoPaterno, numeroSeguroSocial;
 
     public Empleado(String nombre, String apellido, String nss) {
@@ -2723,8 +2739,8 @@ public abstract class Empleado {
         this.numeroSeguroSocial = nss;
     }
 
-    // Método ABSTRACTO (sin cuerpo { }): obliga a TODA subclase concreta a implementarlo
-    public abstract double ingresos();
+    // Heredado de PorPagar como método abstracto: double obtenerMontoPago();
+    // (en la Fig. 10.4 de Deitel este método se llamaba ingresos())
 
     @Override
     public String toString() {
@@ -2741,7 +2757,7 @@ class EmpleadoAsalariado extends Empleado {
     }
 
     @Override // Implementación concreta obligatoria del contrato abstracto
-    public double ingresos() { return salarioSemanal; }
+    public double obtenerMontoPago() { return salarioSemanal; }
 }
 
 class EmpleadoPorHoras extends Empleado {
@@ -2754,7 +2770,7 @@ class EmpleadoPorHoras extends Empleado {
     }
 
     @Override // Pago regular hasta 40 h; horas extra se pagan a 1.5x
-    public double ingresos() {
+    public double obtenerMontoPago() {
         return (horas &lt;= 40) ? sueldo * horas : 40 * sueldo + (horas - 40) * sueldo * 1.5;
     }
 }</code></pre>
@@ -2789,12 +2805,13 @@ class EmpleadoPorHoras extends Empleado {
                 System.out.printf("Nuevo salario base (+10%%): $%,.2f%n", emp.obtenerSalarioBase());
             }
 
-            // Enlace dinámico: Java ejecuta el ingresos() de la clase real de cada elemento
-            System.out.printf("Ingresos: $%,.2f%n%n", empleadoActual.ingresos());
+            // Enlace dinámico: Java ejecuta el obtenerMontoPago() de la clase real de cada elemento
+            System.out.printf("Pago: $%,.2f%n%n", empleadoActual.obtenerMontoPago());
         }
     }
 }</code></pre>
           </div>
+          <p class="muted-note">Versión ejecutable en IntelliJ (con <code>PorPagar[]</code> y <code>instanceof</code> con patrón): <code>ejemplos-java/src/cap10_polimorfismo/SistemaNominaPolimorfico.java</code></p>
           <p class="muted-note"><span class="peach">Métodos y clases <code>final</code> (Sec. 10.6):</span> Un método <code>final</code> <strong>no</strong> puede sobrescribirse; una clase <code>final</code> (como <code>String</code> o <code>Math</code>) <strong>no</strong> puede extenderse.</p>
         </section>
 
@@ -2805,7 +2822,8 @@ class EmpleadoPorHoras extends Empleado {
               <span class="code-card__file">PorPagar.java &amp; Factura.java</span>
               <span class="code-card__tag">Cap. 10 · Sec. 10.7</span>
             </div>
-            <pre><code class="language-java">// INTERFAZ: todos sus métodos son implícitamente 'public abstract'
+            <pre><code class="language-java">// INTERFAZ: sus métodos SIN cuerpo son implícitamente 'public abstract'
+// (desde Java 8 también admite métodos 'default' y 'static'; desde Java 9, 'private')
 // y sus campos (si tiene) son implícitamente 'public static final'.
 public interface PorPagar {
     double obtenerMontoPago(); // contrato puro: sin implementación
@@ -2831,7 +2849,8 @@ public class Factura implements PorPagar {
     }
 }
 
-// Un mismo arreglo PorPagar[] puede mezclar Facturas y Empleados sin importar su jerarquía:
+// Como Empleado implements PorPagar, un mismo arreglo PorPagar[] puede mezclar
+// Facturas y Empleados sin importar su jerarquía:
 // PorPagar[] cuentas = { new Factura("01234", "Asiento", 2, 375.0),
 //                        new EmpleadoAsalariado("Ana", "Gómez", "111", 800.0) };
 // for (PorPagar item : cuentas) System.out.println(item.obtenerMontoPago());</code></pre>
@@ -2895,7 +2914,7 @@ public class Factura implements PorPagar {
               <tbody>
                 <tr><td>Relación conceptual</td><td><strong>"Es un"</strong> (jerarquía estrecha: <code>Empleado</code>)</td><td><strong>"Puede hacer / contrato"</strong> (clases dispares: <code>PorPagar</code>)</td></tr>
                 <tr><td>Herencia múltiple</td><td>Una clase solo extiende <strong>1</strong> superclase</td><td>Una clase puede implementar <strong>múltiples</strong> interfaces</td></tr>
-                <tr><td>Atributos y constructores</td><td>Sí tiene campos de instancia y constructores</td><td>Sin constructores; campos son <code>public static final</code></td></tr>
+                <tr><td>Atributos y constructores</td><td>Sí tiene campos de instancia y constructores</td><td>Sin constructores ni campos de instancia; campos son <code>public static final</code>. Admite métodos <code>default</code>, <code>static</code> y <code>private</code> (Java 8/9+)</td></tr>
                 <tr><td>Interfaces comunes de la API</td><td colspan="2"><code>Comparable</code> (orden natural) · <code>Serializable</code> (guardar objetos) · <code>Runnable</code> (hilos) · <code>ActionListener</code> (eventos GUI)</td></tr>
               </tbody>
             </table>
@@ -2933,7 +2952,7 @@ public class Factura implements PorPagar {
                 <span class="code-card__file">Estilo Imperativo (clásico)</span>
                 <span class="code-card__tag">Bucles y variables mutables</span>
               </div>
-              <pre><code class="language-java">// Suma salarios mayores o iguales a $2,500
+              <pre><code class="language-java">// Suma salarios &gt;= $2,500 aplicando un bono del 10%
 double total = 0.0; // estado mutable
 for (EmpleadoRecord e : equipo) {
     if (e.salario() &gt;= 2500.0) {
@@ -3074,8 +3093,8 @@ List&lt;List&lt;String&gt;&gt; lotes = equipo.stream()
 public sealed interface Pago
     permits PagoFactura, PagoNomina {}
 
-// 'record' genera constructor, getters, equals, hashCode
-// y toString inmutables automáticamente:
+// 'record' genera campos private final, constructor, métodos de
+// acceso (cod(), cant()... no getCod()), equals, hashCode y toString:
 public record PagoFactura(String cod, int cant, double precio)
     implements Pago {}
 public record PagoNomina(String emp, double base, double bono)
@@ -3083,10 +3102,11 @@ public record PagoNomina(String emp, double base, double bono)
 
 // Pattern Matching + desestructuración en switch (Java 21–26):
 // ¡NO necesita default porque la jerarquía es sellada!
+// '_' (Java 22+) ignora los componentes que no se usan.
 double calcular(Pago p) {
     return switch (p) {
-        case PagoFactura(var c, var cant, var pr) -&gt; cant * pr;
-        case PagoNomina(var e, var base, var bn)  -&gt; base + bn;
+        case PagoFactura(_, var cant, var pr) -&gt; cant * pr;
+        case PagoNomina(_, var base, var bn)  -&gt; base + bn;
     };
 }</code></pre>
             </div>

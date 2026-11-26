@@ -14,7 +14,7 @@
     { h: 9, num: '09', title: 'POO: Herencia y UML', sub: 'extends, protected vs private, super, UML y Object' },
     { h: 10, num: '10', title: 'POO: Polimorfismo e Interfaces', sub: 'abstract, nómina, instanceof, PorPagar y Lab' },
     { h: 11, num: '11', title: 'Programación Funcional (Java 26)', sub: 'Lambdas, Streams, Optional, record, sealed y Lab' },
-    { h: 12, num: 'FIN', title: 'Proyecto IntelliJ y Cierre', sub: 'Mapa de archivos ejemplos-java/ y práctica' }
+    { h: 12, num: 'FIN', title: 'Proyecto IntelliJ y Cierre', sub: 'Abrir ejemplos-java/ en IntelliJ y practicar' }
   ];
 
   // ===== 1. Reveal.js Initialization (matching reference responsive config) =====
@@ -213,40 +213,40 @@
   });
 
   // ===== 4. Interactive Lab #1 (Cap. 6): Call Stack & Random Dice Lab =====
+  // Traza de BuscadorMaximo (Fig. 6.3): buscador.maximo(4, 9.5, 7.2)
   const stackSteps = [
     {
       frames: [
-        { fn: 'main(String[] args)', vars: 'a=4, b=9, c=7' }
+        { fn: 'main(String[] args)', vars: 'buscador = new BuscadorMaximo()' }
       ],
       msg: '1. La JVM crea el registro de activación de main() en el fondo de la pila.'
     },
     {
       frames: [
-        { fn: 'main(String[] args)', vars: 'a=4, b=9, c=7' },
-        { fn: 'maximo(4.0, 9.0, 7.0)', vars: 'x=4.0, y=9.0, z=7.0, valorMax=4.0' }
+        { fn: 'main(String[] args)', vars: 'buscador, resultado = ?' },
+        { fn: 'maximo(4.0, 9.5, 7.2)', vars: 'x=4.0, y=9.5, z=7.2, valorMaximo=4.0' }
       ],
-      msg: '2. main() invoca maximo(a, b, c): se apila (PUSH) un nuevo registro con copias de los argumentos.'
+      msg: '2. main() invoca buscador.maximo(4, 9.5, 7.2): se apila (PUSH) un nuevo registro con copias de los argumentos (el int 4 se promueve a 4.0).'
     },
     {
       frames: [
-        { fn: 'main(String[] args)', vars: 'a=4, b=9, c=7' },
-        { fn: 'maximo(4.0, 9.0, 7.0)', vars: 'valorMax=9.0 → invoca Math.max(9.0, 7.0)' },
-        { fn: 'Math.max(9.0, 7.0)', vars: 'retorna 9.0' }
+        { fn: 'main(String[] args)', vars: 'buscador, resultado = ?' },
+        { fn: 'maximo(4.0, 9.5, 7.2)', vars: 'y > valorMaximo → valorMaximo=9.5 · z > 9.5? no → return 9.5' }
       ],
-      msg: '3. maximo() llama a Math.max(): entra en el tope de la pila (LIFO: último en entrar, primero en salir).'
+      msg: '3. maximo() evalúa sus if en el tope de la pila (LIFO: último en entrar, primero en salir).'
     },
     {
       frames: [
-        { fn: 'main(String[] args)', vars: 'a=4, b=9, c=7' },
-        { fn: 'maximo(4.0, 9.0, 7.0)', vars: 'valorMax=9.0 → return 9.0' }
+        { fn: 'main(String[] args)', vars: 'resultado = 9.5' }
       ],
-      msg: '4. Math.max() termina (POP) y devuelve 9.0 a maximo(). Sus variables locales desaparecen.'
+      msg: '4. maximo() termina (POP) y devuelve 9.5 a main(). Sus variables locales (x, y, z, valorMaximo) desaparecen.'
     },
     {
       frames: [
-        { fn: 'main(String[] args)', vars: 'resultado = 9.0 (imprime en consola)' }
+        { fn: 'main(String[] args)', vars: 'resultado = 9.5' },
+        { fn: 'System.out.printf(...)', vars: '"El máximo es: %.2f%n", 9.5' }
       ],
-      msg: '5. maximo() termina (POP) y devuelve 9.0 a main(). El control regresa al punto exacto de llamada.'
+      msg: '5. main() llama a printf: se apila un nuevo registro, imprime "El máximo es: 9.50" y al terminar se desapila (POP).'
     }
   ];
 
@@ -325,7 +325,7 @@
     renderDice();
     if (stackFeedback) {
       stackFeedback.textContent =
-        'Se ejecutó 1 + numerosAleatorios.nextInt(6) ' + n + ' veces (total: ' + diceTotal +
+        'Se ejecutó 1 + random.nextInt(6) ' + n + ' veces (total: ' + diceTotal +
         '). Observa cómo cada cara tiende a ~16.7% (distribución uniforme).';
       stackFeedback.className = 'lab-feedback lab-feedback--success';
     }

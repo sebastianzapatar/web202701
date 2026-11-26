@@ -20,17 +20,23 @@ Proyecto organizado para trabajar directamente en **IntelliJ IDEA** con **JDK 26
 - Clic derecho sobre un paquete → **Diagrams → Show Diagram** *(IntelliJ Ultimate)* para generar diagramas UML de clases
 
 ## Estructura por capítulos
-- `src/cap01_intro_java26/` — Primer programa moderno en Java 26 (`IO.println`, `void main()`, flujo JVM)
-- `src/cap02_aplicaciones/` — `Bienvenido1`, `FormatosSalida`, `Suma` (`Scanner`), `Comparacion`
-- `src/cap03_clases_objetos/` — `LibroCalificaciones`, `Cuenta`, `PruebaCap03`
-- `src/cap04_control_parte1/` — `SeleccionCalificacion`, `PromedioCentinela`, `AnalisisExamen`, `Incremento`
-- `src/cap05_control_parte2/` — `InteresCompuesto`, `PruebaDoWhile`, `SwitchCalificaciones`, `BreakContinueLogicos`
-- `src/cap06_metodos/` — `BuscadorMaximo`, `Craps`, `AlcanceYSobrecarga`
-- `src/cap07_arreglos/` — `EncuestaYForMejorado`, `Carta`, `PaqueteDeCartas`, `PasoArregloYMatrices2D`, `VarargsYConsola`
-- `src/cap08_clases_avanzadas/` — `Tiempo2`, `Fecha`, `EmpleadoComposicion`, `Libro`, `StaticYFinal`
-- `src/cap09_herencia/` — `EmpleadoPorComision`, `EmpleadoBaseMasComision`, `PruebaHerencia`
-- `src/cap10_polimorfismo/` — `PorPagar`, `Factura`, `Empleado` (abstracta) + 4 subclases + `PruebaPolimorfismo`
-- `src/cap11_funcional_java26/` — `LambdasEInterfaces`, `StreamsNomina`, `OptionalYJava26` (`record`, `sealed`, `switch`, `Gatherers`)
+
+Cada capítulo reúne en uno o pocos archivos los ejemplos que en la presentación aparecen con los nombres de Deitel (`Bienvenido1`, `Suma`, `Craps`, etc.). La columna derecha indica dónde encontrar cada tema.
+
+| Archivo (ejecuta el que tenga `main`) | Temas de las diapositivas que contiene |
+| :--- | :--- |
+| `cap01_intro_java26/HolaCompactoJava26.java` | Archivo compacto: `void main()`, `IO.println`, `IO.readln` |
+| `cap01_intro_java26/HolaJava26.java` | Clase con paquete y versión del JDK activo |
+| `cap02_aplicaciones/AplicacionesBasicas.java` | `Bienvenido1`, `FormatosSalida`, `Suma` (`Scanner`), aritmética y `Comparacion` |
+| `cap03_clases_objetos/PruebaCap03.java` | Usa `LibroCalificaciones.java` y `Cuenta.java` |
+| `cap04_control_parte1/ControlParte1.java` | `Incremento`, `PromedioCentinela`, escalera `if...else` y `?:` |
+| `cap05_control_parte2/ControlParte2.java` | `Interes`, `do...while`, `switch` moderno (`->`, `yield`, `case null`, `when`), `break`/`continue`, cortocircuito |
+| `cap06_metodos/MetodosYCraps.java` | `BuscadorMaximo`, sobrecarga, alcance y `Craps` con `enum` |
+| `cap07_arreglos/ArreglosCompletos.java` | Encuesta, `Carta`, `PaqueteDeCartas`, paso de arreglos, matriz 2D y `varargs` |
+| `cap08_clases_avanzadas/ClasesAvanzadas.java` | `Tiempo2`, composición `Fecha`/`Empleado`, `enum Libro`, `static` e `import static` |
+| `cap09_herencia/EmpleadoBaseMasComision.java` | Usa `EmpleadoPorComision.java` (`extends`, `super`, `@Override`) |
+| `cap10_polimorfismo/SistemaNominaPolimorfico.java` | Usa `PorPagar.java`, `Factura.java` y `Empleado.java` (abstracta) + 4 subclases |
+| `cap11_funcional_java26/ProgramacionFuncionalJava26.java` | Lambdas, interfaces funcionales, Streams, `Optional`, `record`, `sealed`, `switch` con patrones y `Gatherers` |
 
 ## Próximo paso del curso: Maven, Gradle y Spring Boot
 

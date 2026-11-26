@@ -49,11 +49,11 @@ public class SistemaNominaPolimorfico {
         }
     }
 
-    static class EmpleadoPorComisionPoly extends Empleado {
+    static class EmpleadoPorComision extends Empleado {
         private final double ventasBrutas;
         private final double tarifaComision;
 
-        public EmpleadoPorComisionPoly(String n, String a, String nss, double ventas, double tarifa) {
+        public EmpleadoPorComision(String n, String a, String nss, double ventas, double tarifa) {
             super(n, a, nss);
             this.ventasBrutas = Math.max(ventas, 0.0);
             this.tarifaComision = (tarifa > 0.0 && tarifa < 1.0) ? tarifa : 0.0;
@@ -70,10 +70,10 @@ public class SistemaNominaPolimorfico {
         }
     }
 
-    static class EmpleadoBaseMasComisionPoly extends EmpleadoPorComisionPoly {
+    static class EmpleadoBaseMasComision extends EmpleadoPorComision {
         private double salarioBase;
 
-        public EmpleadoBaseMasComisionPoly(String n, String a, String nss,
+        public EmpleadoBaseMasComision(String n, String a, String nss,
                                            double ventas, double tarifa, double salarioBase) {
             super(n, a, nss, ventas, tarifa);
             this.salarioBase = Math.max(salarioBase, 0.0);
@@ -89,7 +89,11 @@ public class SistemaNominaPolimorfico {
 
         @Override
         public String toString() {
-            return "Empleado base + comisión: " + super.toString();
+            // No llamamos a super.toString() (que ya antepone "Empleado por comisión: ")
+            // para evitar un prefijo duplicado; usamos los getters heredados de Empleado.
+            return String.format("Empleado base + comisión: %s %s (NSS: %s) | Base: $%,.2f",
+                    obtenerPrimerNombre(), obtenerApellidoPaterno(),
+                    obtenerNumeroSeguroSocial(), obtenerSalarioBase());
         }
     }
 
@@ -99,8 +103,8 @@ public class SistemaNominaPolimorfico {
             new Factura("01234", "Asiento ergonómico", 2, 375.00),
             new EmpleadoAsalariado("Ana", "Gómez", "111-11", 800.00),
             new EmpleadoPorHoras("Karen", "Price", "222-22", 16.75, 45.0),
-            new EmpleadoPorComisionPoly("Sue", "Jones", "333-33", 10000.0, 0.06),
-            new EmpleadoBaseMasComisionPoly("Bob", "Lewis", "444-44", 5000.0, 0.04, 300.0)
+            new EmpleadoPorComision("Sue", "Jones", "333-33", 10000.0, 0.06),
+            new EmpleadoBaseMasComision("Bob", "Lewis", "444-44", 5000.0, 0.04, 300.0)
         };
 
         double granTotal = 0.0;
@@ -110,7 +114,7 @@ public class SistemaNominaPolimorfico {
             System.out.println(actual);
 
             // Pattern Matching para instanceof (Java 16–26): evita el cast manual redundante
-            if (actual instanceof EmpleadoBaseMasComisionPoly empBase) {
+            if (actual instanceof EmpleadoBaseMasComision empBase) {
                 empBase.establecerSalarioBase(empBase.obtenerSalarioBase() * 1.10);
                 System.out.printf("  -> Bono +10%% aplicado. Nuevo salario base: $%,.2f%n",
                         empBase.obtenerSalarioBase());

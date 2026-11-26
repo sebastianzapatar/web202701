@@ -29,7 +29,8 @@ public class ProgramacionFuncionalJava26 {
         double aplicar(double monto);
     }
 
-    // Java 16–26: 'record' genera automáticamente constructor, getters, equals, hashCode y toString
+    // Java 16–26: 'record' genera automáticamente campos private final, constructor,
+    // métodos de acceso (nombre(), salario()... no getNombre()), equals, hashCode y toString
     // Es inmutable por diseño — ideal para programación funcional.
     public record EmpleadoRecord(String nombre, String departamento, double salario) {}
 
@@ -55,7 +56,8 @@ public class ProgramacionFuncionalJava26 {
             new EmpleadoRecord("Luis Pérez", "Soporte", 1900.0),
             new EmpleadoRecord("Sofía Mora", "Ingeniería", 4100.0),
             new EmpleadoRecord("Carlos Ruiz", "Datos", 2800.0),
-            new EmpleadoRecord("Mateo Gil", "Datos", 2300.0)
+            new EmpleadoRecord("Mateo Gil", "Datos", 2300.0),
+            new EmpleadoRecord("Laura Díaz", "Producto", 3500.0)
         );
 
         // 2. PIPELINE DE STREAMS: filter -> map -> sorted -> toList()
