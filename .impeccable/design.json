@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T13:40:00-05:00",
+  "title": "Design System: Cómo Programar en Java 26 (Deitel + Funcional)",
+  "extensions": {
+    "colorMeta": {
+      "cian-electrico": {
+        "role": "primary",
+        "displayName": "Cian Eléctrico",
+        "canonical": "#21b8d2",
+        "tonalRamp": ["#062228", "#0b3d47", "#115d6c", "#178195", "#21b8d2", "#57cde1", "#98e1ee", "#daf5fa"]
+      },
+      "menta-terminal": {
+        "role": "primary",
+        "displayName": "Menta Terminal",
+        "canonical": "#00dbc2",
+        "tonalRamp": ["#032622", "#06443d", "#09675c", "#0c9282", "#00dbc2", "#4de9d6", "#96f3e8", "#dafbf7"]
+      },
+      "coral-calido": {
+        "role": "secondary",
+        "displayName": "Coral Cálido",
+        "canonical": "#f47a66",
+        "tonalRamp": ["#33120d", "#5c2219", "#8c3729", "#c25341", "#f47a66", "#f89e8f", "#fbc4bb", "#fde7e3"]
+      },
+      "ambar-suave": {
+        "role": "secondary",
+        "displayName": "Ámbar Suave",
+        "canonical": "#ffbc7d",
+        "tonalRamp": ["#33200c", "#5c3b17", "#8c5b26", "#c4843d", "#ffbc7d", "#ffd0a3", "#ffe3c7", "#fff4ea"]
+      },
+      "cobalto-real": {
+        "role": "tertiary",
+        "displayName": "Cobalto Real",
+        "canonical": "#1840f4",
+        "tonalRamp": ["#07103d", "#0e2073", "#1430ad", "#1840f4", "#4d6cf7", "#859bfa", "#bcc7fc", "#e6eafe"]
+      },
+      "tinta-obsidiana": {
+        "role": "neutral",
+        "displayName": "Tinta Obsidiana",
+        "canonical": "#0d1117",
+        "tonalRamp": ["#06080b", "#0d1117", "#18202c", "#293548", "#42536e", "#6f829f", "#a7b5cb", "#e2e8f0"]
+      },
+      "indigo-nocturno": {
+        "role": "neutral",
+        "displayName": "Índigo Nocturno",
+        "canonical": "#1e1b4b",
+        "tonalRamp": ["#0d0b24", "#1e1b4b", "#2e2a70", "#433d99", "#6059bf", "#8a84d6", "#bbb7ea", "#e8e7f8"]
+      },
+      "pizarra-medianoche": {
+        "role": "neutral",
+        "displayName": "Pizarra Medianoche",
+        "canonical": "#0b1120",
+        "tonalRamp": ["#050811", "#0b1120", "#141f38", "#223257", "#394f7d", "#637aa8", "#9cb0d1", "#dce4f2"]
+      },
+      "carbon-editor": {
+        "role": "neutral",
+        "displayName": "Carbón Editor",
+        "canonical": "#141925",
+        "tonalRamp": ["#0a0d14", "#141925", "#20283b", "#313d57", "#4a5a7a", "#7485a6", "#a8b5cd", "#dfe5ef"]
+      },
+      "blanco-hielo": {
+        "role": "neutral",
+        "displayName": "Blanco Hielo",
+        "canonical": "#f4f7fb",
+        "tonalRamp": ["#1d232b", "#36404d", "#556375", "#7a8aa0", "#a4b3c7", "#ccd6e4", "#e4ebf3", "#f4f7fb"]
+      },
+      "niebla-fria": {
+        "role": "neutral",
+        "displayName": "Niebla Fría",
+        "canonical": "#b8c4e0",
+        "tonalRamp": ["#191f2e", "#2d3852", "#46567a", "#6579a6", "#8c9ec7", "#b8c4e0", "#d7dff0", "#eef2fa"]
+      },
+      "texto-consola": {
+        "role": "neutral",
+        "displayName": "Texto Consola",
+        "canonical": "#d6fff9",
+        "tonalRamp": ["#0b2925", "#144b44", "#1f7368", "#2da192", "#59c9ba", "#95e8dd", "#c1f7f0", "#d6fff9"]
+      },
+      "comentario-codigo": {
+        "role": "neutral",
+        "displayName": "Comentario Código",
+        "canonical": "#a6bbd4",
+        "tonalRamp": ["#161e29", "#28364a", "#3f5370", "#5b7499", "#7f98bd", "#a6bbd4", "#cbd9ea", "#e9eff7"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Títulos de portada y cierre en mayúsculas." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de portada de capítulo (h2)." },
+      "title": { "displayName": "Title", "purpose": "Títulos de diapositiva de contenido (h3)." },
+      "body": { "displayName": "Body", "purpose": "Prosa didáctica, listas y cajas conceptuales." },
+      "code": { "displayName": "Code", "purpose": "Ejemplos Java comentados, consolas y código en vivo." },
+      "label": { "displayName": "Label", "purpose": "HUD, botones de laboratorio, cabeceras de tarjetas y métricas." }
+    },
+    "shadows": [
+      { "name": "card-hud-ambient", "value": "0 8px 24px rgba(0, 0, 0, 0.24)", "purpose": "Separación ambiental suave para cajas conceptuales y HUD superior." },
+      { "name": "code-surface-lift", "value": "0 12px 32px rgba(0, 0, 0, 0.38)", "purpose": "Elevación dedicada para bloques de código Java." },
+      { "name": "modal-overlay-depth", "value": "0 24px 64px rgba(0, 0, 0, 0.65)", "purpose": "Profundidad del diálogo modal de índice de capítulos." }
+    ],
+    "motion": [
+      { "name": "state-fast", "value": "140ms ease-out", "purpose": "Transiciones táctiles en botones, enlaces y tarjetas." },
+      { "name": "meter-fill", "value": "220ms ease-out", "purpose": "Actualización suave de barras de frecuencia en laboratorios." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Botón principal para ejecutar simulaciones interactivas en laboratorios.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Ejecutar Polimorfismo</button>",
+      "css": ".ds-btn-primary { background: var(--steam-accent, #00dbc2); color: var(--steam-ink, #0d1117); font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; padding: 8px 14px; border: 1px solid transparent; border-radius: 6px; cursor: pointer; transition: transform 0.14s ease-out, filter 0.14s ease-out; } .ds-btn-primary:hover { filter: brightness(1.08); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #00dbc2; outline-offset: 2px; }"
+    },
+    {
+      "name": "Preset & Danger Lab Buttons",
+      "kind": "button",
+      "refersTo": "button-preset",
+      "description": "Variantes secundarias de preajuste (Cian), acción cálida (Ámbar) y reinicio (Coral).",
+      "html": "<div class=\"ds-btn-row\"><button type=\"button\" class=\"ds-btn-preset\">+ Agregar</button><button type=\"button\" class=\"ds-btn-warm\">Tirar 6,000 veces</button><button type=\"button\" class=\"ds-btn-danger\">Reiniciar</button></div>",
+      "css": ".ds-btn-row { display: flex; gap: 8px; flex-wrap: wrap; } .ds-btn-preset, .ds-btn-warm, .ds-btn-danger { color: var(--steam-ink, #0d1117); font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; padding: 8px 13px; border: 1px solid transparent; border-radius: 6px; cursor: pointer; transition: transform 0.14s ease-out, filter 0.14s ease-out; } .ds-btn-preset { background: var(--steam-secondary, #21b8d2); } .ds-btn-warm { background: var(--steam-peach, #ffbc7d); } .ds-btn-danger { background: var(--steam-primary, #f47a66); } .ds-btn-preset:hover, .ds-btn-warm:hover, .ds-btn-danger:hover { filter: brightness(1.08); } .ds-btn-preset:focus-visible, .ds-btn-warm:focus-visible, .ds-btn-danger:focus-visible { outline: 2px solid #00dbc2; outline-offset: 2px; }"
+    },
+    {
+      "name": "HUD Navigation Pill",
+      "kind": "nav",
+      "refersTo": "hud-pill",
+      "description": "Píldora flotante del HUD superior con indicador de capítulo y acceso al índice.",
+      "html": "<button type=\"button\" class=\"ds-hud-pill\"><span class=\"ds-hud-dot\"></span><span class=\"ds-hud-title\">Cap. 10 · Polimorfismo</span><span class=\"ds-hud-meta\">7/8</span><span class=\"ds-hud-kbd\">M</span></button>",
+      "css": ".ds-hud-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(33, 184, 210, 0.28); background: rgba(11, 17, 32, 0.88); color: #f4f7fb; font-family: Poppins, sans-serif; font-size: 13px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.28); transition: border-color 0.16s ease-out, transform 0.16s ease-out; } .ds-hud-pill:hover { border-color: #00dbc2; transform: translateY(-1px); } .ds-hud-pill:focus-visible { outline: 2px solid #00dbc2; outline-offset: 2px; } .ds-hud-dot { width: 8px; height: 8px; border-radius: 50%; background: #00dbc2; } .ds-hud-title { font-weight: 600; } .ds-hud-meta { color: #b8c4e0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-variant-numeric: tabular-nums; } .ds-hud-kbd { padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #ffbc7d; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; }"
+    },
+    {
+      "name": "Chapter Access Tile",
+      "kind": "card",
+      "refersTo": "chapter-tile",
+      "description": "Tarjeta compacta de salto directo por capítulo en la portada (grilla 6×2).",
+      "html": "<button type=\"button\" class=\"ds-chapter-tile\"><span class=\"ds-tile-num\">CAP 11</span><span class=\"ds-tile-name\">Prog. Funcional</span><span class=\"ds-tile-desc\">Lambdas, Streams, Lab</span></button>",
+      "css": ".ds-chapter-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 170px; padding: 10px 12px; border-radius: 9px; border: 1px solid rgba(33, 184, 210, 0.3); background: rgba(11, 17, 32, 0.82); color: #f4f7fb; text-align: left; font-family: Poppins, sans-serif; cursor: pointer; transition: border-color 0.15s ease-out, background-color 0.15s ease-out, transform 0.15s ease-out; } .ds-chapter-tile:hover { border-color: #00dbc2; background: rgba(0, 219, 194, 0.12); transform: translateY(-2px); } .ds-chapter-tile:focus-visible { outline: 2px solid #00dbc2; outline-offset: 2px; } .ds-tile-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #00dbc2; } .ds-tile-name { font-size: 14.5px; font-weight: 600; } .ds-tile-desc { font-size: 11.5px; color: #b8c4e0; }"
+    },
+    {
+      "name": "Lab Filter Select",
+      "kind": "input",
+      "refersTo": "lab-select",
+      "description": "Selector de parámetros para laboratorios interactivos (PorPagar y Streams).",
+      "html": "<select class=\"ds-lab-select\" aria-label=\"Filtro de salario\"><option>filter: Salario &gt;= $2,500</option><option>filter: Salario &gt;= $3,200</option></select>",
+      "css": ".ds-lab-select { padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(33, 184, 210, 0.32); background: var(--steam-surface-strong, #0b1120); color: #ffffff; font-family: Poppins, sans-serif; font-size: 13px; } .ds-lab-select:focus-visible { outline: 2px solid #00dbc2; outline-offset: 2px; }"
+    },
+    {
+      "name": "Topic Chip",
+      "kind": "chip",
+      "refersTo": "hud-pill",
+      "description": "Etiqueta temática en portadas de capítulo para anticipar conceptos clave.",
+      "html": "<span class=\"ds-topic-chip\">Streams API · Java 26</span>",
+      "css": ".ds-topic-chip { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(33, 184, 210, 0.34); background: rgba(11, 17, 32, 0.72); color: #b8c4e0; font-family: Poppins, sans-serif; font-size: 12.5px; font-weight: 500; }"
+    },
+    {
+      "name": "Java Code Card",
+      "kind": "custom",
+      "refersTo": "code-card",
+      "description": "Tarjeta de código Java comentado con ruta de archivo, etiqueta y botón de copia.",
+      "html": "<div class=\"ds-code-card\"><div class=\"ds-code-bar\"><span class=\"ds-code-file\">HolaCompactoJava26.java</span><span class=\"ds-code-tag\">JEP 512</span><button type=\"button\" class=\"ds-copy-btn\">Copiar</button></div><pre class=\"ds-code-pre\"><code><span class=\"ds-cmt\">// Sintaxis compacta Java 26</span>\nvoid main() {\n    IO.println(\"¡Hola Java 26!\");\n}</code></pre></div>",
+      "css": ".ds-code-card { border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: #141925; box-shadow: 0 12px 32px rgba(0,0,0,0.38); overflow: hidden; font-family: 'JetBrains Mono', monospace; max-width: 440px; } .ds-code-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 12px; background: rgba(255,255,255,0.045); border-bottom: 1px solid rgba(255,255,255,0.09); font-size: 12px; } .ds-code-file { color: #21b8d2; font-weight: 600; } .ds-code-tag { color: #ffbc7d; } .ds-copy-btn { padding: 3px 9px; border-radius: 5px; border: 1px solid rgba(33,184,210,0.34); background: rgba(33,184,210,0.12); color: #f4f7fb; font-family: Poppins, sans-serif; font-size: 11.5px; cursor: pointer; } .ds-copy-btn:hover { border-color: #00dbc2; background: rgba(0,219,194,0.2); } .ds-copy-btn:focus-visible { outline: 2px solid #00dbc2; outline-offset: 2px; } .ds-code-pre { margin: 0; padding: 13px 16px; color: #f4f7fb; font-size: 12.5px; line-height: 1.48; } .ds-cmt { color: #a6bbd4; font-style: italic; }"
+    },
+    {
+      "name": "Interactive Lab Panel",
+      "kind": "custom",
+      "refersTo": "lab-panel",
+      "description": "Contenedor de simulación en vivo con cabecera de métricas tabulares y retícula de puntos.",
+      "html": "<div class=\"ds-lab-panel\"><div class=\"ds-lab-hd\"><span class=\"ds-lab-title\">Resultado List&lt;EmpleadoRecord&gt;</span><span class=\"ds-lab-met\">Elem: <strong>4</strong> · Suma: <em>$14,960.00</em></span></div><div class=\"ds-lab-body\"><div class=\"ds-stream-row\"><span>Sofía Mora <small>(Ingeniería)</small></span><strong>$4,510.00</strong></div></div></div>",
+      "css": ".ds-lab-panel { background: #0b1120; border: 1px solid rgba(33,184,210,0.28); border-radius: 10px; overflow: hidden; font-family: Poppins, sans-serif; max-width: 440px; } .ds-lab-hd { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; background: rgba(255,255,255,0.045); border-bottom: 1px solid rgba(33,184,210,0.2); font-size: 12px; color: #f4f7fb; } .ds-lab-title { font-weight: 600; } .ds-lab-met { font-family: 'JetBrains Mono', monospace; color: #b8c4e0; font-variant-numeric: tabular-nums; } .ds-lab-met strong { color: #00dbc2; } .ds-lab-met em { color: #ffbc7d; font-style: normal; font-weight: 600; } .ds-lab-body { padding: 12px; background-image: radial-gradient(rgba(33,184,210,0.12) 1px, transparent 1px); background-size: 18px 18px; } .ds-stream-row { display: flex; justify-content: space-between; padding: 8px 11px; border-radius: 8px; border: 1px solid rgba(0,219,194,0.34); background: rgba(0,219,194,0.08); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #f4f7fb; } .ds-stream-row small { color: #ffbc7d; } .ds-stream-row strong { color: #00dbc2; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Aula Nocturna de Código",
+    "overview": "Este sistema visual traduce la ergonomía de un IDE moderno a una experiencia editorial docente diseñada para proyectores de aula, sesiones largas de estudio y repaso autónomo en móvil. Sobre un lienzo oscuro que transiciona en diagonal de Tinta Obsidiana a Índigo Nocturno, cada elemento cumple una función pedagógica precisa: el código Java, los diagramas de clases UML y los laboratorios interactivos reciben máxima jerarquía visual, mientras los controles de navegación retroceden a un HUD discreto.\n\nLa densidad está calibrada para comprensión inmediata dentro del lienzo fijo de diapositivas (960×700 px en escritorio) sin recortes ni desplazamiento innecesario, colapsando limpiamente a un flujo vertical desplazable en pantallas móviles. Se rechazan explícitamente los fondos claros deslumbrantes, el texto con degradados, el exceso de animaciones decorativas y los bloques de código densos que se cortan en proyector.",
+    "keyCharacteristics": [
+      "Lienzo nocturno de bajo deslumbramiento con contraste alto (WCAG AA) para aula y estudio prolongado.",
+      "Codificación cromática semántica consistente entre texto, diagramas UML, código y laboratorios.",
+      "Precisión instrumental: controles táctiles claros, sin ornamento superfluo y transiciones breves de estado (140–180 ms).",
+      "Paridad tipográfica entre prosa docente (Poppins) y código/datos tabulares (JetBrains Mono)."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Accent Rule",
+        "body": "Cada color de acento conserva un único significado en toda la guía: Cian Eléctrico para estructura y títulos, Menta Terminal para acción e interfaces, Coral Cálido para subtítulos/privacidad/alertas y Ámbar Suave para pistas y totales. Nunca intercambiar roles por mera variedad visual.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cobalt Chip Contrast Rule",
+        "body": "Todo código en línea colocado dentro de un encabezado Cobalto Real (th) debe renderizarse en Blanco Hielo sobre chip Pizarra Medianoche (18.7:1), nunca en Menta Terminal translúcido.",
+        "section": "colors"
+      },
+      {
+        "name": "The Responsive Class Floor Rule",
+        "body": "Nunca usar style=\"font-size: ...em\" en línea para compactar contenido de escritorio; usar siempre clases dedicadas (.step-list--compact, .box--compact, .feature-list--compact, .hint-card--compact) que se restablecen a >= 0.88rem (14px) bajo max-width: 768px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Data Rule",
+        "body": "Todas las tablas, contadores de diapositivas, frecuencias de dados y totales de nómina deben usar font-variant-numeric: tabular-nums para evitar saltos horizontales al actualizarse.",
+        "section": "typography"
+      },
+      {
+        "name": "The Full-Border Container Rule",
+        "body": "Ninguna caja o tarjeta redondeada utiliza barras gruesas en un solo lateral; la jerarquía se expresa mediante borde completo de 1px, tinte sutil de fondo y etiqueta de color semántico.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do mantener cada diapositiva por debajo de 650px de altura renderizada en escritorio para evitar colisiones con el HUD superior y los controles de Reveal.js.",
+      "Do utilizar las clases .code-card--compact, .box--compact, .feature-list--compact y .step-list--compact cuando una diapositiva combine varios bloques, preservando legibilidad >= 14px en móvil.",
+      "Do mantener el contraste de código en encabezados de tabla (th) con texto Blanco Hielo sobre fondo Pizarra Medianoche (The Cobalt Chip Contrast Rule).",
+      "Do dibujar iconos y diagramas UML como SVG vectoriales limpios con trazo consistente y colores de la paleta semántica.",
+      "Do respetar prefers-reduced-motion: reduce desactivando transiciones de desplazamiento y transformación."
+    ],
+    "donts": [
+      "Don't introducir fondos claros, texto con degradados ni animaciones decorativas de entrada que distraigan en proyector.",
+      "Don't aplicar style=\"font-size: ...em\" en línea sobre texto de cuerpo o listas, ya que rompe el piso tipográfico móvil de 16px.",
+      "Don't usar barras gruesas laterales en cajas redondeadas ni sombras sólidas sin difuminado (4px 4px 0).",
+      "Don't usar emojis como sistema de iconos de interfaz en botones, navegación o diagramas técnicos.",
+      "Don't duplicar código sin comentarios o sin correspondencia real con los paquetes de ejemplos-java/src/."
+    ]
+  }
+}

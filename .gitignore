@@ -1,0 +1,66 @@
+# =============================================================================
+# Libros y documentos con derechos de autor (nunca versionar PDFs)
+# =============================================================================
+*.pdf
+*.PDF
+**/*.pdf
+**/*.PDF
+
+# =============================================================================
+# Java / Compilados / Maven / Gradle
+# =============================================================================
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+replay_pid*
+
+# Salidas de compilación
+out/
+target/
+build/
+.gradle/
+
+# =============================================================================
+# IDEs y Editores (IntelliJ IDEA, VS Code, Eclipse)
+# =============================================================================
+# Mantenemos ejemplos-java/ejemplos-java.iml para marcar src/ como Sources Root
+.idea/
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+
+# =============================================================================
+# Sistema operativo y temporales
+# =============================================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.swp
+*~
+
+# =============================================================================
+# Node / herramientas auxiliares
+# =============================================================================
+node_modules/
+.firecrawl/
+
+# =============================================================================
+# Impeccable (solo caché local y directorios de ejecución; conservar config/design)
+# =============================================================================
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/live/sessions/

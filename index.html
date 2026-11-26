@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cómo Programar en Java 26 (Deitel + Funcional · IntelliJ IDEA)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css" id="theme">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/monokai.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Persistent Chapter Navigation HUD -->
+  <header class="deck-hud" aria-label="Navegación rápida de capítulos">
+    <button type="button" class="hud-pill" data-open-drawer aria-haspopup="dialog" aria-controls="chapter-drawer">
+      <span class="hud-pill__dot" aria-hidden="true"></span>
+      <span class="hud-pill__chapter" id="hud-chapter-label">Portada</span>
+      <span class="hud-pill__meta" id="hud-slide-pos">1/12</span>
+    </button>
+    <button type="button" class="hud-pill" data-open-drawer aria-label="Abrir índice de capítulos">
+      <svg class="hud-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+      <span>Índice</span>
+      <span class="hud-kbd">M</span>
+    </button>
+  </header>
+
+  <!-- Chapter Index Dialog -->
+  <dialog id="chapter-drawer" class="chapter-drawer" aria-labelledby="drawer-title">
+    <div class="chapter-drawer__header">
+      <h2 class="chapter-drawer__title" id="drawer-title">Java 26 · Deitel 1–10 + Funcional</h2>
+      <button type="button" class="chapter-drawer__close" id="close-chapter-drawer" aria-label="Cerrar índice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="chapter-drawer__body">
+      <p class="chapter-drawer__hint">Usa <strong>← →</strong> para cambiar de capítulo, <strong>↑ ↓</strong> para profundizar en los temas de cada capítulo y <strong>M</strong> para abrir este índice.</p>
+      <div id="chapter-drawer-list"></div>
+    </div>
+  </dialog>
+
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- =================================================================
+           PORTADA
+      ================================================================== -->
+      <section class="slide-cover">
+        <h1>Cómo Programar en Java 26</h1>
+        <h2 class="cover-subtitle">Deitel Cap. 1–10 · Programación Funcional · IntelliJ IDEA</h2>
+        <p class="cover-meta">Basada en <strong>Deitel</strong> (7ª ed.) y actualizada a <strong>JDK 26</strong> trabajando en <strong>IntelliJ IDEA</strong>. Incluye diagramas de clases UML, 3 laboratorios interactivos y el proyecto ejecutable <code>ejemplos-java/</code> comentado línea por línea.</p>
+
+        <div class="chapter-grid" role="navigation" aria-label="Acceso rápido a capítulos y entorno Java 26">
+          <button type="button" class="chapter-tile chapter-tile--accent" data-jump-h="1" data-jump-v="1">
+            <span class="chapter-tile__num">ENTORNO</span>
+            <span class="chapter-tile__name">IntelliJ + JDK 26</span>
+            <span class="chapter-tile__desc">Instalación y atajos</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="1">
+            <span class="chapter-tile__num">CAP 01</span>
+            <span class="chapter-tile__name">Intro y JVM</span>
+            <span class="chapter-tile__desc">5 fases, Java 26, POO</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="2">
+            <span class="chapter-tile__num">CAP 02</span>
+            <span class="chapter-tile__name">Aplicaciones</span>
+            <span class="chapter-tile__desc">printf, Scanner, if</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="3">
+            <span class="chapter-tile__num">CAP 03</span>
+            <span class="chapter-tile__name">Clases y UML</span>
+            <span class="chapter-tile__desc">set/get, new, Cuenta</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="4">
+            <span class="chapter-tile__num">CAP 04</span>
+            <span class="chapter-tile__name">Control I</span>
+            <span class="chapter-tile__desc">if/else, while, ++/--</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="5">
+            <span class="chapter-tile__num">CAP 05</span>
+            <span class="chapter-tile__name">Control II</span>
+            <span class="chapter-tile__desc">for, switch -&gt;, lógica</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="6">
+            <span class="chapter-tile__num">CAP 06</span>
+            <span class="chapter-tile__name">Métodos</span>
+            <span class="chapter-tile__desc">Stack, Random, enum</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="7">
+            <span class="chapter-tile__num">CAP 07</span>
+            <span class="chapter-tile__name">Arreglos + UML</span>
+            <span class="chapter-tile__desc">1D, 2D, cartas, varargs</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="8">
+            <span class="chapter-tile__num">CAP 08</span>
+            <span class="chapter-tile__name">POO Avanzada</span>
+            <span class="chapter-tile__desc">this, UML composición</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="9">
+            <span class="chapter-tile__num">CAP 09</span>
+            <span class="chapter-tile__name">Herencia + UML</span>
+            <span class="chapter-tile__desc">extends, super, Object</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="10">
+            <span class="chapter-tile__num">CAP 10</span>
+            <span class="chapter-tile__name">Polimorfismo</span>
+            <span class="chapter-tile__desc">abstract, PorPagar, Lab</span>
+          </button>
+          <button type="button" class="chapter-tile chapter-tile--accent" data-jump-h="11">
+            <span class="chapter-tile__num">CAP 11</span>
+            <span class="chapter-tile__name">Prog. Funcional</span>
+            <span class="chapter-tile__desc">Lambdas, Streams, Lab</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CAPÍTULO 1: INTRODUCCIÓN, JAVA 26 E INTELLIJ IDEA
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 1</h2>
+          <p class="section-subtitle">Java 26, IntelliJ IDEA y Fundamentos de la JVM</p>
+          <p class="cover-meta">Configuración paso a paso de <strong>IntelliJ IDEA + JDK 26</strong>, novedades de Java 26, arquitectura de computadoras, las 5 fases de ejecución en la JVM y bases de POO y UML.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">IntelliJ IDEA + JDK 26</span>
+            <span class="topic-chip">Maven y Gradle · Spring Boot</span>
+            <span class="topic-chip">JEP 512 (void main / IO)</span>
+            <span class="topic-chip">5 Fases JVM</span>
+            <span class="topic-chip">Conceptos POO y UML</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>IntelliJ IDEA + Java 26: Configuración</h3>
+          <div class="split-grid">
+            <div>
+              <p class="slide-lead"><span class="accent">Pasos en IntelliJ IDEA</span>:</p>
+              <ol class="step-list step-list--compact">
+                <li>Abre <strong>IntelliJ IDEA</strong> → <em>File → Open</em> y elige la carpeta <code>ejemplos-java</code>.</li>
+                <li>Ve a <strong>Project Structure</strong> (<code>Cmd+;</code> / <code>Ctrl+Alt+Shift+S</code>) → <strong>SDK → Download JDK...</strong> → elige <strong>Version 26</strong> y <em>Language level: 26</em>.</li>
+                <li>Verifica <code>src/</code> en azul (<strong>Sources Root</strong>) y pulsa <strong>Run</strong> (<code>Shift+F10</code>) sobre cualquier clase con <code>main</code>.</li>
+              </ol>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">Atajos clave de IntelliJ IDEA:</span>
+                <p><code>main</code>+Tab · <code>sout</code>+Tab · <code>Cmd+N</code> / <code>Alt+Insert</code> (getters, setters, constructores, <code>toString</code>) · <code>Cmd+Opt+L</code> (formatear).</p>
+              </div>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="peach">Novedades clave de Java 26 (marzo 2026)</span>:</p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">JEP 512 (estable 25/26):</span> Archivos compactos con <code>void main()</code> e <code>IO.println()</code> sin boilerplate.</li>
+                <li><span class="accent">JEP 504 y 500:</span> Se elimina <code>java.applet</code> y se refuerza el encapsulamiento de campos <code>final</code>.</li>
+                <li><span class="accent">JEP 516, 522 y 517:</span> Caché AOT con cualquier GC (incluido ZGC), mejoras en G1 y <strong>HTTP/3</strong> nativo.</li>
+                <li><span class="accent">Ejecución directa:</span> En terminal puedes correr <code>java Archivo.java</code> sin compilar antes con <code>javac</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Java 26 Compacto vs. Proyecto con Paquetes en IntelliJ</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">cap01_intro_java26/HolaCompactoJava26.java</span>
+                <span class="code-card__tag">JEP 512 · Java 26</span>
+              </div>
+              <pre><code class="language-java">// Sintaxis compacta de Java 25/26 (ideal para pruebas rápidas):
+// NO requiere declarar 'public class' ni 'public static' ni 'String[] args'.
+void main() {
+    // IO.println vive en java.lang.IO (disponible sin import)
+    IO.println("¡Hola desde Java 26 en IntelliJ IDEA!");
+
+    // IO.readln muestra el mensaje y lee una línea del teclado
+    // sin tener que instanciar un objeto Scanner manualmente
+    String nombre = IO.readln("¿Cómo te llamas? ");
+    IO.println("Bienvenido al curso, " + nombre + "!");
+}</code></pre>
+            </div>
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">cap01_intro_java26/HolaJava26.java</span>
+                <span class="code-card__tag">Estructura IntelliJ</span>
+              </div>
+              <pre><code class="language-java">// En proyectos reales dentro de IntelliJ IDEA organizamos
+// cada capítulo en su propio paquete (carpeta en src/):
+package cap01_intro_java26;
+
+public class HolaJava26 {
+    public static void main(String[] args) {
+        // Consultamos la versión real del JDK en ejecución
+        String version = System.getProperty("java.version");
+        String jvm     = System.getProperty("java.vendor");
+
+        System.out.printf("JDK activo : %s%n", version);
+        System.out.printf("Proveedor  : %s%n", jvm);
+    }
+}</code></pre>
+            </div>
+          </div>
+          <div class="box">
+            <p><span class="accent">Cómo trabajaremos en el curso:</span> Todos los ejemplos están creados y comentados dentro de <code>ejemplos-java/src/cap01...cap11</code> para que los abras y ejecutes en <strong>IntelliJ IDEA con JDK 26</strong>.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Maven y Gradle: Indispensables para Spring Boot</h3>
+          <p class="slide-lead">Son <strong>gestores de dependencias y construcción (build tools)</strong>: descargan librerías desde <em>Maven Central</em>, compilan, ejecutan pruebas y empaquetan tu app en un <code>.jar</code>. Todo proyecto <strong>Spring Boot</strong> usa uno de los dos.</p>
+          <div class="split-grid split-grid--wide">
+            <div class="table-wrap">
+              <table class="table--dense">
+                <thead>
+                  <tr><th>Criterio</th><th>Maven (<code class="code--on-dark">pom.xml</code>)</th><th>Gradle (<code class="code--on-dark">build.gradle</code>)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Formato</td><td>XML declarativo (estándar y predecible)</td><td>Groovy o Kotlin DSL (conciso y flexible)</td></tr>
+                  <tr><td>Velocidad</td><td>Rápido; ciclo de vida fijo por fases</td><td>Muy rápido (caché y compilación incremental)</td></tr>
+                  <tr><td>Curva inicial</td><td>Muy clara para empezar con Spring Boot</td><td>Ideal para proyectos grandes / Android</td></tr>
+                  <tr><td>Ejecutar Spring Boot</td><td><code>./mvnw spring-boot:run</code></td><td><code>./gradlew bootRun</code></td></tr>
+                  <tr><td>Empaquetar <code>.jar</code></td><td><code>./mvnw clean package</code></td><td><code>./gradlew clean build</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="diagram-stage">
+              <svg viewBox="0 0 340 242" width="330" height="235" role="img" aria-label="Estructura estándar de carpetas de un proyecto Maven o Gradle con Spring Boot">
+                <rect x="8" y="6" width="324" height="230" rx="10" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+                <rect x="8" y="6" width="324" height="32" rx="10" fill="rgba(24,64,244,0.34)"></rect>
+                <text x="170" y="27" text-anchor="middle" fill="#f4f7fb" font-size="13.5" font-weight="700">Estructura Estándar (Spring Boot)</text>
+                <g font-family="JetBrains Mono, monospace" font-size="11.5">
+                  <text x="22" y="60" fill="#00dbc2" font-weight="600">mi-app-spring/</text>
+                  <text x="34" y="82" fill="#21b8d2">├─ src/main/java/</text>
+                  <text x="172" y="82" fill="#b8c4e0">← código Java</text>
+                  <text x="34" y="104" fill="#21b8d2">├─ src/main/resources/</text>
+                  <text x="198" y="104" fill="#b8c4e0">← config</text>
+                  <text x="34" y="126" fill="#21b8d2">├─ src/test/java/</text>
+                  <text x="172" y="126" fill="#b8c4e0">← pruebas</text>
+                  <text x="34" y="150" fill="#ffbc7d" font-weight="600">├─ pom.xml</text>
+                  <text x="126" y="150" fill="#b8c4e0">(si usas Maven)</text>
+                  <text x="34" y="172" fill="#ffbc7d" font-weight="600">├─ build.gradle</text>
+                  <text x="158" y="172" fill="#b8c4e0">(si usas Gradle)</text>
+                  <text x="34" y="196" fill="#f47a66">└─ mvnw / gradlew</text>
+                  <text x="168" y="196" fill="#b8c4e0">← wrapper</text>
+                </g>
+                <text x="170" y="222" text-anchor="middle" fill="#00dbc2" font-size="11">IntelliJ sincroniza dependencias al instante</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Maven (pom.xml) vs. Gradle (build.gradle) en Spring Boot</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">pom.xml</span>
+                <span class="code-card__tag">Maven · XML declarativo</span>
+              </div>
+              <pre><code class="language-xml">&lt;!-- Hereda versiones compatibles de Spring Boot --&gt;
+&lt;properties&gt;
+    &lt;java.version&gt;26&lt;/java.version&gt;
+&lt;/properties&gt;
+
+&lt;dependencies&gt;
+    &lt;!-- Starter Web: API REST + Tomcat embebido --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;!-- Starter Test: JUnit 5 y Mockito --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+        &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre>
+            </div>
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">build.gradle</span>
+                <span class="code-card__tag">Gradle · DSL conciso</span>
+              </div>
+              <pre><code class="language-groovy">// Plugins de Java y Spring Boot
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.4.x'
+    id 'io.spring.dependency-management' version '1.1.x'
+}
+
+// Fija la versión del compilador a Java 26
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(26)
+    }
+}
+
+repositories { mavenCentral() } // repositorio oficial
+
+dependencies {
+    // Mismas librerías de forma concisa por starter
+    implementation(
+        'org.springframework.boot:spring-boot-starter-web')
+    testImplementation(
+        'org.springframework.boot:spring-boot-starter-test')
+}</code></pre>
+            </div>
+          </div>
+          <div class="hint-card hint-card--compact">
+            <span class="hint-label">Cómo crearemos Spring Boot en el futuro:</span>
+            <p>Desde <strong>start.spring.io</strong> (o <em>New Project → Spring Boot</em> en IntelliJ) elegiremos <strong>Maven o Gradle</strong>, <strong>Java 26</strong> y los <em>starters</em>; el wrapper (<code>mvnw</code> / <code>gradlew</code>) garantiza que compile igual en cualquier equipo sin instalar nada extra.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Organización de una Computadora y Lenguajes</h3>
+          <div class="split-grid">
+            <div>
+              <p class="slide-lead"><span class="accent">6 unidades lógicas</span> (arquitectura clásica):</p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">1. Entrada:</span> Recibe datos (teclado, ratón, red, sensores).</li>
+                <li><span class="accent">2. Salida:</span> Entrega información procesada (pantalla, archivos).</li>
+                <li><span class="accent">3. Memoria (RAM):</span> Rápida y <span class="primary">volátil</span> para programas activos.</li>
+                <li><span class="accent">4. ALU:</span> Operaciones aritméticas y decisiones lógicas.</li>
+                <li><span class="accent">5. CPU:</span> Coordina y supervisa a todas las unidades.</li>
+                <li><span class="accent">6. Almacenamiento secundario:</span> Persistente (SSD, disco).</li>
+              </ul>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="peach">3 niveles de lenguajes de programación</span>:</p>
+              <div class="box box--compact">
+                <p><span class="primary">Máquina:</span> Binario (<code>0</code> y <code>1</code>) dependiente del procesador.</p>
+                <p><span class="peach">Ensamblador:</span> Mnemotécnicos (<code>LOAD</code>, <code>ADD</code>, <code>STORE</code>).</p>
+                <p><span class="accent">Alto nivel (Java):</span> Cercano al inglés y álgebra; compilado a <em>bytecodes</em>.</p>
+              </div>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">Por qué nació Java (Sun Microsystems, 1991–1995):</span>
+                <p>Portabilidad real (<strong>"Write Once, Run Anywhere"</strong>): compilar una vez a <em>bytecodes</em> y ejecutar en cualquier plataforma con una <strong>JVM</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Las 5 Fases de un Programa en Java (Fig. 1.1)</h3>
+          <p class="slide-lead">A diferencia de C/C++ (que compilan directo a código máquina nativo), Java usa un formato intermedio portable llamado <code>bytecode</code> (<code>.class</code>).</p>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 920 215" width="900" height="210" role="img" aria-label="Diagrama de las 5 fases de ejecución de un programa en Java">
+              <defs>
+                <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#21b8d2"></path>
+                </marker>
+              </defs>
+              <!-- Fase 1 -->
+              <rect x="10" y="34" width="156" height="128" rx="10" fill="rgba(33,184,210,0.12)" stroke="#21b8d2" stroke-width="2"></rect>
+              <text x="88" y="60" text-anchor="middle" fill="#00dbc2" font-size="13" font-weight="700">FASE 1 · EDITAR</text>
+              <text x="88" y="88" text-anchor="middle" fill="#f4f7fb" font-size="14" font-weight="600">Editor / IDE</text>
+              <text x="88" y="114" text-anchor="middle" fill="#b8c4e0" font-size="12">Código fuente</text>
+              <text x="88" y="138" text-anchor="middle" fill="#ffbc7d" font-size="13" font-family="JetBrains Mono, monospace">Programa.java</text>
+              <line x1="166" y1="98" x2="196" y2="98" stroke="#21b8d2" stroke-width="2.2" marker-end="url(#arr-cyan)"></line>
+
+              <!-- Fase 2 -->
+              <rect x="200" y="34" width="156" height="128" rx="10" fill="rgba(33,184,210,0.12)" stroke="#21b8d2" stroke-width="2"></rect>
+              <text x="278" y="60" text-anchor="middle" fill="#00dbc2" font-size="13" font-weight="700">FASE 2 · COMPILAR</text>
+              <text x="278" y="88" text-anchor="middle" fill="#f4f7fb" font-size="14" font-weight="600">javac</text>
+              <text x="278" y="114" text-anchor="middle" fill="#b8c4e0" font-size="12">Genera Bytecodes</text>
+              <text x="278" y="138" text-anchor="middle" fill="#ffbc7d" font-size="13" font-family="JetBrains Mono, monospace">Programa.class</text>
+              <line x1="356" y1="98" x2="386" y2="98" stroke="#21b8d2" stroke-width="2.2" marker-end="url(#arr-cyan)"></line>
+
+              <!-- Fase 3 -->
+              <rect x="390" y="34" width="156" height="128" rx="10" fill="rgba(24,64,244,0.18)" stroke="#21b8d2" stroke-width="2"></rect>
+              <text x="468" y="60" text-anchor="middle" fill="#00dbc2" font-size="13" font-weight="700">FASE 3 · CARGAR</text>
+              <text x="468" y="88" text-anchor="middle" fill="#f4f7fb" font-size="14" font-weight="600">ClassLoader</text>
+              <text x="468" y="114" text-anchor="middle" fill="#b8c4e0" font-size="12">Sube .class a la</text>
+              <text x="468" y="136" text-anchor="middle" fill="#b8c4e0" font-size="12">Memoria Primaria</text>
+              <line x1="546" y1="98" x2="576" y2="98" stroke="#21b8d2" stroke-width="2.2" marker-end="url(#arr-cyan)"></line>
+
+              <!-- Fase 4 -->
+              <rect x="580" y="34" width="156" height="128" rx="10" fill="rgba(244,122,102,0.12)" stroke="#f47a66" stroke-width="2"></rect>
+              <text x="658" y="60" text-anchor="middle" fill="#f47a66" font-size="13" font-weight="700">FASE 4 · VERIFICAR</text>
+              <text x="658" y="88" text-anchor="middle" fill="#f4f7fb" font-size="14" font-weight="600">Verificador</text>
+              <text x="658" y="114" text-anchor="middle" fill="#b8c4e0" font-size="12">Valida seguridad</text>
+              <text x="658" y="136" text-anchor="middle" fill="#b8c4e0" font-size="12">del Bytecode</text>
+              <line x1="736" y1="98" x2="766" y2="98" stroke="#21b8d2" stroke-width="2.2" marker-end="url(#arr-cyan)"></line>
+
+              <!-- Fase 5 -->
+              <rect x="770" y="34" width="140" height="128" rx="10" fill="rgba(0,219,194,0.14)" stroke="#00dbc2" stroke-width="2.2"></rect>
+              <text x="840" y="60" text-anchor="middle" fill="#00dbc2" font-size="13" font-weight="700">FASE 5 · EJECUTAR</text>
+              <text x="840" y="88" text-anchor="middle" fill="#f4f7fb" font-size="14" font-weight="600">JVM + JIT</text>
+              <text x="840" y="114" text-anchor="middle" fill="#b8c4e0" font-size="12">Compila en vivo a</text>
+              <text x="840" y="136" text-anchor="middle" fill="#b8c4e0" font-size="12">código nativo</text>
+
+              <!-- Bracket JVM -->
+              <line x1="390" y1="184" x2="910" y2="184" stroke="#00dbc2" stroke-width="1.5" stroke-dasharray="5 4"></line>
+              <text x="650" y="204" text-anchor="middle" fill="#00dbc2" font-size="13" font-weight="600">Todo esto ocurre dentro de la Máquina Virtual de Java (JVM)</text>
+            </svg>
+          </div>
+          <div class="hint-card">
+            <span class="hint-label">Compilador JIT (Just-In-Time):</span>
+            <p>La JVM no solo interpreta bytecodes: detecta los bloques de código más ejecutados ("hotspots") y los compila a lenguaje máquina nativo sobre la marcha para alcanzar alto rendimiento.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Flujo en Terminal y Bibliotecas de Clases (API)</h3>
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span class="code-card__file">Terminal · JDK (Java Development Kit)</span>
+              <span class="code-card__tag">Compilar y Ejecutar</span>
+            </div>
+            <pre><code class="language-bash"># 1. Compilar el archivo fuente (.java) con el compilador de Java (javac).
+#    Si no hay errores de sintaxis, genera el archivo Bienvenido1.class (bytecode).
+javac Bienvenido1.java
+
+# 2. Ejecutar el programa invocando a la JVM (comando java).
+#    IMPORTANTE: NO se escribe la extensión .class al ejecutar; se usa el nombre de la clase.
+java Bienvenido1</code></pre>
+          </div>
+          <div class="split-grid">
+            <div class="box">
+              <p><span class="accent">API de Java (Bibliotecas de Clases):</span> Miles de clases listas y probadas organizadas en <em>paquetes</em> (<code>java.lang</code>, <code>java.util</code>, <code>javax.swing</code>).</p>
+              <p class="muted-note">Deitel insiste: <strong>"No reinvente la rueda"</strong>. Reutilizar clases de la API reduce errores y acelera el desarrollo.</p>
+            </div>
+            <div class="box box--warm">
+              <p><span class="primary">3 tipos de errores clave:</span></p>
+              <p><strong>1. Sintaxis (compilación):</strong> Detectados por <code>javac</code> (falta <code>;</code> o llave).</p>
+              <p><strong>2. Ejecución (runtime):</strong> Ocurren al correr (ej. dividir por cero).</p>
+              <p><strong>3. Lógicos:</strong> Compila y corre, pero produce el resultado incorrecto.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Tecnología Orientada a Objetos y UML (Sec. 1.16)</h3>
+          <p class="slide-lead">Deitel introduce la POO desde el Capítulo 1 con la analogía del <strong>automóvil</strong> y su <strong>plano de ingeniería</strong>:</p>
+          <ul class="feature-list">
+            <li><span class="accent">Clase (el plano):</span> Define qué <em>atributos</em> (datos) y qué <em>métodos</em> (comportamientos) tendrán los objetos. Un plano no se puede conducir; primero hay que construir el auto.</li>
+            <li><span class="accent">Objeto e Instanciación (el auto real):</span> Cada auto fabricado desde el plano es un <strong>objeto</strong> (instancia) con su propio estado en memoria (color, velocidad actual, combustible).</li>
+            <li><span class="accent">Mensajes y Métodos:</span> Pisar el acelerador envía un <em>mensaje</em> (llamada a método) para ejecutar una tarea sin saber cómo funciona el motor internamente.</li>
+            <li><span class="accent">Encapsulamiento:</span> Oculta los detalles internos de implementación y protege los atributos detrás de una interfaz pública controlada.</li>
+            <li><span class="accent">Herencia y UML:</span> Las clases pueden heredar características de clases más generales. <strong>UML</strong> (<em>Unified Modeling Language</em>) es el lenguaje gráfico estándar para modelar clases, relaciones y casos de uso.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>Autoevaluación · Capítulo 1</h3>
+          <div class="interview-stack">
+            <div class="box">
+              <p><strong>1. ¿Por qué un archivo <code>.class</code> compilado en Windows puede ejecutarse sin recompilar en macOS o Linux?</strong></p>
+              <span class="fragment answer-reveal"><span class="accent">R/</span> Porque <code>javac</code> no compila a instrucciones de Windows, sino a <strong>bytecodes</strong> independientes de la plataforma. Cada sistema operativo tiene su propia <strong>JVM</strong>, encargada de verificar y traducir esos bytecodes a código nativo de esa máquina.</span>
+            </div>
+            <div class="box">
+              <p><strong>2. Si escribes <code>java MiPrograma.class</code> en la terminal, ¿qué sucede y por qué?</strong></p>
+              <span class="fragment answer-reveal"><span class="accent">R/</span> Falla con <code>ClassNotFoundException</code> o <code>NoClassDefFoundError</code>. El comando <code>java</code> espera el <strong>nombre calificado de la clase</strong> (<code>java MiPrograma</code>), no el nombre del archivo con extensión.</span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CAPÍTULO 2: INTRODUCCIÓN A LAS APLICACIONES EN JAVA
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 2</h2>
+          <p class="section-subtitle">Introducción a las aplicaciones en Java</p>
+          <p class="cover-meta">Anatomía de un programa Java, salida con formato (<code>printf</code>), lectura de datos con <code>Scanner</code>, memoria RAM, precedencia aritmética y toma de decisiones con <code>if</code>.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Bienvenido1.java</span>
+            <span class="topic-chip">print / println / printf</span>
+            <span class="topic-chip">Scanner y Suma</span>
+            <span class="topic-chip">Memoria RAM</span>
+            <span class="topic-chip">Aritmética y %</span>
+            <span class="topic-chip">Operadores Relacionales</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Tu Primer Programa en Java (Fig. 2.1)</h3>
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span class="code-card__file">Bienvenido1.java</span>
+              <span class="code-card__tag">Cap. 2 · Sec. 2.2</span>
+            </div>
+            <pre><code class="language-java">// Comentario de una sola línea: el compilador lo ignora; documenta el código.
+/* Comentario tradicional de múltiples líneas:
+   El archivo DEBE llamarse exactamente igual que la clase public: Bienvenido1.java */
+
+public class Bienvenido1 { // Declaración de clase; Java distingue MAYÚSCULAS y minúsculas
+
+    // El método main es el PUNTO DE ENTRADA obligatorio de toda aplicación Java.
+    // public: accesible desde la JVM | static: ejecutable sin crear un objeto
+    // void: no devuelve ningún valor | String[] args: argumentos desde consola
+    public static void main(String[] args) {
+
+        // System.out es el objeto de salida estándar (la consola).
+        // println imprime la cadena entre comillas dobles y añade un salto de línea al final.
+        System.out.println("¡Bienvenido a la programación en Java!");
+
+    } // fin del método main (las llaves { } delimitan cada bloque)
+
+} // fin de la clase Bienvenido1</code></pre>
+          </div>
+          <div class="console-out"><span class="console-out__label">SALIDA:</span>¡Bienvenido a la programación en Java!</div>
+        </section>
+
+        <section>
+          <h3>print, println, printf y Secuencias de Escape</h3>
+          <div class="split-grid split-grid--wide">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">FormatosSalida.java</span>
+                <span class="code-card__tag">Sec. 2.3 y 2.4</span>
+              </div>
+              <pre><code class="language-java">public class FormatosSalida {
+    public static void main(String[] args) {
+        // print NO agrega salto de línea al final;
+        // el siguiente texto continúa en la misma línea.
+        System.out.print("Bienvenido a ");
+        System.out.println("la programación en Java!");
+
+        // \n inserta nueva línea; \" permite comillas dentro del texto.
+        System.out.println("Línea 1\n\"Cita en Línea 2\"");
+
+        // printf imprime texto con formato usando especificadores:
+        // %s = String | %d = entero decimal | %.2f = flotante con 2 decimales
+        // %n = salto de línea portable (funciona en Windows, Mac y Linux)
+        String curso = "Java SE";
+        int capitulo = 2;
+        double nota = 4.856;
+        System.out.printf("Curso: %s | Cap: %d | Nota: %.2f%n",
+                          curso, capitulo, nota);
+    }
+}</code></pre>
+            </div>
+            <div>
+              <div class="table-wrap">
+                <table class="table--dense">
+                  <thead>
+                    <tr><th>Secuencia / Esp.</th><th>Significado</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>\n</code> / <code>%n</code></td><td>Nueva línea (<code>%n</code> es portable en <code>printf</code>)</td></tr>
+                    <tr><td><code>\t</code></td><td>Tabulación horizontal</td></tr>
+                    <tr><td><code>\\</code></td><td>Barra diagonal inversa literal</td></tr>
+                    <tr><td><code>\"</code></td><td>Comilla doble literal</td></tr>
+                    <tr><td><code>%s</code></td><td>Cadena de caracteres (<code>String</code>)</td></tr>
+                    <tr><td><code>%d</code></td><td>Número entero (<code>int</code>, <code>long</code>)</td></tr>
+                    <tr><td><code>%.2f</code></td><td>Decimal redondeado a 2 dígitos</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="console-out"><span class="console-out__label">SALIDA:</span>Bienvenido a la programación en Java!
+Línea 1
+"Cita en Línea 2"
+Curso: Java SE | Cap: 2 | Nota: 4.86</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Entrada del Usuario con Scanner: Suma de Enteros (Fig. 2.7)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">Suma.java</span>
+              <span class="code-card__tag">Cap. 2 · Sec. 2.5</span>
+            </div>
+            <pre><code class="language-java">// import le indica al compilador dónde encontrar la clase Scanner en la API de Java.
+// java.lang (como System y String) se importa automáticamente; java.util NO.
+import java.util.Scanner;
+
+public class Suma {
+    public static void main(String[] args) {
+        // Creamos un objeto Scanner conectado a System.in (entrada estándar: el teclado).
+        Scanner entrada = new Scanner(System.in);
+
+        // Declaración de variables locales: tipo + identificador (camelCase por convención).
+        int numero1; // primer número a sumar
+        int numero2; // segundo número a sumar
+        int suma;    // almacenará el resultado de numero1 + numero2
+
+        System.out.print("Escriba el primer entero: "); // indicador (prompt) al usuario
+        numero1 = entrada.nextInt(); // espera a que el usuario digite un entero y pulse Enter
+
+        System.out.print("Escriba el segundo entero: ");
+        numero2 = entrada.nextInt(); // lee el segundo entero desde el teclado
+
+        suma = numero1 + numero2; // evalúa el lado derecho y asigna (=) a la izquierda
+
+        // %d se reemplaza por el valor entero de la variable suma
+        System.out.printf("La suma es %d%n", suma);
+
+        entrada.close(); // buena práctica: liberar el recurso del flujo de entrada
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Conceptos de Memoria RAM (Sec. 2.6)</h3>
+          <p class="slide-lead">Cada variable corresponde a una <strong>ubicación en memoria</strong> con 4 propiedades: <span class="accent">nombre</span>, <span class="secondary">tipo</span>, <span class="peach">tamaño</span> y <span class="primary">valor</span>.</p>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 860 190" width="840" height="185" role="img" aria-label="Celdas de memoria RAM para numero1, numero2 y suma">
+              <rect x="20" y="25" width="230" height="135" rx="10" fill="rgba(33,184,210,0.08)" stroke="#21b8d2" stroke-width="2"></rect>
+              <text x="135" y="54" text-anchor="middle" fill="#21b8d2" font-size="14" font-weight="700">1. Lectura numero1</text>
+              <text x="50" y="96" fill="#b8c4e0" font-size="14" font-family="JetBrains Mono, monospace">numero1</text>
+              <rect x="135" y="75" width="90" height="34" rx="6" fill="#0b1120" stroke="#00dbc2" stroke-width="2"></rect>
+              <text x="180" y="98" text-anchor="middle" fill="#00dbc2" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">45</text>
+              <text x="135" y="138" text-anchor="middle" fill="#b8c4e0" font-size="12">Escribir destruye el valor anterior</text>
+
+              <rect x="315" y="25" width="230" height="135" rx="10" fill="rgba(33,184,210,0.08)" stroke="#21b8d2" stroke-width="2"></rect>
+              <text x="430" y="54" text-anchor="middle" fill="#21b8d2" font-size="14" font-weight="700">2. Lectura numero2</text>
+              <text x="345" y="92" fill="#b8c4e0" font-size="14" font-family="JetBrains Mono, monospace">numero1</text>
+              <rect x="430" y="73" width="90" height="28" rx="5" fill="#0b1120" stroke="#21b8d2" stroke-width="1.5"></rect>
+              <text x="475" y="92" text-anchor="middle" fill="#f4f7fb" font-size="14" font-family="JetBrains Mono, monospace">45</text>
+              <text x="345" y="130" fill="#b8c4e0" font-size="14" font-family="JetBrains Mono, monospace">numero2</text>
+              <rect x="430" y="111" width="90" height="28" rx="5" fill="#0b1120" stroke="#00dbc2" stroke-width="2"></rect>
+              <text x="475" y="130" text-anchor="middle" fill="#00dbc2" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">72</text>
+
+              <rect x="610" y="25" width="230" height="135" rx="10" fill="rgba(0,219,194,0.08)" stroke="#00dbc2" stroke-width="2"></rect>
+              <text x="725" y="54" text-anchor="middle" fill="#00dbc2" font-size="14" font-weight="700">3. suma = n1 + n2</text>
+              <text x="640" y="84" fill="#b8c4e0" font-size="13" font-family="JetBrains Mono, monospace">numero1</text>
+              <rect x="725" y="68" width="90" height="22" rx="4" fill="#0b1120" stroke="#21b8d2"></rect>
+              <text x="770" y="84" text-anchor="middle" fill="#f4f7fb" font-size="13" font-family="JetBrains Mono, monospace">45</text>
+              <text x="640" y="112" fill="#b8c4e0" font-size="13" font-family="JetBrains Mono, monospace">numero2</text>
+              <rect x="725" y="96" width="90" height="22" rx="4" fill="#0b1120" stroke="#21b8d2"></rect>
+              <text x="770" y="112" text-anchor="middle" fill="#f4f7fb" font-size="13" font-family="JetBrains Mono, monospace">72</text>
+              <text x="640" y="142" fill="#ffbc7d" font-size="13" font-weight="600" font-family="JetBrains Mono, monospace">suma</text>
+              <rect x="725" y="125" width="90" height="24" rx="4" fill="#0b1120" stroke="#ffbc7d" stroke-width="2"></rect>
+              <text x="770" y="142" text-anchor="middle" fill="#ffbc7d" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">117</text>
+            </svg>
+          </div>
+          <div class="box">
+            <p><span class="accent">Lectura no destructiva:</span> Leer <code>numero1</code> y <code>numero2</code> para calcular <code>suma</code> <strong>no</strong> borra sus valores originales.</p>
+            <p><span class="primary">Escritura destructiva:</span> Asignar un nuevo valor a una variable <strong>sobrescribe</strong> permanentemente lo que había antes.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Aritmética, División Entera y Precedencia (Sec. 2.7)</h3>
+          <div class="split-grid">
+            <div>
+              <div class="table-wrap">
+                <table class="table--dense">
+                  <thead>
+                    <tr><th>Operador</th><th>Operación</th><th>Ejemplo</th><th>Resultado</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>+</code></td><td>Suma</td><td><code>7 + 4</code></td><td><code>11</code></td></tr>
+                    <tr><td><code>-</code></td><td>Resta</td><td><code>7 - 4</code></td><td><code>3</code></td></tr>
+                    <tr><td><code>*</code></td><td>Multiplicación</td><td><code>7 * 4</code></td><td><code>28</code></td></tr>
+                    <tr><td><code>/</code></td><td>División entera</td><td><code>7 / 4</code></td><td><code>1</code> (trunca!)</td></tr>
+                    <tr><td><code>%</code></td><td>Residuo (módulo)</td><td><code>7 % 4</code></td><td><code>3</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="hint-card">
+                <span class="hint-label">Error común (Deitel):</span>
+                <p>Dividir dos <code>int</code> <strong>trunca</strong> la parte decimal (<code>7 / 4 == 1</code>, <strong>no</strong> <code>1.75</code>). Y dividir un entero entre <code>0</code> lanza <code>ArithmeticException</code>.</p>
+              </div>
+            </div>
+            <div>
+              <div class="box">
+                <p><span class="accent">Orden de precedencia (de mayor a menor):</span></p>
+                <ol class="step-list" style="font-size: 0.92em;">
+                  <li><strong>Paréntesis</strong> <code>( )</code> — del más interno al más externo.</li>
+                  <li><strong>Multiplicación, división y residuo</strong> <code>*</code>, <code>/</code>, <code>%</code> — de izquierda a derecha.</li>
+                  <li><strong>Suma y resta</strong> <code>+</code>, <code>-</code> — de izquierda a derecha.</li>
+                  <li><strong>Relacionales y de igualdad</strong> <code>&lt; &lt;= &gt; &gt;=</code> luego <code>== !=</code>.</li>
+                  <li><strong>Asignación</strong> <code>=</code> — se evalúa al final (derecha a izquierda).</li>
+                </ol>
+              </div>
+              <p class="muted-note">Ejemplo: en <code>y = 2 * 5 * 5 + 3 * 5 + 7</code> primero se resuelven las multiplicaciones (<code>50 + 15 + 7</code>) y luego las sumas = <code>72</code>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Toma de Decisiones: Operadores Relacionales e if (Fig. 2.15)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">Comparacion.java</span>
+              <span class="code-card__tag">Cap. 2 · Sec. 2.8</span>
+            </div>
+            <pre><code class="language-java">import java.util.Scanner;
+
+public class Comparacion {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+
+        System.out.print("Primer entero: ");
+        int numero1 = entrada.nextInt();
+
+        System.out.print("Segundo entero: ");
+        int numero2 = entrada.nextInt();
+
+        // Operadores de igualdad: == (igual a) y != (distinto de)
+        // ¡CUIDADO! No confundir == (comparación) con = (asignación).
+        if (numero1 == numero2)
+            System.out.printf("%d == %d%n", numero1, numero2);
+
+        if (numero1 != numero2)
+            System.out.printf("%d != %d%n", numero1, numero2);
+
+        // Operadores relacionales: &lt;, &gt;, &lt;=, &gt;=
+        // NUNCA poner punto y coma justo después del paréntesis de if (...) ;
+        if (numero1 &lt; numero2)
+            System.out.printf("%d &lt; %d%n", numero1, numero2);
+
+        if (numero1 &gt;= numero2)
+            System.out.printf("%d &gt;= %d%n", numero1, numero2);
+
+        entrada.close();
+    }
+}</code></pre>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CAPÍTULO 3: INTRODUCCIÓN A LAS CLASES Y LOS OBJETOS
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 3</h2>
+          <p class="section-subtitle">Introducción a las clases y los objetos</p>
+          <p class="cover-meta">El enfoque <em>Early Objects</em> de Deitel: encapsulamiento con <code>private</code>, métodos <code>set</code>/<code>get</code>, constructores, tipos por referencia, <code>double</code> y cuadros de diálogo.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">LibroCalificaciones</span>
+            <span class="topic-chip">private + set/get</span>
+            <span class="topic-chip">Constructores y new</span>
+            <span class="topic-chip">Primitivo vs Referencia</span>
+            <span class="topic-chip">Clase Cuenta (double)</span>
+            <span class="topic-chip">JOptionPane</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Diagramas de Clases UML: LibroCalificaciones y Cuenta (Figs. 3.12 y 3.15)</h3>
+          <p class="slide-lead">Un <strong>Diagrama de Clases UML</strong> tiene 3 compartimentos: <span class="secondary">Nombre</span>, <span class="primary">Atributos (<code>-</code> private)</span> y <span class="accent">Operaciones (<code>+</code> public)</span>.</p>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 840 245" width="820" height="240" role="img" aria-label="Diagramas de clases UML de LibroCalificaciones y Cuenta">
+              <!-- Clase 1: LibroCalificaciones -->
+              <rect x="14" y="8" width="388" height="228" rx="10" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+              <rect x="14" y="8" width="388" height="40" rx="10" fill="rgba(24,64,244,0.34)"></rect>
+              <text x="208" y="34" text-anchor="middle" fill="#f4f7fb" font-size="16" font-weight="700">LibroCalificaciones</text>
+              <line x1="14" y1="48" x2="402" y2="48" stroke="#21b8d2" stroke-width="1.5"></line>
+              <text x="28" y="74" fill="#f47a66" font-size="13" font-family="JetBrains Mono, monospace">- nombreDelCurso : String</text>
+              <line x1="14" y1="90" x2="402" y2="90" stroke="#21b8d2" stroke-width="1.5"></line>
+              <text x="28" y="114" fill="#ffbc7d" font-size="12" font-family="JetBrains Mono, monospace">&lt;&lt;constructor&gt;&gt;</text>
+              <text x="28" y="135" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ LibroCalificaciones(nombre : String)</text>
+              <text x="28" y="160" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ establecerNombreDelCurso(n : String) : void</text>
+              <text x="28" y="185" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ obtenerNombreDelCurso() : String</text>
+              <text x="28" y="210" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ mostrarMensaje() : void</text>
+
+              <!-- Clase 2: Cuenta -->
+              <rect x="438" y="8" width="388" height="228" rx="10" fill="#0b1120" stroke="#00dbc2" stroke-width="2"></rect>
+              <rect x="438" y="8" width="388" height="40" rx="10" fill="rgba(0,219,194,0.16)"></rect>
+              <text x="632" y="34" text-anchor="middle" fill="#f4f7fb" font-size="16" font-weight="700">Cuenta</text>
+              <line x1="438" y1="48" x2="826" y2="48" stroke="#00dbc2" stroke-width="1.5"></line>
+              <text x="452" y="72" fill="#f47a66" font-size="13" font-family="JetBrains Mono, monospace">- titular : String</text>
+              <text x="452" y="92" fill="#f47a66" font-size="13" font-family="JetBrains Mono, monospace">- saldo : double</text>
+              <line x1="438" y1="104" x2="826" y2="104" stroke="#00dbc2" stroke-width="1.5"></line>
+              <text x="452" y="126" fill="#ffbc7d" font-size="12" font-family="JetBrains Mono, monospace">&lt;&lt;constructor&gt;&gt;</text>
+              <text x="452" y="147" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ Cuenta(titular:String, saldoIni:double)</text>
+              <text x="452" y="172" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ abonar(monto : double) : void</text>
+              <text x="452" y="196" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ retirar(monto : double) : boolean</text>
+              <text x="452" y="220" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ obtenerSaldo() : double</text>
+            </svg>
+          </div>
+          <p class="muted-note">Archivo ejecutable en IntelliJ: <code>ejemplos-java/src/cap03_clases_objetos/PruebaCap03.java</code></p>
+        </section>
+
+        <section>
+          <h3>Encapsulamiento y Constructor: LibroCalificaciones (Fig. 3.10)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">LibroCalificaciones.java</span>
+              <span class="code-card__tag">Cap. 3 · Sec. 3.5 y 3.7</span>
+            </div>
+            <pre><code class="language-java">public class LibroCalificaciones {
+    // Variable de instancia PRIVATE: solo los métodos de esta clase pueden acceder a ella.
+    // Por defecto, un campo String no inicializado vale null.
+    private String nombreDelCurso;
+
+    // CONSTRUCTOR: inicializa el objeto apenas nace con 'new'.
+    // Regla: mismo nombre que la clase y SIN tipo de retorno (tampoco void).
+    public LibroCalificaciones(String nombre) {
+        nombreDelCurso = nombre; // inicializa la variable de instancia
+    }
+
+    // Método establecer (setter): modifica el atributo privado de forma controlada
+    public void establecerNombreDelCurso(String nombre) {
+        nombreDelCurso = nombre;
+    }
+
+    // Método obtener (getter): devuelve el valor del atributo a quien lo solicite
+    public String obtenerNombreDelCurso() {
+        return nombreDelCurso;
+    }
+
+    // Método de comportamiento: reutiliza su propio getter (buena práctica Deitel)
+    public void mostrarMensaje() {
+        System.out.printf("¡Bienvenido al libro de calificaciones para%n%s!%n",
+                          obtenerNombreDelCurso());
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Instanciación con new: Clase de Prueba (Fig. 3.11)</h3>
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span class="code-card__file">PruebaLibroCalificaciones.java</span>
+              <span class="code-card__tag">Clase controladora (driver)</span>
+            </div>
+            <pre><code class="language-java">public class PruebaLibroCalificaciones {
+    public static void main(String[] args) {
+        // 'new' reserva memoria en el Heap e invoca al constructor con el argumento dado.
+        // Cada variable (libro1 y libro2) apunta a un objeto INDEPENDIENTE en memoria.
+        LibroCalificaciones libro1 = new LibroCalificaciones("CS101 Introducción a Java");
+        LibroCalificaciones libro2 = new LibroCalificaciones("CS102 Estructuras de Datos");
+
+        // Invocamos métodos de instancia usando el operador punto (.)
+        System.out.printf("libro1 creado para: %s%n", libro1.obtenerNombreDelCurso());
+        System.out.printf("libro2 creado para: %s%n", libro2.obtenerNombreDelCurso());
+
+        // Modificamos SOLO el estado de libro1; libro2 permanece intacto.
+        libro1.establecerNombreDelCurso("CS101 Java Orientado a Objetos");
+        libro1.mostrarMensaje();
+    }
+}</code></pre>
+          </div>
+          <div class="hint-card">
+            <span class="hint-label">Constructor predeterminado (regla clave de Java):</span>
+            <p>Si NO escribes ningún constructor, el compilador crea uno sin argumentos automáticamente. Pero en cuanto defines <strong>cualquier</strong> constructor con parámetros, Java deja de crear el constructor sin argumentos por ti.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Tipos Primitivos vs. Tipos por Referencia (Sec. 3.6)</h3>
+          <div class="split-grid">
+            <div class="diagram-stage">
+              <svg viewBox="0 0 430 225" width="420" height="220" role="img" aria-label="Comparación entre variable primitiva y variable por referencia en memoria">
+                <defs>
+                  <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#00dbc2"></path>
+                  </marker>
+                </defs>
+                <!-- Primitivo -->
+                <text x="20" y="26" fill="#21b8d2" font-size="14" font-weight="700">TIPO PRIMITIVO (int)</text>
+                <rect x="20" y="38" width="160" height="50" rx="8" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+                <text x="34" y="68" fill="#b8c4e0" font-size="13" font-family="JetBrains Mono, monospace">edad</text>
+                <text x="130" y="68" fill="#ffbc7d" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">21</text>
+                <text x="200" y="66" fill="#b8c4e0" font-size="12">Guarda el valor directo</text>
+
+                <!-- Referencia -->
+                <text x="20" y="128" fill="#00dbc2" font-size="14" font-weight="700">TIPO POR REFERENCIA (Objeto)</text>
+                <rect x="20" y="142" width="145" height="58" rx="8" fill="#0b1120" stroke="#00dbc2" stroke-width="2"></rect>
+                <text x="32" y="167" fill="#b8c4e0" font-size="12.5" font-family="JetBrains Mono, monospace">libro1</text>
+                <text x="32" y="187" fill="#00dbc2" font-size="12" font-family="JetBrains Mono, monospace">@0x4A9F</text>
+                <line x1="165" y1="171" x2="225" y2="171" stroke="#00dbc2" stroke-width="2.2" marker-end="url(#arr-acc)"></line>
+                <rect x="230" y="136" width="188" height="72" rx="10" fill="rgba(0,219,194,0.1)" stroke="#00dbc2" stroke-width="2"></rect>
+                <text x="324" y="159" text-anchor="middle" fill="#f4f7fb" font-size="12.5" font-weight="600">Objeto en Heap</text>
+                <text x="324" y="180" text-anchor="middle" fill="#ffbc7d" font-size="11.5" font-family="JetBrains Mono, monospace">nombreDelCurso:</text>
+                <text x="324" y="198" text-anchor="middle" fill="#b8c4e0" font-size="11.5" font-family="JetBrains Mono, monospace">"CS101 Java"</text>
+              </svg>
+            </div>
+            <div>
+              <div class="table-wrap">
+                <table class="table--dense">
+                  <thead>
+                    <tr><th>Tipo de campo</th><th>Valor inicial por defecto</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>byte, short, int, long</code></td><td><code>0</code></td></tr>
+                    <tr><td><code>float, double</code></td><td><code>0.0</code></td></tr>
+                    <tr><td><code>boolean</code></td><td><code>false</code></td></tr>
+                    <tr><td><code>char</code></td><td><code>'\u0000'</code></td></tr>
+                    <tr><td>Referencias (<code>String</code>, clases)</td><td><code>null</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="muted-note"><span class="primary">Atención:</span> Las <strong>variables locales</strong> (dentro de un método) NO reciben valor predeterminado; debes inicializarlas antes de leerlas.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Punto Flotante (double) y Validación: Clase Cuenta (Fig. 3.13)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">Cuenta.java</span>
+              <span class="code-card__tag">Cap. 3 · Sec. 3.8</span>
+            </div>
+            <pre><code class="language-java">public class Cuenta {
+    private double saldo; // almacena números decimales de doble precisión (64 bits)
+
+    // Constructor con validación: protege la integridad del objeto desde que nace.
+    public Cuenta(double saldoInicial) {
+        // Solo aceptamos saldos mayores que 0.0; si es negativo, saldo queda en 0.0 (por defecto)
+        if (saldoInicial &gt; 0.0) {
+            saldo = saldoInicial;
+        }
+    }
+
+    // Método para abonar (sumar) un monto al saldo actual
+    public void abonar(double monto) {
+        // Buena práctica defensiva: validar que el depósito sea positivo
+        if (monto &gt; 0.0) {
+            saldo = saldo + monto;
+        }
+    }
+
+    // Devuelve el saldo actual para mostrarlo con printf("$%.2f", cuenta.obtenerSaldo())
+    public double obtenerSaldo() {
+        return saldo;
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Cuadros de Diálogo con JOptionPane (Sec. 3.9)</h3>
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span class="code-card__file">DialogoNombre.java</span>
+              <span class="code-card__tag">GUI Opcional · javax.swing</span>
+            </div>
+            <pre><code class="language-java">import javax.swing.JOptionPane; // clase de Swing para diálogos gráficos rápidos
+
+public class DialogoNombre {
+    public static void main(String[] args) {
+        // Muestra una ventana emergente con caja de texto y devuelve un String
+        String nombre = JOptionPane.showInputDialog("¿Cuál es su nombre?");
+
+        // String.format construye una cadena con el mismo formato que printf, sin imprimirla
+        String mensaje = String.format("¡Bienvenido, %s, a la programación en Java!", nombre);
+
+        // Primer argumento 'null' centra el cuadro de diálogo en medio de la pantalla
+        JOptionPane.showMessageDialog(null, mensaje);
+    }
+}</code></pre>
+          </div>
+          <div class="box box--answer">
+            <p><span class="accent">Resumen Cap. 3:</span> Una clase bien diseñada oculta sus datos (<code>private</code>), exige un estado válido en su <strong>constructor</strong> y expone operaciones limpias (<code>public</code>).</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CAPÍTULO 4: INSTRUCCIONES DE CONTROL: PARTE 1
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 4</h2>
+          <p class="section-subtitle">Instrucciones de control: parte 1</p>
+          <p class="cover-meta">Algoritmos, seudocódigo, programación estructurada, selección (<code>if</code>, <code>if...else</code>, <code>?:</code>), ciclos <code>while</code> con contador y centinela, operadores compuestos y los 8 tipos primitivos.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Algoritmos y UML</span>
+            <span class="topic-chip">if / else / ?:</span>
+            <span class="topic-chip">while Contador</span>
+            <span class="topic-chip">while Centinela</span>
+            <span class="topic-chip">Anidamiento</span>
+            <span class="topic-chip">++c vs c++</span>
+            <span class="topic-chip">8 Tipos Primitivos</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Programación Estructurada y Diagramas de Actividad UML</h3>
+          <p class="slide-lead"><strong>Teorema de Bohm y Jacopini:</strong> Todo programa puede escribirse combinando únicamente <strong>3 estructuras de control</strong> (secuencia, selección y repetición).</p>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 210" width="860" height="205" role="img" aria-label="Diagramas UML de selección if-else y repetición while">
+              <defs>
+                <marker id="arr-uml" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#21b8d2"></path>
+                </marker>
+              </defs>
+              <!-- Panel if...else -->
+              <rect x="12" y="12" width="415" height="186" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(33,184,210,0.35)"></rect>
+              <text x="220" y="36" text-anchor="middle" fill="#21b8d2" font-size="14" font-weight="700">SELECCIÓN DOBLE: if ... else</text>
+              <!-- Diamond -->
+              <polygon points="220,52 246,74 220,96 194,74" fill="#0b1120" stroke="#ffbc7d" stroke-width="2"></polygon>
+              <line x1="194" y1="74" x2="112" y2="74" stroke="#21b8d2" stroke-width="1.8"></line>
+              <line x1="112" y1="74" x2="112" y2="104" stroke="#21b8d2" stroke-width="1.8" marker-end="url(#arr-uml)"></line>
+              <text x="148" y="66" fill="#00dbc2" font-size="11.5">[nota &gt;= 60]</text>
+              <rect x="44" y="108" width="136" height="34" rx="14" fill="rgba(0,219,194,0.14)" stroke="#00dbc2" stroke-width="1.8"></rect>
+              <text x="112" y="130" text-anchor="middle" fill="#f4f7fb" font-size="12">Imprimir "Aprobado"</text>
+
+              <line x1="246" y1="74" x2="328" y2="74" stroke="#21b8d2" stroke-width="1.8"></line>
+              <line x1="328" y1="74" x2="328" y2="104" stroke="#21b8d2" stroke-width="1.8" marker-end="url(#arr-uml)"></line>
+              <text x="288" y="66" fill="#f47a66" font-size="11.5">[nota &lt; 60]</text>
+              <rect x="260" y="108" width="136" height="34" rx="14" fill="rgba(244,122,102,0.14)" stroke="#f47a66" stroke-width="1.8"></rect>
+              <text x="328" y="130" text-anchor="middle" fill="#f4f7fb" font-size="12">Imprimir "Reprobado"</text>
+              <!-- Merge -->
+              <line x1="112" y1="142" x2="112" y2="168" stroke="#21b8d2" stroke-width="1.6"></line>
+              <line x1="328" y1="142" x2="328" y2="168" stroke="#21b8d2" stroke-width="1.6"></line>
+              <line x1="112" y1="168" x2="328" y2="168" stroke="#21b8d2" stroke-width="1.6"></line>
+              <polygon points="220,156 234,168 220,180 206,168" fill="#0b1120" stroke="#21b8d2" stroke-width="1.8"></polygon>
+
+              <!-- Panel while -->
+              <rect x="452" y="12" width="415" height="186" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(33,184,210,0.35)"></rect>
+              <text x="660" y="36" text-anchor="middle" fill="#00dbc2" font-size="14" font-weight="700">REPETICIÓN: while (condición primero)</text>
+              <polygon points="620,62 646,84 620,106 594,84" fill="#0b1120" stroke="#ffbc7d" stroke-width="2"></polygon>
+              <line x1="646" y1="84" x2="704" y2="84" stroke="#21b8d2" stroke-width="1.8" marker-end="url(#arr-uml)"></line>
+              <text x="676" y="75" text-anchor="middle" fill="#00dbc2" font-size="11.5">[true]</text>
+              <rect x="708" y="64" width="136" height="40" rx="14" fill="rgba(0,219,194,0.14)" stroke="#00dbc2" stroke-width="1.8"></rect>
+              <text x="776" y="88" text-anchor="middle" fill="#f4f7fb" font-size="12">Cuerpo del ciclo</text>
+              <!-- Loop back -->
+              <path d="M 776 104 L 776 156 L 545 156 L 545 84 L 590 84" fill="none" stroke="#ffbc7d" stroke-width="1.8" marker-end="url(#arr-uml)"></path>
+              <text x="660" y="173" text-anchor="middle" fill="#ffbc7d" font-size="11.5">Regresa a reevaluar condición</text>
+              <!-- Exit false -->
+              <line x1="620" y1="106" x2="620" y2="136" stroke="#f47a66" stroke-width="1.8" marker-end="url(#arr-uml)"></line>
+              <text x="652" y="128" fill="#f47a66" font-size="11.5">[false → sale]</text>
+            </svg>
+          </div>
+          <div class="box">
+            <p><span class="accent">Refinamiento descendente paso a paso:</span> Deitel recomienda escribir primero el <strong>seudocódigo</strong> desde lo más general (<em>"determinar el promedio de la clase"</em>) y dividirlo en pasos concretos antes de programar en Java.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Selección if...else Anidado y Operador Ternario ?:</h3>
+          <div class="code-card code-card--compact">
+            <div class="code-card__bar">
+              <span class="code-card__file">SeleccionCalificacion.java</span>
+              <span class="code-card__tag">Cap. 4 · Sec. 4.5 y 4.6</span>
+            </div>
+            <pre><code class="language-java">public class SeleccionCalificacion {
+    public static void main(String[] args) {
+        int calificacion = 84;
+
+        // Escalera if...else if...else:
+        // Java evalúa de arriba hacia abajo y ejecuta SOLO la primera rama verdadera.
+        if (calificacion &gt;= 90) {
+            System.out.println("Letra: A");
+        } else if (calificacion &gt;= 80) {
+            System.out.println("Letra: B"); // entra aquí (84 &gt;= 80) y omite el resto
+        } else if (calificacion &gt;= 70) {
+            System.out.println("Letra: C");
+        } else if (calificacion &gt;= 60) {
+            System.out.println("Letra: D");
+        } else {
+            System.out.println("Letra: F");
+        }
+
+        // Operador condicional ternario (?:) — único operador con 3 operandos en Java:
+        // Sintaxis: (condición ? valorSiVerdadero : valorSiFalso)
+        String estado = (calificacion &gt;= 60 ? "Aprobado" : "Reprobado");
+        System.out.printf("Resultado final: %s%n", estado);
+    }
+}</code></pre>
+          </div>
+          <p class="muted-note"><span class="primary">Problema del else suelto:</span> Sin llaves <code>{ }</code>, un <code>else</code> siempre se asocia con el <code>if</code> más cercano. Usa llaves siempre para evitar ambigüedades.</p>
+        </section>
+
+        <section>
+          <h3>Repetición while: Contador vs. Centinela (Sec. 4.8 y 4.9)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Criterio</th><th>Controlada por Contador (Definida)</th><th>Controlada por Centinela (Indefinida)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>¿Cuándo usarla?</td><td>Se sabe de antemano cuántas iteraciones habrá (ej. 10 alumnos).</td><td>No se sabe cuántos datos ingresará el usuario.</td></tr>
+                <tr><td>Condición de salida</td><td><code>while (contador &lt;= 10)</code></td><td><code>while (calificacion != -1)</code></td></tr>
+                <tr><td>Valor clave</td><td>Variable contadora que se incrementa en cada vuelta.</td><td><strong>Valor centinela</strong> (o bandera) que no puede ser un dato válido (ej. <code>-1</code>).</td></tr>
+                <tr><td>Riesgo típico</td><td>Error por uno (<em>off-by-one</em>) o olvidar incrementar (bucle infinito).</td><td>División por cero si el usuario ingresa el centinela de inmediato.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hint-card">
+            <span class="hint-label">Promoción y Conversión Explícita (Cast):</span>
+            <p>Al calcular <code>promedio = (double) total / contador;</code>, el operador unario <code>(double)</code> convierte temporalmente <code>total</code> a punto flotante para evitar la división entera truncada. Java promueve automáticamente <code>contador</code> a <code>double</code>.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Ejemplo Completo: Promedio con Centinela y Cast (Fig. 4.9)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">PromedioCentinela.java</span>
+              <span class="code-card__tag">Cap. 4 · Sec. 4.9</span>
+            </div>
+            <pre><code class="language-java">import java.util.Scanner;
+
+public class PromedioCentinela {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+
+        // Fase 1: Inicialización de acumuladores y contadores
+        int total = 0;                // acumula la suma de las calificaciones
+        int contadorCalificaciones = 0; // cuenta cuántas calificaciones válidas se leyeron
+
+        // Lectura inicial (priming read) ANTES del ciclo while
+        System.out.print("Escriba una calificación o -1 para terminar: ");
+        int calificacion = entrada.nextInt();
+
+        // Fase 2: Procesamiento mientras NO se ingrese el centinela (-1)
+        while (calificacion != -1) {
+            total = total + calificacion;              // acumula calificación
+            contadorCalificaciones = contadorCalificaciones + 1; // avanza contador
+
+            // Nueva lectura al final del ciclo para poder terminar algún día
+            System.out.print("Escriba una calificación o -1 para terminar: ");
+            calificacion = entrada.nextInt();
+        }
+
+        // Fase 3: Terminación (proteger contra división por cero)
+        if (contadorCalificaciones != 0) {
+            // (double) fuerza división en punto flotante en vez de división entera
+            double promedio = (double) total / contadorCalificaciones;
+            System.out.printf("Total de %d notas = %d | Promedio = %.2f%n",
+                              contadorCalificaciones, total, promedio);
+        } else {
+            System.out.println("No se introdujeron calificaciones.");
+        }
+        entrada.close();
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Control Anidado y Operadores Compuestos (Fig. 4.12)</h3>
+          <div class="split-grid split-grid--code">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">AnalisisExamen.java</span>
+                <span class="code-card__tag">Sec. 4.10 y 4.11</span>
+              </div>
+              <pre><code class="language-java">import java.util.Scanner;
+
+public class AnalisisExamen {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int aprobados = 0;
+        int reprobados = 0;
+        int estudiante = 1; // contador de 1 a 10
+
+        // Ciclo while con selección if...else ANIDADA
+        while (estudiante &lt;= 10) {
+            System.out.print("Resultado (1=aprobó, 2=reprobó): ");
+            int resultado = sc.nextInt();
+
+            if (resultado == 1) {
+                aprobados += 1;  // equivale a: aprobados = aprobados + 1
+            } else {
+                reprobados += 1; // equivale a: reprobados = reprobados + 1
+            }
+            estudiante++; // incrementa contador en 1
+        }
+
+        System.out.printf("Aprobados: %d | Reprobados: %d%n",
+                          aprobados, reprobados);
+        if (aprobados &gt; 8) {
+            System.out.println("Bono para el instructor!");
+        }
+        sc.close();
+    }
+}</code></pre>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="accent">Operadores de asignación compuestos</span>:</p>
+              <div class="table-wrap">
+                <table class="table--dense">
+                  <thead>
+                    <tr><th>Forma corta</th><th>Equivalente</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>c += 7</code></td><td><code>c = c + 7</code></td></tr>
+                    <tr><td><code>d -= 4</code></td><td><code>d = d - 4</code></td></tr>
+                    <tr><td><code>e *= 5</code></td><td><code>e = e * 5</code></td></tr>
+                    <tr><td><code>f /= 3</code></td><td><code>f = f / 3</code></td></tr>
+                    <tr><td><code>g %= 9</code></td><td><code>g = g % 9</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Preincremento (++c), Postincremento (c++) y 8 Tipos Primitivos</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">Incremento.java</span>
+                <span class="code-card__tag">Fig. 4.16</span>
+              </div>
+              <pre><code class="language-java">public class Incremento {
+    public static void main(String[] args) {
+        int c = 5;
+        System.out.println(c);   // imprime 5
+        // POSTINCREMENTO: usa el valor actual (5)
+        // y DESPUÉS suma 1 a c (pasa a 6)
+        System.out.println(c++); // imprime 5
+        System.out.println(c);   // imprime 6
+
+        c = 5;
+        System.out.println(c);   // imprime 5
+        // PREINCREMENTO: suma 1 PRIMERO (pasa a 6)
+        // y LUEGO usa el nuevo valor (6)
+        System.out.println(++c); // imprime 6
+        System.out.println(c);   // imprime 6
+    }
+}</code></pre>
+            </div>
+            <div>
+              <div class="table-wrap">
+                <table class="table--dense">
+                  <thead>
+                    <tr><th>Tipo</th><th>Tamaño</th><th>Uso / Rango</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>boolean</code></td><td>1 bit*</td><td><code>true</code> o <code>false</code></td></tr>
+                    <tr><td><code>byte</code></td><td>8 bits</td><td>-128 a 127</td></tr>
+                    <tr><td><code>char</code></td><td>16 bits</td><td>Carácter Unicode (<code>0</code> a <code>65535</code>)</td></tr>
+                    <tr><td><code>short</code></td><td>16 bits</td><td>-32,768 a 32,767</td></tr>
+                    <tr><td><code>int</code></td><td>32 bits</td><td>≈ ±2.14 × 10⁹ (entero por defecto)</td></tr>
+                    <tr><td><code>long</code></td><td>64 bits</td><td>Enteros muy grandes (sufijo <code>L</code>)</td></tr>
+                    <tr><td><code>float</code></td><td>32 bits</td><td>Decimal precisión simple (sufijo <code>f</code>)</td></tr>
+                    <tr><td><code>double</code></td><td>64 bits</td><td>Decimal doble precisión (por defecto)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="muted-note">Java es <strong>fuertemente tipado</strong> y garantiza tamaños idénticos en toda plataforma (a diferencia de C/C++).</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CAPÍTULO 5: INSTRUCCIONES DE CONTROL: PARTE 2
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 5</h2>
+          <p class="section-subtitle">Instrucciones de control: parte 2</p>
+          <p class="cover-meta">Dominio total del flujo de control: bucle <code>for</code>, interés compuesto, <code>do...while</code>, selección múltiple <code>switch</code>, <code>break</code> / <code>continue</code> y operadores lógicos en cortocircuito.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Anatomía de for</span>
+            <span class="topic-chip">Interés Compuesto</span>
+            <span class="topic-chip">do...while</span>
+            <span class="topic-chip">switch Clásico vs -&gt;</span>
+            <span class="topic-chip">yield y case null</span>
+            <span class="topic-chip">break vs continue</span>
+            <span class="topic-chip">Lógicos && || ^ !</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Anatomía del Encabezado for (Fig. 5.3)</h3>
+          <p class="slide-lead">Toda repetición controlada por contador necesita <strong>4 elementos</strong>: variable de control, valor inicial, condición de continuación e incremento/decremento. <code>for</code> reúne los 4 en una sola línea.</p>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 180" width="860" height="175" role="img" aria-label="Anatomía del encabezado de la instrucción for en Java">
+              <rect x="30" y="54" width="820" height="58" rx="10" fill="#141925" stroke="#21b8d2" stroke-width="2"></rect>
+              <text x="64" y="91" fill="#f47a66" font-size="24" font-weight="700" font-family="JetBrains Mono, monospace">for</text>
+              <text x="116" y="91" fill="#f4f7fb" font-size="24" font-family="JetBrains Mono, monospace">(</text>
+              <text x="142" y="91" fill="#00dbc2" font-size="22" font-weight="600" font-family="JetBrains Mono, monospace">int contador = 1</text>
+              <text x="366" y="91" fill="#f4f7fb" font-size="24" font-family="JetBrains Mono, monospace">;</text>
+              <text x="394" y="91" fill="#ffbc7d" font-size="22" font-weight="600" font-family="JetBrains Mono, monospace">contador &lt;= 10</text>
+              <text x="594" y="91" fill="#f4f7fb" font-size="24" font-family="JetBrains Mono, monospace">;</text>
+              <text x="622" y="91" fill="#21b8d2" font-size="22" font-weight="600" font-family="JetBrains Mono, monospace">contador++</text>
+              <text x="774" y="91" fill="#f4f7fb" font-size="24" font-family="JetBrains Mono, monospace">)</text>
+
+              <!-- Callouts -->
+              <line x1="250" y1="54" x2="250" y2="28" stroke="#00dbc2" stroke-width="1.6"></line>
+              <text x="250" y="20" text-anchor="middle" fill="#00dbc2" font-size="13" font-weight="600">1. Inicialización (solo 1 vez)</text>
+
+              <line x1="490" y1="112" x2="490" y2="146" stroke="#ffbc7d" stroke-width="1.6"></line>
+              <text x="490" y="166" text-anchor="middle" fill="#ffbc7d" font-size="13" font-weight="600">2. Condición (antes de CADA vuelta)</text>
+
+              <line x1="692" y1="54" x2="692" y2="28" stroke="#21b8d2" stroke-width="1.6"></line>
+              <text x="692" y="20" text-anchor="middle" fill="#21b8d2" font-size="13" font-weight="600">4. Incremento (al final de cada vuelta)</text>
+
+              <text x="210" y="166" text-anchor="middle" fill="#b8c4e0" font-size="12.5">3. Si la condición es true → ejecuta el cuerpo { ... }</text>
+            </svg>
+          </div>
+          <div class="box">
+            <p><span class="accent">Alcance de la variable:</span> Si declaras <code>int contador = 1</code> dentro del <code>for</code>, esa variable solo existe dentro del bucle y se destruye al terminar.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Interés Compuesto con for (Fig. 5.6)</h3>
+          <p class="slide-lead">Fórmula: <code>a = p (1 + r)ⁿ</code> · capital <code>p = $1,000.00</code>, tasa <code>r = 5%</code> durante <code>10</code> años.</p>
+          <div class="code-card code-card--compact">
+            <div class="code-card__bar">
+              <span class="code-card__file">cap05_control_parte2/ControlParte2.java</span>
+              <span class="code-card__tag">Cap. 5 · Sec. 5.4</span>
+            </div>
+            <pre><code class="language-java">public class Interes {
+    public static void main(String[] args) {
+        double principal = 1000.0; // capital inicial invertido
+        double tasa = 0.05;        // tasa de interés anual (5%)
+
+        // %s = texto | %20s = alineado a la derecha en un ancho de 20 caracteres
+        System.out.printf("%s%20s%n", "Año", "Monto en depósito");
+
+        for (int anio = 1; anio &lt;= 10; anio++) {
+            // Math.pow(base, exponente) es un método static de java.lang.Math
+            double monto = principal * Math.pow(1.0 + tasa, anio);
+
+            // %4d = ancho 4 | %,20.2f = comas de miles, ancho 20, 2 decimales
+            System.out.printf("%4d%,20.2f%n", anio, monto);
+        }
+    }
+}</code></pre>
+          </div>
+          <div class="console-out"><span class="console-out__label">SALIDA:</span>Año 1: $1,050.00  ·  Año 2: $1,102.50  ·  ...  ·  Año 10: $1,628.89</div>
+        </section>
+
+        <section>
+          <h3>Bucle do...while y Comparativa de Ciclos (Fig. 5.7)</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">PruebaDoWhile.java</span>
+                <span class="code-card__tag">Cap. 5 · Sec. 5.5</span>
+              </div>
+              <pre><code class="language-java">public class PruebaDoWhile {
+    public static void main(String[] args) {
+        int contador = 1;
+
+        // do...while evalúa la condición AL FINAL:
+        // garantiza que el cuerpo se ejecute AL MENOS UNA VEZ
+        // (muy útil para menús interactivos).
+        do {
+            System.out.printf("%d ", contador);
+            ++contador;
+        } while (contador &lt;= 10); // ¡lleva punto y coma al final!
+
+        System.out.println(); // salto de línea final
+    }
+}</code></pre>
+            </div>
+            <div>
+              <div class="table-wrap">
+                <table class="table--dense">
+                  <thead>
+                    <tr><th>Ciclo</th><th>Evaluación</th><th>Mín. ejecuciones</th><th>Ideal para</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>for</code></td><td>Al inicio</td><td>0</td><td>Repetición con contador conocido</td></tr>
+                    <tr><td><code>while</code></td><td>Al inicio</td><td>0</td><td>Repetición con centinela o condición</td></tr>
+                    <tr><td><code>do...while</code></td><td>Al final</td><td><strong>1</strong></td><td>Menús / validar entradas de usuario</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="hint-card">
+                <span class="hint-label">Buena práctica Deitel:</span>
+                <p>No uses números de punto flotante (<code>float</code>/<code>double</code>) como contadores de bucles por errores de precisión binaria (ej. <code>0.1 + 0.2 != 0.3</code>).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Selección Múltiple switch (Fig. 5.9)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">ConteoCalificacionesSwitch.java</span>
+              <span class="code-card__tag">Cap. 5 · Sec. 5.6</span>
+            </div>
+            <pre><code class="language-java">public class ConteoCalificacionesSwitch {
+    public static void main(String[] args) {
+        int[] notas = { 95, 82, 74, 100, 61, 45, 88 };
+        int aCuenta = 0, bCuenta = 0, cCuenta = 0, dCuenta = 0, fCuenta = 0;
+
+        for (int i = 0; i &lt; notas.length; i++) {
+            // La división entera notas[i] / 10 convierte el rango 0..100 en 0..10
+            switch (notas[i] / 10) {
+                case 9:  // Sin break, el flujo "cae" al siguiente case (fall-through intencional)
+                case 10: // Agrupa notas de 90 a 100
+                    ++aCuenta;
+                    break; // OBLIGATORIO para salir del switch y no seguir ejecutando otros cases
+                case 8:
+                    ++bCuenta;
+                    break;
+                case 7:
+                    ++cCuenta;
+                    break;
+                case 6:
+                    ++dCuenta;
+                    break;
+                default: // Se ejecuta cuando ningún case coincide (notas &lt; 60)
+                    ++fCuenta;
+                    break;
+            }
+        }
+        System.out.printf("A:%d  B:%d  C:%d  D:%d  F:%d%n",
+                          aCuenta, bCuenta, cCuenta, dCuenta, fCuenta);
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Switch Moderno con Flecha (-&gt;) en Java 26</h3>
+          <p class="slide-lead">Desde Java 14–26 el <code>switch</code> puede usarse como <strong>expresión que devuelve un valor</strong>, elimina el <code>break</code> obligatorio y evita el <em>fall-through</em> accidental.</p>
+          <div class="split-grid split-grid--code">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">cap05_control_parte2/ControlParte2.java</span>
+                <span class="code-card__tag">switch -&gt; y yield</span>
+              </div>
+              <pre><code class="language-java">// 1. Expresión switch (-&gt;): devuelve valor y NO usa break
+int nota = 95;
+String letra = switch (nota / 10) {
+    case 9, 10 -&gt; "A (Excelente)"; // varias etiquetas con coma
+    case 8     -&gt; "B (Sobresaliente)";
+    case 7     -&gt; "C (Bueno)";
+    case 6     -&gt; { // bloque multilínea: devuelve con 'yield'
+        System.out.println("Aprobado por mínimo");
+        yield "D (Suficiente)";
+    }
+    default    -&gt; "F (Reprobado)"; // exige exhaustividad
+}; // punto y coma obligatorio al asignar a variable
+
+// 2. Java 21–26: case null y guardas condicionales 'when'
+Object dato = "Java 26";
+String tipo = switch (dato) {
+    case null                      -&gt; "Nulo (sin NPE)";
+    case String s when s.isBlank() -&gt; "Texto vacío";
+    case String s                  -&gt; "Texto: " + s.toUpperCase();
+    case Integer n when n &gt; 0      -&gt; "Positivo: " + n;
+    default                        -&gt; "Otro tipo";
+};</code></pre>
+            </div>
+            <div>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">Sin <code>break</code>:</span> Con <code>-&gt;</code> solo se ejecuta la rama coincidente; jamás cae al siguiente <code>case</code>.</li>
+                <li><span class="accent">Comas en un <code>case</code>:</span> Agrupa valores en una línea (<code>case 9, 10 -&gt;</code> o <code>case "SAB", "DOM" -&gt;</code>).</li>
+                <li><span class="peach">Bloques con <code>yield</code>:</span> Si una rama necesita varias instrucciones <code>{ ... }</code>, usa <code>yield</code> para retornar el resultado.</li>
+                <li><span class="secondary">Java 21–26:</span> Permite <code>case null -&gt;</code> (evita <code>NullPointerException</code>) y condiciones con <code>when</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Instrucciones break vs. continue (Figs. 5.12 y 5.13)</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">PruebaBreak.java</span>
+                <span class="code-card__tag">Termina el ciclo</span>
+              </div>
+              <pre><code class="language-java">public class PruebaBreak {
+    public static void main(String[] args) {
+        int cuenta; // declarada fuera para ver su valor final
+
+        for (cuenta = 1; cuenta &lt;= 10; cuenta++) {
+            if (cuenta == 5) {
+                // break ABORTA el bucle inmediatamente
+                break;
+            }
+            System.out.printf("%d ", cuenta);
+        }
+        // Salida: 1 2 3 4
+        System.out.printf("%nSalió en cuenta = %d%n", cuenta);
+    }
+}</code></pre>
+            </div>
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">PruebaContinue.java</span>
+                <span class="code-card__tag">Salta la iteración</span>
+              </div>
+              <pre><code class="language-java">public class PruebaContinue {
+    public static void main(String[] args) {
+        for (int cuenta = 1; cuenta &lt;= 10; cuenta++) {
+            if (cuenta == 5) {
+                // continue OMITE el resto de ESTA vuelta
+                // y salta directo al incremento (cuenta++)
+                continue;
+            }
+            System.out.printf("%d ", cuenta);
+        }
+        // Salida: 1 2 3 4 6 7 8 9 10 (omitió el 5)
+        System.out.println("\nSe omitió imprimir el 5");
+    }
+}</code></pre>
+            </div>
+          </div>
+          <div class="box">
+            <p><span class="primary">Diferencia esencial:</span> <code>break</code> <strong>escapa por completo</strong> del bucle (o <code>switch</code>); <code>continue</code> <strong>pasa a la siguiente iteración</strong> del bucle actual.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Operadores Lógicos y Evaluación en Cortocircuito (Sec. 5.8)</h3>
+          <div class="split-grid split-grid--wide">
+            <div class="table-wrap">
+              <table class="table--dense">
+                <thead>
+                  <tr><th>Op.</th><th>Nombre</th><th>Resultado <code class="code--on-dark">true</code> cuando...</th><th>Cortocircuito</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>&amp;&amp;</code></td><td>AND condicional</td><td><strong>Ambas</strong> expresiones son <code>true</code></td><td><span class="accent">Sí</span> (si izq. es <code>false</code>)</td></tr>
+                  <tr><td><code>||</code></td><td>OR condicional</td><td><strong>Al menos una</strong> es <code>true</code></td><td><span class="accent">Sí</span> (si izq. es <code>true</code>)</td></tr>
+                  <tr><td><code>&amp;</code></td><td>AND lógico booleano</td><td>Ambas son <code>true</code> (evalúa ambos lados)</td><td>No</td></tr>
+                  <tr><td><code>|</code></td><td>OR inclusivo booleano</td><td>Al menos una es <code>true</code> (evalúa ambos)</td><td>No</td></tr>
+                  <tr><td><code>^</code></td><td>OR exclusivo (XOR)</td><td>Exactamente <strong>una</strong> es <code>true</code> y la otra <code>false</code></td><td>No</td></tr>
+                  <tr><td><code>!</code></td><td>NOT lógico</td><td>Invierte el valor booleano (<code>!true == false</code>)</td><td>Unario</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="box box--answer">
+                <p><span class="accent">¿Por qué importa el cortocircuito?</span></p>
+                <p>En <code>if (divisor != 0 &amp;&amp; total / divisor &gt; 5)</code>, si <code>divisor</code> es <code>0</code>, Java <strong>no evalúa</strong> el lado derecho y evita una <code>ArithmeticException</code>.</p>
+              </div>
+              <div class="hint-card">
+                <span class="hint-label">Tip de rendimiento (Deitel):</span>
+                <p>En <code>&amp;&amp;</code> pon primero la condición más probable de ser <code>false</code>; en <code>||</code> pon primero la más probable de ser <code>true</code>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CAPÍTULO 6: MÉTODOS: UN ANÁLISIS MÁS DETALLADO
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 6</h2>
+          <p class="section-subtitle">Métodos: un análisis más detallado</p>
+          <p class="cover-meta">Modularidad "divide y vencerás", métodos <code>static</code> y <code>Math</code>, pila de llamadas (<em>Call Stack</em>), promoción de argumentos, <code>Random</code>, enumeraciones <code>enum</code>, alcance y sobrecarga de métodos.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">static y Math</span>
+            <span class="topic-chip">Múltiples Parámetros</span>
+            <span class="topic-chip">Call Stack (LIFO)</span>
+            <span class="topic-chip">Lab Interactivo</span>
+            <span class="topic-chip">Random y Craps</span>
+            <span class="topic-chip">Alcance y Sobrecarga</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Modularidad, Métodos static y la Clase Math (Sec. 6.2–6.3)</h3>
+          <div class="split-grid split-grid--wide">
+            <div>
+              <ul class="feature-list feature-list--dense">
+                <li><span class="accent">Divide y vencerás:</span> Construir programas a partir de métodos pequeños, enfocados en una sola tarea, facilita depurar, mantener y reutilizar código.</li>
+                <li><span class="accent">Métodos <code>static</code>:</span> Pertenecen a la <em>clase</em>, no a un objeto particular. Se llaman con <code>NombreClase.metodo(...)</code> sin usar <code>new</code>.</li>
+                <li><span class="accent">¿Por qué <code>main</code> es <code>static</code>?</span> Porque la JVM debe poder invocarlo al iniciar la aplicación antes de que exista ningún objeto de la clase.</li>
+                <li><span class="primary">Regla crítica:</span> Un método <code>static</code> solo puede llamar directamente a otros miembros <code>static</code> de su misma clase (a menos que cree un objeto).</li>
+              </ul>
+            </div>
+            <div>
+              <div class="table-wrap">
+                <table class="table--dense">
+                  <thead>
+                    <tr><th>Método <code class="code--on-dark">Math</code></th><th>Descripción</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>Math.abs(x)</code></td><td>Valor absoluto de <code>x</code></td></tr>
+                    <tr><td><code>Math.ceil(x)</code> / <code>floor(x)</code></td><td>Redondeo hacia arriba / abajo</td></tr>
+                    <tr><td><code>Math.max(x, y)</code></td><td>Mayor entre <code>x</code> y <code>y</code></td></tr>
+                    <tr><td><code>Math.pow(x, y)</code></td><td>Potencia <code>xʸ</code></td></tr>
+                    <tr><td><code>Math.sqrt(x)</code></td><td>Raíz cuadrada de <code>x</code></td></tr>
+                    <tr><td><code>Math.PI</code> / <code>Math.E</code></td><td>Constantes <code>public static final</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Múltiples Parámetros y Promoción de Argumentos (Fig. 6.3)</h3>
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span class="code-card__file">BuscadorMaximo.java</span>
+              <span class="code-card__tag">Cap. 6 · Sec. 6.4 y 6.7</span>
+            </div>
+            <pre><code class="language-java">public class BuscadorMaximo {
+    // Declaración de un método con TRES parámetros separados por comas.
+    // Devuelve un double mediante la instrucción 'return'.
+    public double maximo(double x, double y, double z) {
+        double valorMaximo = x; // suponemos inicialmente que x es el mayor
+
+        if (y &gt; valorMaximo) {
+            valorMaximo = y; // y supera al máximo actual
+        }
+        if (z &gt; valorMaximo) {
+            valorMaximo = z; // z supera al máximo actual
+        }
+        return valorMaximo; // devuelve el resultado al punto de llamada
+    }
+
+    public static void main(String[] args) {
+        BuscadorMaximo buscador = new BuscadorMaximo();
+
+        // PROMOCIÓN AUTOMÁTICA DE ARGUMENTOS:
+        // Aunque pasamos un int (4), Java lo promueve sin pérdida a double (4.0).
+        // Cadena segura: byte -&gt; short -&gt; int -&gt; long -&gt; float -&gt; double
+        // (Lo inverso, p.ej. double -&gt; int, exige conversión explícita (cast) porque pierde decimales.)
+        double resultado = buscador.maximo(4, 9.5, 7.2);
+        System.out.printf("El máximo es: %.2f%n", resultado);
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Laboratorio Interactivo: Call Stack y Dados Random (Sec. 6.6 y 6.9)</h3>
+          <div class="lab-shell">
+            <div class="lab-toolbar">
+              <div class="toolbar-group">
+                <button type="button" class="lab-btn lab-btn--primary" id="btn-stack-step">Siguiente paso Stack</button>
+                <button type="button" class="lab-btn lab-btn--ghost" id="btn-stack-reset">Reiniciar Stack</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="lab-btn lab-btn--preset" id="btn-roll-60">Tirar 60 veces</button>
+                <button type="button" class="lab-btn lab-btn--warm" id="btn-roll-6000">Tirar 6,000 veces</button>
+                <button type="button" class="lab-btn lab-btn--danger" id="btn-roll-reset">Cero</button>
+              </div>
+            </div>
+
+            <div class="lab-feedback" id="cap6-lab-feedback" role="status" aria-live="polite">
+              Explora la pila de llamadas (LIFO) a la izquierda o simula <code>1 + random.nextInt(6)</code> a la derecha.
+            </div>
+
+            <div class="lab-grid">
+              <div class="lab-panel">
+                <div class="lab-panel__header">
+                  <span class="lab-panel__title">Pila de Llamadas (Call Stack · LIFO)</span>
+                  <span class="lab-panel__metrics">Marcos: <strong class="accent" id="callstack-depth">1</strong></span>
+                </div>
+                <div class="lab-panel__body" id="callstack-stage"></div>
+              </div>
+
+              <div class="lab-panel">
+                <div class="lab-panel__header">
+                  <span class="lab-panel__title">Frecuencia de Dado · <code>1 + nextInt(6)</code></span>
+                  <span class="lab-panel__metrics">Tiros: <strong class="peach" id="dice-total">0</strong></span>
+                </div>
+                <div class="lab-panel__body">
+                  <div class="dice-bars" id="dice-bars"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Números Aleatorios y Enumeraciones: Juego de Craps (Fig. 6.9)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">Craps.java</span>
+              <span class="code-card__tag">Cap. 6 · Sec. 6.9 y 6.10</span>
+            </div>
+            <pre><code class="language-java">import java.util.Random;
+
+public class Craps {
+    // Generador pseudoaleatorio compartido (static final = constante de clase)
+    private static final Random aleatorios = new Random();
+
+    // enum define un conjunto fijo y seguro de constantes con nombre (tipo por referencia)
+    private enum Estado { CONTINUA, GANO, PERDIO };
+
+    public void jugar() {
+        int miPunto = 0; // almacena el punto si no gana ni pierde en el primer tiro
+        Estado estadoJuego;
+        int sumaDeDados = tirarDados(); // primer tiro
+
+        switch (sumaDeDados) {
+            case 7: case 11: // gana en el primer tiro con 7 u 11
+                estadoJuego = Estado.GANO;
+                break;
+            case 2: case 3: case 12: // pierde ("craps") en el primer tiro
+                estadoJuego = Estado.PERDIO;
+                break;
+            default: // guarda el punto y sigue lanzando
+                estadoJuego = Estado.CONTINUA;
+                miPunto = sumaDeDados;
+                System.out.printf("El punto es %d%n", miPunto);
+                break;
+        }
+
+        while (estadoJuego == Estado.CONTINUA) {
+            sumaDeDados = tirarDados();
+            if (sumaDeDados == miPunto) estadoJuego = Estado.GANO;
+            else if (sumaDeDados == 7)  estadoJuego = Estado.PERDIO;
+        }
+        System.out.println(estadoJuego == Estado.GANO ? "¡El jugador gana!" : "El jugador pierde.");
+    }
+
+    // Fórmula general de Deitel: valorDesplazamiento + aleatorios.nextInt(factorEscalamiento)
+    public int tirarDados() {
+        int dado1 = 1 + aleatorios.nextInt(6); // produce 1..6 (desplazamiento=1, escala=6)
+        int dado2 = 1 + aleatorios.nextInt(6);
+        int suma = dado1 + dado2;
+        System.out.printf("El jugador tiró %d + %d = %d%n", dado1, dado2, suma);
+        return suma;
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Alcance (Scope) y Sobrecarga de Métodos (Sec. 6.11–6.12)</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">Alcance.java</span>
+                <span class="code-card__tag">Fig. 6.11 · Shadowing</span>
+              </div>
+              <pre><code class="language-java">public class Alcance {
+    // Campo de instancia: visible en toda la clase
+    private int x = 1;
+
+    public void usarVariableLocal() {
+        // Variable local con el MISMO nombre x:
+        // OCULTA (shadows) al campo de instancia x
+        int x = 25;
+        ++x; // modifica SOLO la variable local (26)
+        System.out.println("x local = " + x);
+    }
+
+    public void usarCampo() {
+        // No hay variable local x: modifica el campo
+        x *= 10; // campo x pasa de 1 a 10
+        System.out.println("x campo = " + x);
+    }
+}</code></pre>
+            </div>
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">SobrecargaMetodos.java</span>
+                <span class="code-card__tag">Fig. 6.13 · Overloading</span>
+              </div>
+              <pre><code class="language-java">public class SobrecargaMetodos {
+    // Sobrecarga: MISMO nombre, pero DISTINTA
+    // lista de parámetros (tipo, número u orden).
+
+    // Versión 1: recibe int
+    public int cuadrado(int valorInt) {
+        return valorInt * valorInt;
+    }
+
+    // Versión 2: recibe double (firma distinta)
+    public double cuadrado(double valorDouble) {
+        return valorDouble * valorDouble;
+    }
+
+    // ¡ERROR DE COMPILACIÓN!
+    // Cambiar SOLO el tipo de retorno NO sobrecarga:
+    // public double cuadrado(int x) { ... }
+}</code></pre>
+            </div>
+          </div>
+          <p class="muted-note"><span class="accent">Firma de un método:</span> Nombre del método + número, tipos y orden de sus parámetros (el tipo de retorno <strong>no</strong> forma parte de la firma para sobrecarga).</p>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CAPÍTULO 7: ARREGLOS
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 7</h2>
+          <p class="section-subtitle">Arreglos (Arrays)</p>
+          <p class="cover-meta">Arreglos unidimensionales, listas inicializadoras, excepciones de límites, <code>for</code> mejorado, simulación de cartas, paso de arreglos a métodos, matrices 2D, <code>varargs</code> y <code>String[] args</code>.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Índices 0..n-1</span>
+            <span class="topic-chip">Encuestas e Histogramas</span>
+            <span class="topic-chip">for Mejorado</span>
+            <span class="topic-chip">PaqueteDeCartas</span>
+            <span class="topic-chip">Referencia vs Valor</span>
+            <span class="topic-chip">Matrices 2D</span>
+            <span class="topic-chip">varargs y args</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Estructura en Memoria, Declaración y length (Sec. 7.2–7.3)</h3>
+          <p class="slide-lead">Un arreglo en Java es un <strong>objeto</strong> de tamaño fijo que almacena elementos del <strong>mismo tipo</strong> en posiciones contiguas indexadas desde <code>0</code> hasta <code>arreglo.length - 1</code>.</p>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 140" width="860" height="136" role="img" aria-label="Arreglo en memoria con índices del 0 al 5 y valores">
+              <text x="16" y="76" fill="#00dbc2" font-size="16" font-weight="700" font-family="JetBrains Mono, monospace">int[] c =</text>
+              <!-- Cells -->
+              <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+                <rect x="128" y="42" width="110" height="54" rx="6" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+                <text x="183" y="30" fill="#ffbc7d" font-size="13">c[0]</text>
+                <text x="183" y="75" fill="#f4f7fb" font-size="18" font-weight="700">-45</text>
+
+                <rect x="246" y="42" width="110" height="54" rx="6" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+                <text x="301" y="30" fill="#ffbc7d" font-size="13">c[1]</text>
+                <text x="301" y="75" fill="#f4f7fb" font-size="18" font-weight="700">6</text>
+
+                <rect x="364" y="42" width="110" height="54" rx="6" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+                <text x="419" y="30" fill="#ffbc7d" font-size="13">c[2]</text>
+                <text x="419" y="75" fill="#f4f7fb" font-size="18" font-weight="700">0</text>
+
+                <rect x="482" y="42" width="110" height="54" rx="6" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+                <text x="537" y="30" fill="#ffbc7d" font-size="13">c[3]</text>
+                <text x="537" y="75" fill="#f4f7fb" font-size="18" font-weight="700">72</text>
+
+                <rect x="600" y="42" width="110" height="54" rx="6" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+                <text x="655" y="30" fill="#ffbc7d" font-size="13">c[4]</text>
+                <text x="655" y="75" fill="#f4f7fb" font-size="18" font-weight="700">1543</text>
+
+                <rect x="718" y="42" width="110" height="54" rx="6" fill="#0b1120" stroke="#00dbc2" stroke-width="2"></rect>
+                <text x="773" y="30" fill="#00dbc2" font-size="13">c[5]</text>
+                <text x="773" y="75" fill="#00dbc2" font-size="18" font-weight="700">-89</text>
+              </g>
+              <text x="478" y="124" text-anchor="middle" fill="#b8c4e0" font-size="13.5">c.length == 6  |  Primer índice: 0  |  Último índice válido: c.length - 1 (5)</text>
+            </svg>
+          </div>
+          <div class="code-card code-card--compact">
+            <div class="code-card__bar">
+              <span class="code-card__file">InicArreglo.java</span>
+              <span class="code-card__tag">Dos formas de crear arreglos</span>
+            </div>
+            <pre><code class="language-java">// Forma 1: Declarar y reservar espacio con 'new' (todos los elementos inician en 0)
+int[] arregloA = new int[10]; // 10 enteros inicializados automáticamente en 0
+
+// Forma 2: Lista inicializadora (el compilador deduce el tamaño = 6)
+int[] arregloB = { -45, 6, 0, 72, 1543, -89 };
+
+// ¡OJO! length en arreglos es un CAMPO (sin paréntesis), distinto de String.length()
+System.out.println("Tamaño de arregloB: " + arregloB.length); // imprime 6</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Frecuencias, Manejo de Límites y for Mejorado (Figs. 7.8 y 7.12)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">EncuestaEstudiantes.java</span>
+              <span class="code-card__tag">Cap. 7 · Sec. 7.4 y 7.6</span>
+            </div>
+            <pre><code class="language-java">public class EncuestaEstudiantes {
+    public static void main(String[] args) {
+        // Respuestas de estudiantes del 1 al 5 (incluimos un valor inválido 14 a propósito)
+        int[] respuestas = { 1, 2, 5, 4, 3, 5, 2, 1, 3, 3, 1, 4, 3, 14 };
+
+        // Frecuencia tiene 6 posiciones (0..5); ignoramos el índice 0 para mapear 1..5 directo
+        int[] frecuencia = new int[6];
+
+        // Recorrido clásico con índice para contar cuántas veces aparece cada calificación
+        for (int i = 0; i &lt; respuestas.length; i++) {
+            try {
+                // Usa el valor de respuestas[i] como ÍNDICE en frecuencia[]
+                ++frecuencia[respuestas[i]];
+            } catch (ArrayIndexOutOfBoundsException e) {
+                // Java verifica SIEMPRE los límites en tiempo de ejecución (seguridad de memoria)
+                System.out.printf("Índice inválido en respuestas[%d] = %d%n", i, respuestas[i]);
+            }
+        }
+
+        // INSTRUCCIÓN FOR MEJORADA (for-each): ideal para LEER todos los elementos sin índice.
+        // Limitación: NO sirve para modificar las celdas del arreglo ni conocer el índice actual.
+        int totalValidos = 0;
+        for (int cuenta : frecuencia) {
+            totalValidos += cuenta;
+        }
+        System.out.printf("Total de respuestas válidas contabilizadas: %d%n", totalValidos);
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Diagrama de Clases UML: PaqueteDeCartas y Carta (Sec. 7.5)</h3>
+          <p class="slide-lead">Modelado orientado a objetos de un mazo: un objeto <code>PaqueteDeCartas</code> compone exactamente <strong>52</strong> objetos <code>Carta</code> dentro de un arreglo de referencias.</p>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 860 225" width="840" height="220" role="img" aria-label="Diagrama de clases UML de PaqueteDeCartas compuesto por 52 objetos Carta">
+              <!-- PaqueteDeCartas -->
+              <rect x="14" y="14" width="385" height="196" rx="10" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+              <rect x="14" y="14" width="385" height="38" rx="10" fill="rgba(24,64,244,0.34)"></rect>
+              <text x="206" y="39" text-anchor="middle" fill="#f4f7fb" font-size="15.5" font-weight="700">PaqueteDeCartas</text>
+              <line x1="14" y1="52" x2="399" y2="52" stroke="#21b8d2" stroke-width="1.5"></line>
+              <text x="28" y="75" fill="#f47a66" font-size="12.5" font-family="JetBrains Mono, monospace">- paquete : Carta[]</text>
+              <text x="28" y="95" fill="#f47a66" font-size="12.5" font-family="JetBrains Mono, monospace">- cartaActual : int</text>
+              <text x="28" y="115" fill="#ffbc7d" font-size="12" font-family="JetBrains Mono, monospace">- NUMERO_DE_CARTAS : int = 52 {static}</text>
+              <line x1="14" y1="128" x2="399" y2="128" stroke="#21b8d2" stroke-width="1.5"></line>
+              <text x="28" y="152" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ PaqueteDeCartas()</text>
+              <text x="28" y="174" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ barajar() : void</text>
+              <text x="28" y="196" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ repartirCarta() : Carta</text>
+
+              <!-- Composición 1 a 52 -->
+              <polygon points="399,112 411,103 423,112 411,121" fill="#ffbc7d" stroke="#ffbc7d" stroke-width="1.5"></polygon>
+              <line x1="423" y1="112" x2="526" y2="112" stroke="#ffbc7d" stroke-width="2"></line>
+              <text x="436" y="99" fill="#b8c4e0" font-size="12" font-weight="600">1</text>
+              <text x="475" y="132" text-anchor="middle" fill="#ffbc7d" font-size="12">contiene</text>
+              <text x="504" y="99" fill="#00dbc2" font-size="12.5" font-weight="700">52</text>
+
+              <!-- Carta -->
+              <rect x="526" y="30" width="320" height="164" rx="10" fill="#0b1120" stroke="#00dbc2" stroke-width="2"></rect>
+              <rect x="526" y="30" width="320" height="38" rx="10" fill="rgba(0,219,194,0.16)"></rect>
+              <text x="686" y="55" text-anchor="middle" fill="#f4f7fb" font-size="15.5" font-weight="700">Carta</text>
+              <line x1="526" y1="68" x2="846" y2="68" stroke="#00dbc2" stroke-width="1.5"></line>
+              <text x="542" y="92" fill="#f47a66" font-size="12.5" font-family="JetBrains Mono, monospace">- cara : String {final}</text>
+              <text x="542" y="112" fill="#f47a66" font-size="12.5" font-family="JetBrains Mono, monospace">- palo : String {final}</text>
+              <line x1="526" y1="126" x2="846" y2="126" stroke="#00dbc2" stroke-width="1.5"></line>
+              <text x="542" y="150" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ Carta(cara:String, palo:String)</text>
+              <text x="542" y="174" fill="#00dbc2" font-size="12.5" font-family="JetBrains Mono, monospace">+ toString() : String</text>
+            </svg>
+          </div>
+          <p class="muted-note">Archivo ejecutable en IntelliJ: <code>ejemplos-java/src/cap07_arreglos/ArreglosCompletos.java</code></p>
+        </section>
+
+        <section>
+          <h3>Caso Práctico: Barajar y Repartir Cartas (Figs. 7.9–7.10)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">PaqueteDeCartas.java</span>
+              <span class="code-card__tag">Cap. 7 · Sec. 7.5 · Arreglo de Objetos</span>
+            </div>
+            <pre><code class="language-java">import java.util.Random;
+
+class Carta {
+    private String cara; // "As", "Dos", ..., "Rey"
+    private String palo; // "Corazones", "Diamantes", "Tréboles", "Espadas"
+
+    public Carta(String caraCarta, String paloCarta) {
+        this.cara = caraCarta;
+        this.palo = paloCarta;
+    }
+    public String toString() { return cara + " de " + palo; }
+}
+
+public class PaqueteDeCartas {
+    private Carta[] paquete; // arreglo de REFERENCIAS a objetos Carta
+    private int cartaActual; // índice de la siguiente carta a repartir (0..51)
+    private static final int NUMERO_DE_CARTAS = 52;
+    private static final Random aleatorios = new Random();
+
+    public PaqueteDeCartas() {
+        String[] caras = { "As","Dos","Tres","Cuatro","Cinco","Seis",
+                           "Siete","Ocho","Nueve","Diez","Joto","Reina","Rey" };
+        String[] palos = { "Corazones", "Diamantes", "Tréboles", "Espadas" };
+
+        paquete = new Carta[NUMERO_DE_CARTAS]; // crea arreglo de 52 referencias (todas null)
+        cartaActual = 0;
+
+        // Truco elegante de Deitel con % y /:
+        // cuenta % 13 recorre 0..12 (caras) | cuenta / 13 cambia 0..3 (palos)
+        for (int cuenta = 0; cuenta &lt; paquete.length; cuenta++) {
+            paquete[cuenta] = new Carta(caras[cuenta % 13], palos[cuenta / 13]);
+        }
+    }
+
+    public void barajar() {
+        cartaActual = 0;
+        // Algoritmo de intercambio: cada carta i se intercambia con una posición aleatoria j
+        for (int primera = 0; primera &lt; paquete.length; primera++) {
+            int segunda = aleatorios.nextInt(NUMERO_DE_CARTAS);
+            Carta temp = paquete[primera];
+            paquete[primera] = paquete[segunda];
+            paquete[segunda] = temp;
+        }
+    }
+
+    public Carta repartirCarta() {
+        return (cartaActual &lt; paquete.length) ? paquete[cartaActual++] : null;
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Paso de Arreglos a Métodos: Referencia vs. Elemento (Fig. 7.13)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">PasoArreglo.java</span>
+              <span class="code-card__tag">Cap. 7 · Sec. 7.7</span>
+            </div>
+            <pre><code class="language-java">public class PasoArreglo {
+    public static void main(String[] args) {
+        int[] arreglo = { 1, 2, 3, 4, 5 };
+
+        // 1. Pasamos el arreglo completo: Java pasa una COPIA DE LA REFERENCIA al mismo arreglo.
+        //    Por lo tanto, el método SÍ modifica los elementos originales en memoria.
+        modificarArreglo(arreglo); // ahora arreglo es { 2, 4, 6, 8, 10 }
+
+        // 2. Pasamos un elemento primitivo individual (arreglo[3] vale 8):
+        //    Java pasa una COPIA DEL VALOR (paso por valor). El original NO cambia.
+        modificarElemento(arreglo[3]); // dentro vale 16, pero arreglo[3] sigue siendo 8!
+
+        System.out.printf("arreglo[3] tras modificarElemento: %d%n", arreglo[3]); // imprime 8
+    }
+
+    public static void modificarArreglo(int[] arreglo2) {
+        for (int i = 0; i &lt; arreglo2.length; i++) {
+            arreglo2[i] *= 2; // altera directamente el objeto arreglo original
+        }
+    }
+
+    public static void modificarElemento(int elemento) {
+        elemento *= 2; // solo cambia la copia local del parámetro
+        System.out.printf("Valor dentro de modificarElemento: %d%n", elemento); // 16
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Arreglos Multidimensionales (Matrices 2D) (Fig. 7.17)</h3>
+          <p class="slide-lead">En Java una matriz 2D es en realidad un <strong>arreglo de arreglos</strong>, por lo que cada fila puede tener incluso distinta longitud (<em>arreglos irregulares</em>).</p>
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span class="code-card__file">InicArreglo2D.java</span>
+              <span class="code-card__tag">Cap. 7 · Sec. 7.9 y 7.10</span>
+            </div>
+            <pre><code class="language-java">public class InicArreglo2D {
+    public static void main(String[] args) {
+        // Matriz regular 2x3 (2 filas, 3 columnas cada una)
+        int[][] matrizRegular = { { 1, 2, 3 }, { 4, 5, 6 } };
+
+        // Matriz IRREGULAR (jagged array): fila 0 tiene 2 cols, fila 1 tiene 1, fila 2 tiene 3
+        int[][] matrizIrregular = { { 1, 2 }, { 3 }, { 4, 5, 6 } };
+
+        imprimirArreglo(matrizRegular);
+        imprimirArreglo(matrizIrregular);
+    }
+
+    public static void imprimirArreglo(int[][] arreglo) {
+        // Bucle externo recorre las FILAS (arreglo.length)
+        for (int fila = 0; fila &lt; arreglo.length; fila++) {
+            // Bucle interno recorre las COLUMNAS de ESA fila (arreglo[fila].length)
+            for (int col = 0; col &lt; arreglo[fila].length; col++) {
+                System.out.printf("%d  ", arreglo[fila][col]);
+            }
+            System.out.println(); // salto de línea al terminar cada fila
+        }
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Argumentos de Longitud Variable (varargs) y Línea de Comandos</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">PruebaVarargs.java</span>
+                <span class="code-card__tag">Fig. 7.20 · Sec. 7.11</span>
+              </div>
+              <pre><code class="language-java">public class PruebaVarargs {
+    // Los puntos suspensivos (...) indican varargs:
+    // Java empaqueta todos los argumentos en un arreglo
+    // double[] llamado 'numeros'.
+    // Regla: varargs DEBE ser el último parámetro.
+    public static double promedio(double... numeros) {
+        double total = 0.0;
+        for (double d : numeros) {
+            total += d;
+        }
+        return total / numeros.length;
+    }
+
+    public static void main(String[] args) {
+        // Se puede invocar con 2, 3, 4 o N argumentos:
+        System.out.println(promedio(10.0, 20.0));
+        System.out.println(promedio(10.0, 20.0, 30.0, 40.0));
+    }
+}</code></pre>
+            </div>
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">ArgsConsola.java</span>
+                <span class="code-card__tag">Fig. 7.21 · Sec. 7.12</span>
+              </div>
+              <pre><code class="language-java">public class ArgsConsola {
+    // Ejemplo en terminal: java ArgsConsola 5 0 4
+    // args recibirá { "5", "0", "4" } como Strings
+    public static void main(String[] args) {
+        if (args.length != 3) {
+            System.out.println("Uso: java ArgsConsola tam ini inc");
+            return;
+        }
+        // Integer.parseInt convierte String -&gt; int
+        int longitud = Integer.parseInt(args[0]);
+        int inicial  = Integer.parseInt(args[1]);
+        int inc      = Integer.parseInt(args[2]);
+
+        int[] datos = new int[longitud];
+        for (int i = 0; i &lt; datos.length; i++) {
+            datos[i] = inicial + inc * i;
+        }
+    }
+}</code></pre>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CAPÍTULO 8: CLASES Y OBJETOS: UN ANÁLISIS MÁS DETALLADO
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 8</h2>
+          <p class="section-subtitle">Clases y objetos: un análisis más detallado</p>
+          <p class="cover-meta">Diseño robusto de clases: caso práctico <code>Tiempo1</code>/<code>Tiempo2</code>, referencia <code>this</code>, constructores sobrecargados, <strong>composición</strong> ("tiene un"), <code>enum</code> con atributos, <code>static</code>, <code>final</code>, GC y paquetes.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Tiempo1 y toString</span>
+            <span class="topic-chip">this y this(...)</span>
+            <span class="topic-chip">Composición (Fecha/Empleado)</span>
+            <span class="topic-chip">enum Avanzado</span>
+            <span class="topic-chip">static y GC</span>
+            <span class="topic-chip">final y Paquetes</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Clase Tiempo2: Referencia this y Constructores Sobrecargados (Fig. 8.5)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">Tiempo2.java</span>
+              <span class="code-card__tag">Cap. 8 · Sec. 8.4 y 8.5</span>
+            </div>
+            <pre><code class="language-java">public class Tiempo2 {
+    private int hora;    // 0 - 23
+    private int minuto;  // 0 - 59
+    private int segundo; // 0 - 59
+
+    // CONSTRUCTORES SOBRECARGADOS encadenados con this(...):
+    // Evitan duplicar lógica de validación; todos delegan al constructor de 3 argumentos.
+    public Tiempo2() { this(0, 0, 0); }                          // 00:00:00
+    public Tiempo2(int h) { this(h, 0, 0); }                     // h:00:00
+    public Tiempo2(int h, int m) { this(h, m, 0); }              // h:m:00
+    public Tiempo2(Tiempo2 t) { this(t.hora, t.minuto, t.segundo); } // constructor copia
+
+    // Constructor principal: valida todos los valores a través de los setters
+    public Tiempo2(int h, int m, int s) {
+        establecerTiempo(h, m, s);
+    }
+
+    public void establecerTiempo(int hora, int minuto, int segundo) {
+        // 'this.hora' distingue el campo de instancia del parámetro local 'hora'
+        this.hora    = (hora    &gt;= 0 &amp;&amp; hora    &lt; 24) ? hora    : 0;
+        this.minuto  = (minuto  &gt;= 0 &amp;&amp; minuto  &lt; 60) ? minuto  : 0;
+        this.segundo = (segundo &gt;= 0 &amp;&amp; segundo &lt; 60) ? segundo : 0;
+    }
+
+    // %02d rellena con ceros a la izquierda (ej. 07:05:09)
+    public String aStringUniversal() {
+        return String.format("%02d:%02d:%02d", hora, minuto, segundo);
+    }
+
+    // toString() se invoca automáticamente al imprimir un objeto con System.out.println(t)
+    public String toString() {
+        return String.format("%d:%02d:%02d %s",
+            ((hora == 0 || hora == 12) ? 12 : hora % 12),
+            minuto, segundo, (hora &lt; 12 ? "AM" : "PM"));
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Composición: Relación "Tiene Un" (Figs. 8.7 y 8.8)</h3>
+          <div class="split-grid split-grid--code">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">Fecha.java &amp; Empleado.java</span>
+                <span class="code-card__tag">Cap. 8 · Sec. 8.8</span>
+              </div>
+              <pre><code class="language-java">class Fecha {
+    private int mes, dia, anio;
+
+    public Fecha(int mes, int dia, int anio) {
+        this.mes  = (mes &gt; 0 &amp;&amp; mes &lt;= 12) ? mes : 1;
+        this.anio = anio;
+        this.dia  = comprobarDia(dia); // valida día según mes y año bisiesto
+    }
+
+    private int comprobarDia(int diaPrueba) {
+        int[] diasPorMes = { 0,31,28,31,30,31,30,31,31,30,31,30,31 };
+        if (diaPrueba &gt; 0 &amp;&amp; diaPrueba &lt;= diasPorMes[mes]) return diaPrueba;
+        // Verificación de 29 de febrero en año bisiesto
+        if (mes == 2 &amp;&amp; diaPrueba == 29 &amp;&amp;
+           (anio % 400 == 0 || (anio % 4 == 0 &amp;&amp; anio % 100 != 0)))
+            return diaPrueba;
+        return 1; // mantiene el objeto en un estado consistente
+    }
+    public String toString() { return String.format("%d/%d/%d", dia, mes, anio); }
+}
+
+public class Empleado {
+    private String primerNombre;
+    private String apellidoPaterno;
+    // COMPOSICIÓN: un Empleado "TIENE UNA" fechaNacimiento y una fechaContratacion
+    private Fecha fechaNacimiento;
+    private Fecha fechaContratacion;
+
+    public Empleado(String nombre, String apellido, Fecha nac, Fecha contrato) {
+        this.primerNombre = nombre;
+        this.apellidoPaterno = apellido;
+        this.fechaNacimiento = nac;
+        this.fechaContratacion = contrato;
+    }
+
+    public String toString() {
+        return String.format("%s, %s | Contratado: %s | Nac: %s",
+            apellidoPaterno, primerNombre, fechaContratacion, fechaNacimiento);
+    }
+}</code></pre>
+            </div>
+            <div>
+              <div class="diagram-stage">
+                <svg viewBox="0 0 330 278" width="320" height="270" role="img" aria-label="Diagrama de clases UML de composición entre Empleado y Fecha">
+                  <rect x="10" y="6" width="310" height="104" rx="9" fill="#0b1120" stroke="#00dbc2" stroke-width="2"></rect>
+                  <rect x="10" y="6" width="310" height="28" rx="9" fill="rgba(0,219,194,0.16)"></rect>
+                  <text x="165" y="25" text-anchor="middle" fill="#f4f7fb" font-size="14" font-weight="700">Empleado</text>
+                  <line x1="10" y1="34" x2="320" y2="34" stroke="#00dbc2" stroke-width="1.3"></line>
+                  <text x="20" y="52" fill="#f47a66" font-size="11.5" font-family="JetBrains Mono, monospace">- primerNombre, apellido : String</text>
+                  <text x="20" y="68" fill="#f47a66" font-size="11.5" font-family="JetBrains Mono, monospace">- fechaNac, fechaContrato : Fecha</text>
+                  <line x1="10" y1="78" x2="320" y2="78" stroke="#00dbc2" stroke-width="1.3"></line>
+                  <text x="20" y="98" fill="#00dbc2" font-size="11.5" font-family="JetBrains Mono, monospace">+ toString() : String</text>
+
+                  <!-- Composition diamond -->
+                  <polygon points="165,110 173,120 165,130 157,120" fill="#ffbc7d" stroke="#ffbc7d" stroke-width="1.5"></polygon>
+                  <line x1="165" y1="130" x2="165" y2="160" stroke="#ffbc7d" stroke-width="2"></line>
+                  <text x="178" y="146" fill="#ffbc7d" font-size="12" font-weight="600">1 ◆── 2 (tiene)</text>
+
+                  <rect x="10" y="160" width="310" height="110" rx="9" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+                  <rect x="10" y="160" width="310" height="28" rx="9" fill="rgba(24,64,244,0.34)"></rect>
+                  <text x="165" y="179" text-anchor="middle" fill="#f4f7fb" font-size="14" font-weight="700">Fecha</text>
+                  <line x1="10" y1="188" x2="320" y2="188" stroke="#21b8d2" stroke-width="1.3"></line>
+                  <text x="20" y="206" fill="#f47a66" font-size="11.5" font-family="JetBrains Mono, monospace">- mes, dia, anio : int</text>
+                  <line x1="10" y1="216" x2="320" y2="216" stroke="#21b8d2" stroke-width="1.3"></line>
+                  <text x="20" y="236" fill="#ffbc7d" font-size="11.5" font-family="JetBrains Mono, monospace">- comprobarDia(d : int) : int</text>
+                  <text x="20" y="256" fill="#00dbc2" font-size="11.5" font-family="JetBrains Mono, monospace">+ toString() : String</text>
+                </svg>
+              </div>
+              <div class="hint-card">
+                <span class="hint-label">Reutilización de software:</span>
+                <p>La <strong>composición</strong> permite construir objetos complejos combinando objetos ya probados (relación <em>"tiene un"</em>) sin acoplarse a una jerarquía de herencia.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Enumeraciones Avanzadas (enum con Campos y Métodos) (Fig. 8.10)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">Libro.java</span>
+              <span class="code-card__tag">Cap. 8 · Sec. 8.9</span>
+            </div>
+            <pre><code class="language-java">import java.util.EnumSet;
+
+// En Java, un enum es una CLASE especial cuyas instancias son constantes public static final.
+public enum Libro {
+    // Cada constante invoca al constructor privado del enum con sus propios datos
+    JHTP7("Cómo programar en Java 7e", "2008"),
+    CHTP5("Cómo programar en C 5e", "2007"),
+    IW3HTP4("Internet y World Wide Web", "2008"),
+    CPPHTP6("Cómo programar en C++ 6e", "2008");
+
+    // Campos de instancia de cada constante (idealmente final e inmutables)
+    private final String titulo;
+    private final String anioCopyright;
+
+    // El constructor de un enum SIEMPRE es privado (no puedes hacer 'new Libro(...)')
+    Libro(String titulo, String anioCopyright) {
+        this.titulo = titulo;
+        this.anioCopyright = anioCopyright;
+    }
+
+    public String obtenerTitulo() { return titulo; }
+    public String obtenerAnioCopyright() { return anioCopyright; }
+
+    public static void main(String[] args) {
+        // Libro.values() devuelve un arreglo con todas las constantes en orden de declaración
+        for (Libro libro : Libro.values()) {
+            System.out.printf("%-10s %-30s %s%n",
+                libro, libro.obtenerTitulo(), libro.obtenerAnioCopyright());
+        }
+        // EnumSet.range permite iterar un subrango específico de constantes
+        for (Libro l : EnumSet.range(Libro.JHTP7, Libro.IW3HTP4)) {
+            System.out.println("En rango: " + l.obtenerTitulo());
+        }
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Miembros static, static import y Recolección de Basura (Sec. 8.10–8.12)</h3>
+          <div class="split-grid split-grid--code">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">EmpleadoStatic.java</span>
+                <span class="code-card__tag">Fig. 8.12 y 8.14</span>
+              </div>
+              <pre><code class="language-java">// static import permite usar sqrt y PI sin escribir Math.
+import static java.lang.Math.*;
+
+public class EmpleadoStatic {
+    private String nombre;
+    // Variable de CLASE (static): existe UNA SOLA copia
+    // compartida entre TODOS los objetos EmpleadoStatic.
+    private static int cuenta = 0;
+
+    public EmpleadoStatic(String nombre) {
+        this.nombre = nombre;
+        ++cuenta; // incrementa el contador global de objetos vivos
+    }
+
+    // Método static: se invoca como EmpleadoStatic.obtenerCuenta()
+    // incluso cuando todavía existen 0 objetos creados.
+    public static int obtenerCuenta() {
+        return cuenta;
+    }
+
+    public static void main(String[] args) {
+        EmpleadoStatic e1 = new EmpleadoStatic("Susan");
+        EmpleadoStatic e2 = new EmpleadoStatic("Bob");
+        System.out.println("Total creados: " + EmpleadoStatic.obtenerCuenta()); // 2
+        System.out.printf("sqrt(900) = %.1f, PI = %.4f%n", sqrt(900.0), PI);
+
+        // Al perder referencias, e1 y e2 quedan elegibles para el Garbage Collector
+        e1 = null;
+        e2 = null;
+    }
+}</code></pre>
+            </div>
+            <div>
+              <ul class="feature-list feature-list--dense">
+                <li><span class="accent">1 copia por clase:</span> Un campo <code>static</code> vive en la clase, no duplicado en cada objeto.</li>
+                <li><span class="primary">Restricción clave:</span> Dentro de un método <code>static</code> NO existe la referencia <code>this</code> y NO puedes acceder directamente a campos de instancia.</li>
+                <li><span class="peach">Garbage Collector (GC):</span> La JVM libera automáticamente la memoria de los objetos que ya no tienen ninguna referencia activa.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Variables final, Paquetes y Control de Acceso (Sec. 8.13–8.17)</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">IncrementoFinal.java</span>
+                <span class="code-card__tag">Fig. 8.15 · Principio de menor privilegio</span>
+              </div>
+              <pre><code class="language-java">// Declara el paquete (DEBE ser la primera línea ejecutable)
+package com.deitel.cap08;
+
+public class IncrementoFinal {
+    private int total = 0;
+    // Variable 'final': su valor NO puede cambiar jamás
+    // después de ser inicializada (en declaración o constructor).
+    private final int INCREMENTO;
+
+    public IncrementoFinal(int valorIncremento) {
+        // Inicialización única permitida dentro del constructor
+        INCREMENTO = valorIncremento;
+    }
+
+    public void sumarIncrementoATotal() {
+        total += INCREMENTO;
+        // INCREMENTO = 10; // ¡ERROR DE COMPILACIÓN! es constante
+    }
+}</code></pre>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="accent">Modificadores de acceso vistos hasta el Cap. 8</span>:</p>
+              <div class="table-wrap">
+                <table class="table--dense">
+                  <thead>
+                    <tr><th>Modificador</th><th>Misma clase</th><th>Mismo paquete</th><th>Otro paquete</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>public</code></td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+                    <tr><td><em>(sin modificador)</em><br><small>acceso de paquete</small></td><td>Sí</td><td>Sí</td><td>No</td></tr>
+                    <tr><td><code>private</code></td><td>Sí</td><td>No</td><td>No</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="hint-card">
+                <span class="hint-label">Compilar con paquetes:</span>
+                <p><code>javac -d . IncrementoFinal.java</code> crea automáticamente las carpetas <code>com/deitel/cap08/</code> para los archivos <code>.class</code>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CAPÍTULO 9: PROGRAMACIÓN ORIENTADA A OBJETOS: HERENCIA
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 9</h2>
+          <p class="section-subtitle">Programación orientada a objetos: herencia</p>
+          <p class="cover-meta">Superclases y subclases con <code>extends</code>, relación <strong>"es un"</strong>, visibilidad <code>protected</code> vs. <code>private</code>, uso de <code>super</code>, sobrescritura de métodos, cadena de constructores y la clase raíz <code>Object</code>.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">extends ("es un")</span>
+            <span class="topic-chip">protected vs private</span>
+            <span class="topic-chip">EmpleadoPorComision</span>
+            <span class="topic-chip">super(...) y @Override</span>
+            <span class="topic-chip">Cadena de Constructores</span>
+            <span class="topic-chip">Clase Object</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Superclases, Subclases y "Es Un" vs. "Tiene Un" (Sec. 9.2–9.3)</h3>
+          <div class="split-grid">
+            <div>
+              <ul class="feature-list feature-list--dense">
+                <li><span class="accent">Herencia ("es un"):</span> Una subclase <em>especializa</em> a una superclase más general usando <code>extends</code> (ej. un <code>EmpleadoBaseMasComision</code> <strong>es un</strong> <code>EmpleadoPorComision</code>).</li>
+                <li><span class="accent">Herencia simple en Java:</span> Una clase solo puede extender <strong>una única</strong> superclase directa (evita ambigüedades de herencia múltiple de C++).</li>
+                <li><span class="peach">Composición ("tiene un"):</span> Un <code>Empleado</code> <em>tiene una</em> <code>Fecha</code>. Nunca uses herencia si la relación real es "tiene un".</li>
+                <li><span class="primary"><code>protected</code> vs. <code>private</code> (Deitel Sec. 9.4.5):</span> Aunque <code>protected</code> permite acceso directo a subclases y al mismo paquete, <strong>Deitel recomienda mantener los campos <code>private</code></strong> y exponer métodos <code>get</code>/<code>set</code> para no romper la encapsulación ni las validaciones.</li>
+              </ul>
+            </div>
+            <div class="diagram-stage">
+              <svg viewBox="0 0 365 322" width="355" height="314" role="img" aria-label="Diagrama de clases UML de herencia desde Object hasta EmpleadoBaseMasComision">
+                <!-- Object -->
+                <rect x="70" y="4" width="225" height="44" rx="8" fill="rgba(255,188,125,0.12)" stroke="#ffbc7d" stroke-width="2"></rect>
+                <text x="182" y="23" text-anchor="middle" fill="#ffbc7d" font-size="13.5" font-weight="700">java.lang.Object</text>
+                <text x="182" y="40" text-anchor="middle" fill="#b8c4e0" font-size="10.5" font-family="JetBrains Mono, monospace">+ toString(), + equals(), + hashCode()</text>
+
+                <!-- UML Generalization Arrow -->
+                <line x1="182" y1="76" x2="182" y2="60" stroke="#21b8d2" stroke-width="2"></line>
+                <polygon points="182,48 174,61 190,61" fill="#0d1117" stroke="#21b8d2" stroke-width="2"></polygon>
+
+                <!-- EmpleadoPorComision -->
+                <rect x="14" y="76" width="336" height="104" rx="9" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+                <rect x="14" y="76" width="336" height="26" rx="9" fill="rgba(24,64,244,0.34)"></rect>
+                <text x="182" y="94" text-anchor="middle" fill="#f4f7fb" font-size="13.5" font-weight="700">EmpleadoPorComision</text>
+                <line x1="14" y1="102" x2="350" y2="102" stroke="#21b8d2" stroke-width="1.3"></line>
+                <text x="24" y="119" fill="#f47a66" font-size="11" font-family="JetBrains Mono, monospace">- primerNombre, apellido, nss : String</text>
+                <text x="24" y="135" fill="#f47a66" font-size="11" font-family="JetBrains Mono, monospace">- ventasBrutas, tarifaComision : double</text>
+                <line x1="14" y1="144" x2="350" y2="144" stroke="#21b8d2" stroke-width="1.3"></line>
+                <text x="24" y="162" fill="#00dbc2" font-size="11" font-family="JetBrains Mono, monospace">+ ingresos() : double · + toString() : String</text>
+
+                <!-- UML Generalization Arrow -->
+                <line x1="182" y1="212" x2="182" y2="192" stroke="#00dbc2" stroke-width="2"></line>
+                <polygon points="182,180 174,193 190,193" fill="#0d1117" stroke="#00dbc2" stroke-width="2"></polygon>
+                <text x="244" y="201" fill="#00dbc2" font-size="11.5" font-family="JetBrains Mono, monospace">extends</text>
+
+                <!-- EmpleadoBaseMasComision -->
+                <rect x="14" y="212" width="336" height="104" rx="9" fill="rgba(0,219,194,0.08)" stroke="#00dbc2" stroke-width="2"></rect>
+                <rect x="14" y="212" width="336" height="26" rx="9" fill="rgba(0,219,194,0.18)"></rect>
+                <text x="182" y="230" text-anchor="middle" fill="#f4f7fb" font-size="13.5" font-weight="700">EmpleadoBaseMasComision</text>
+                <line x1="14" y1="238" x2="350" y2="238" stroke="#00dbc2" stroke-width="1.3"></line>
+                <text x="24" y="256" fill="#f47a66" font-size="11" font-family="JetBrains Mono, monospace">- salarioBase : double</text>
+                <line x1="14" y1="266" x2="350" y2="266" stroke="#00dbc2" stroke-width="1.3"></line>
+                <text x="24" y="284" fill="#00dbc2" font-size="11" font-family="JetBrains Mono, monospace">+ ingresos() : double {@Override + super}</text>
+                <text x="24" y="302" fill="#00dbc2" font-size="11" font-family="JetBrains Mono, monospace">+ toString() : String {@Override + super}</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Superclase Encapsulada: EmpleadoPorComision (Fig. 9.12)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">EmpleadoPorComision.java</span>
+              <span class="code-card__tag">Cap. 9 · Sec. 9.4.5 (Campos private)</span>
+            </div>
+            <pre><code class="language-java">public class EmpleadoPorComision {
+    // Campos PRIVATE: ni siquiera las subclases pueden saltarse las validaciones.
+    private String primerNombre;
+    private String apellidoPaterno;
+    private String numeroSeguroSocial;
+    private double ventasBrutas;    // debe ser &gt;= 0.0
+    private double tarifaComision;  // debe estar en (0.0, 1.0)
+
+    public EmpleadoPorComision(String nombre, String apellido, String nss,
+                               double ventas, double tarifa) {
+        // Aquí ocurre implícitamente super(); llamando al constructor de java.lang.Object
+        this.primerNombre = nombre;
+        this.apellidoPaterno = apellido;
+        this.numeroSeguroSocial = nss;
+        establecerVentasBrutas(ventas);     // usa setters para garantizar estado válido
+        establecerTarifaComision(tarifa);
+    }
+
+    public void establecerVentasBrutas(double ventas) {
+        this.ventasBrutas = (ventas &lt; 0.0) ? 0.0 : ventas;
+    }
+    public double obtenerVentasBrutas() { return ventasBrutas; }
+
+    public void establecerTarifaComision(double tarifa) {
+        this.tarifaComision = (tarifa &gt; 0.0 &amp;&amp; tarifa &lt; 1.0) ? tarifa : 0.0;
+    }
+    public double obtenerTarifaComision() { return tarifaComision; }
+
+    // Calcula los ingresos reutilizando sus propios getters (mejor mantenibilidad)
+    public double ingresos() {
+        return obtenerTarifaComision() * obtenerVentasBrutas();
+    }
+
+    @Override // Verifica en compilación que estamos sobrescribiendo Object.toString()
+    public String toString() {
+        return String.format("%s %s (NSS: %s) | Ventas: $%.2f | Tarifa: %.2f",
+            primerNombre, apellidoPaterno, numeroSeguroSocial,
+            obtenerVentasBrutas(), obtenerTarifaComision());
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Subclase con extends, super(...) y @Override (Fig. 9.13)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">EmpleadoBaseMasComision.java</span>
+              <span class="code-card__tag">Cap. 9 · Sec. 9.4.5</span>
+            </div>
+            <pre><code class="language-java">// 'extends' declara que EmpleadoBaseMasComision HEREDA de EmpleadoPorComision
+public class EmpleadoBaseMasComision extends EmpleadoPorComision {
+    private double salarioBase; // único atributo NUEVO de la subclase
+
+    public EmpleadoBaseMasComision(String nombre, String apellido, String nss,
+                                   double ventas, double tarifa, double salario) {
+        // REGLA OBLIGATORIA: la llamada a super(...) DEBE ser la PRIMERA instrucción
+        // del constructor de la subclase para inicializar la parte heredada.
+        super(nombre, apellido, nss, ventas, tarifa);
+        establecerSalarioBase(salario);
+    }
+
+    public void establecerSalarioBase(double salario) {
+        this.salarioBase = (salario &lt; 0.0) ? 0.0 : salario;
+    }
+    public double obtenerSalarioBase() { return salarioBase; }
+
+    // SOBRESCRITURA (Overriding): redefine ingresos() aprovechando la lógica de la superclase
+    // ¡CUIDADO! Si escribieras ingresos() en vez de super.ingresos(), provocarías recursión infinita
+    // y un StackOverflowError.
+    @Override
+    public double ingresos() {
+        return obtenerSalarioBase() + super.ingresos();
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Con salario base | %s | Salario base: $%.2f",
+                             super.toString(), obtenerSalarioBase());
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Cadena de Constructores y la Clase Raíz Object (Sec. 9.5–9.7)</h3>
+          <div class="split-grid">
+            <div>
+              <p class="slide-lead"><span class="accent">Orden de ejecución de constructores</span>:</p>
+              <div class="box">
+                <p>Al hacer <code>new EmpleadoBaseMasComision(...)</code>:</p>
+                <ol class="step-list" style="font-size: 0.92em;">
+                  <li>Entra al constructor de <code>EmpleadoBaseMasComision</code> → llama <code>super(...)</code>.</li>
+                  <li>Entra al constructor de <code>EmpleadoPorComision</code> → llama <code>super()</code>.</li>
+                  <li><strong>Termina primero</strong> el cuerpo de <code>Object()</code>.</li>
+                  <li><strong>Luego</strong> termina <code>EmpleadoPorComision(...)</code>.</li>
+                  <li><strong>Por último</strong> termina <code>EmpleadoBaseMasComision(...)</code>.</li>
+                </ol>
+              </div>
+              <p class="muted-note">Los constructores <strong>no se heredan</strong>; la subclase siempre encadena hacia arriba con <code>super(...)</code>.</p>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="peach">Métodos clave heredados de <code>java.lang.Object</code></span>:</p>
+              <div class="table-wrap">
+                <table class="table--dense">
+                  <thead>
+                    <tr><th>Método</th><th>Propósito</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>toString()</code></td><td>Representación textual del objeto</td></tr>
+                    <tr><td><code>equals(Object o)</code></td><td>Compara contenido (por defecto compara referencias <code>==</code>)</td></tr>
+                    <tr><td><code>hashCode()</code></td><td>Entero hash usado en <code>HashMap</code> / <code>HashSet</code></td></tr>
+                    <tr><td><code>getClass()</code></td><td>Devuelve metadatos de la clase real en ejecución</td></tr>
+                    <tr><td><code>clone()</code></td><td>Crea una copia campo a campo del objeto</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Autoevaluación · Capítulo 9</h3>
+          <div class="interview-stack">
+            <div class="box">
+              <p><strong>1. ¿Por qué Deitel advierte que abusar de variables <code>protected</code> en superclases genera software frágil?</strong></p>
+              <span class="fragment answer-reveal"><span class="accent">R/</span> Porque cualquier subclase puede asignar valores inválidos saltándose las validaciones de los métodos <code>set</code>, y además cualquier cambio interno en la superclase obliga a modificar todas las subclases acopladas directamente a esos campos.</span>
+            </div>
+            <div class="box">
+              <p><strong>2. ¿Qué pasa si dentro de <code>EmpleadoBaseMasComision.ingresos()</code> escribes <code>return salarioBase + ingresos();</code> olvidando la palabra <code>super</code>?</strong></p>
+              <span class="fragment answer-reveal"><span class="accent">R/</span> El método se llama a sí mismo infinitamente (recursión sin caso base), desbordando la pila de llamadas y lanzando un <code>StackOverflowError</code>.</span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CAPÍTULO 10: PROGRAMACIÓN ORIENTADA A OBJETOS: POLIMORFISMO
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 10</h2>
+          <p class="section-subtitle">Programación orientada a objetos: polimorfismo</p>
+          <p class="cover-meta">El corazón de la extensibilidad en POO: enlace dinámico, clases y métodos <code>abstract</code>, sistema de nómina polimórfico, <code>instanceof</code> y <em>downcasting</em>, <code>final</code> e <strong>interfaces</strong> (<code>PorPagar</code>).</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Enlace Dinámico</span>
+            <span class="topic-chip">abstract</span>
+            <span class="topic-chip">Sistema de Nómina</span>
+            <span class="topic-chip">instanceof y Downcast</span>
+            <span class="topic-chip">interface PorPagar</span>
+            <span class="topic-chip">Lab Interactivo</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>¿Qué es el Polimorfismo y el Enlace Dinámico? (Sec. 10.1–10.4)</h3>
+          <div class="split-grid">
+            <div>
+              <ul class="feature-list feature-list--dense">
+                <li><span class="accent">Programar en lo general:</span> Permite escribir código que manipula objetos de muchas subclases distintas mediante una sola referencia de su <strong>superclase</strong> (o <strong>interfaz</strong>).</li>
+                <li><span class="accent">Enlace dinámico (Dynamic Binding):</span> El compilador verifica que el método exista en el <em>tipo de la variable</em>, pero la <strong>JVM decide en tiempo de ejecución</strong> qué implementación ejecutar según el <em>objeto real</em> en el Heap.</li>
+                <li><span class="peach">Clases <code>abstract</code>:</span> NO pueden instanciarse con <code>new</code>. Sirven como base común y pueden definir métodos <code>abstract</code> (sin cuerpo <code>;</code>) que las subclases concretas <strong>están obligadas</strong> a implementar.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="secondary">Asignaciones permitidas (Sec. 10.5.7)</span>:</p>
+              <div class="table-wrap">
+                <table class="table--dense">
+                  <thead>
+                    <tr><th>Asignación</th><th>¿Válida?</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>Super s = new Sub();</code> (<em>Upcast</em>)</td><td><span class="accent">Siempre válida</span></td></tr>
+                    <tr><td><code>Sub x = new Super();</code></td><td><span class="primary">Error de compilación</span></td></tr>
+                    <tr><td><code>Sub x = (Sub) s;</code> (<em>Downcast</em>)</td><td><span class="peach">Solo si <code>s</code> apunta a un <code>Sub</code></span> (verificar con <code>instanceof</code>)</td></tr>
+                    <tr><td>Llamar método exclusivo de <code>Sub</code> usando ref. <code>Super</code></td><td><span class="primary">Error de compilación</span> (requiere downcast)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Jerarquía de Nómina e Interfaz PorPagar (Figs. 10.2 y 10.10)</h3>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 900 245" width="880" height="240" role="img" aria-label="Diagrama UML de la interfaz PorPagar, Factura y la jerarquía abstracta Empleado">
+              <!-- Interface PorPagar -->
+              <rect x="315" y="6" width="270" height="50" rx="8" fill="rgba(0,219,194,0.14)" stroke="#00dbc2" stroke-width="2"></rect>
+              <text x="450" y="25" text-anchor="middle" fill="#00dbc2" font-size="11.5" font-family="JetBrains Mono, monospace">&lt;&lt;interface&gt;&gt;</text>
+              <text x="450" y="45" text-anchor="middle" fill="#f4f7fb" font-size="15" font-weight="700">PorPagar { obtenerMontoPago() }</text>
+
+              <!-- Dashed implements lines -->
+              <path d="M 160 92 L 160 72 L 395 72 L 395 56" fill="none" stroke="#00dbc2" stroke-width="1.8" stroke-dasharray="6 4"></path>
+              <path d="M 600 92 L 600 72 L 505 72 L 505 56" fill="none" stroke="#00dbc2" stroke-width="1.8" stroke-dasharray="6 4"></path>
+              <text x="245" y="67" fill="#00dbc2" font-size="11" font-family="JetBrains Mono, monospace">implements</text>
+              <text x="580" y="67" fill="#00dbc2" font-size="11" font-family="JetBrains Mono, monospace">implements</text>
+
+              <!-- Factura -->
+              <rect x="45" y="92" width="230" height="54" rx="8" fill="#0b1120" stroke="#ffbc7d" stroke-width="2"></rect>
+              <text x="160" y="116" text-anchor="middle" fill="#ffbc7d" font-size="14" font-weight="700">Factura</text>
+              <text x="160" y="135" text-anchor="middle" fill="#b8c4e0" font-size="11">cantidad * precioPorArticulo</text>
+
+              <!-- Abstract Empleado -->
+              <rect x="455" y="92" width="290" height="54" rx="8" fill="rgba(24,64,244,0.22)" stroke="#21b8d2" stroke-width="2"></rect>
+              <text x="600" y="115" text-anchor="middle" fill="#21b8d2" font-size="14" font-weight="700" font-style="italic">abstract Empleado</text>
+              <text x="600" y="135" text-anchor="middle" fill="#b8c4e0" font-size="11">No implementa obtenerMontoPago() todavía</text>
+
+              <!-- Extends from Empleado -->
+              <line x1="600" y1="146" x2="600" y2="168" stroke="#21b8d2" stroke-width="1.8"></line>
+              <line x1="355" y1="168" x2="800" y2="168" stroke="#21b8d2" stroke-width="1.8"></line>
+              <line x1="355" y1="168" x2="355" y2="184" stroke="#21b8d2" stroke-width="1.8"></line>
+              <line x1="575" y1="168" x2="575" y2="184" stroke="#21b8d2" stroke-width="1.8"></line>
+              <line x1="800" y1="168" x2="800" y2="184" stroke="#21b8d2" stroke-width="1.8"></line>
+
+              <rect x="260" y="184" width="190" height="48" rx="8" fill="#0b1120" stroke="#21b8d2" stroke-width="1.8"></rect>
+              <text x="355" y="206" text-anchor="middle" fill="#f4f7fb" font-size="12.5" font-weight="600">EmpleadoAsalariado</text>
+              <text x="355" y="223" text-anchor="middle" fill="#b8c4e0" font-size="10.5">salarioSemanal</text>
+
+              <rect x="480" y="184" width="190" height="48" rx="8" fill="#0b1120" stroke="#21b8d2" stroke-width="1.8"></rect>
+              <text x="575" y="206" text-anchor="middle" fill="#f4f7fb" font-size="12.5" font-weight="600">EmpleadoPorHoras</text>
+              <text x="575" y="223" text-anchor="middle" fill="#b8c4e0" font-size="10.5">horas (&gt;40 al 1.5x)</text>
+
+              <rect x="700" y="184" width="192" height="48" rx="8" fill="#0b1120" stroke="#21b8d2" stroke-width="1.8"></rect>
+              <text x="796" y="205" text-anchor="middle" fill="#f4f7fb" font-size="12" font-weight="600">EmpleadoPorComision</text>
+              <text x="796" y="222" text-anchor="middle" fill="#00dbc2" font-size="10.5">↳ BaseMasComision</text>
+            </svg>
+          </div>
+          <div class="box">
+            <p><span class="accent">Poder de las interfaces:</span> <code>Factura</code> y <code>Empleado</code> <strong>no</strong> comparten relación de herencia ("una factura NO es un empleado"), pero ambos firman el contrato <code>PorPagar</code> y pueden procesarse juntos en un solo arreglo <code>PorPagar[]</code>.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Superclase Abstracta Empleado y Subclases (Figs. 10.4–10.6)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">Empleado.java · EmpleadoAsalariado.java · EmpleadoPorHoras.java</span>
+              <span class="code-card__tag">Cap. 10 · Sec. 10.5</span>
+            </div>
+            <pre><code class="language-java">// Clase ABSTRACTA: define atributos y lógica común, pero NO se puede instanciar con 'new'
+public abstract class Empleado {
+    private String primerNombre, apellidoPaterno, numeroSeguroSocial;
+
+    public Empleado(String nombre, String apellido, String nss) {
+        this.primerNombre = nombre;
+        this.apellidoPaterno = apellido;
+        this.numeroSeguroSocial = nss;
+    }
+
+    // Método ABSTRACTO (sin cuerpo { }): obliga a TODA subclase concreta a implementarlo
+    public abstract double ingresos();
+
+    @Override
+    public String toString() {
+        return String.format("%s %s (NSS: %s)", primerNombre, apellidoPaterno, numeroSeguroSocial);
+    }
+}
+
+class EmpleadoAsalariado extends Empleado {
+    private double salarioSemanal;
+
+    public EmpleadoAsalariado(String n, String a, String nss, double salario) {
+        super(n, a, nss);
+        this.salarioSemanal = (salario &lt; 0.0) ? 0.0 : salario;
+    }
+
+    @Override // Implementación concreta obligatoria del contrato abstracto
+    public double ingresos() { return salarioSemanal; }
+}
+
+class EmpleadoPorHoras extends Empleado {
+    private double sueldo, horas;
+
+    public EmpleadoPorHoras(String n, String a, String nss, double sueldo, double horas) {
+        super(n, a, nss);
+        this.sueldo = (sueldo &lt; 0.0) ? 0.0 : sueldo;
+        this.horas  = (horas &gt;= 0.0 &amp;&amp; horas &lt;= 168.0) ? horas : 0.0;
+    }
+
+    @Override // Pago regular hasta 40 h; horas extra se pagan a 1.5x
+    public double ingresos() {
+        return (horas &lt;= 40) ? sueldo * horas : 40 * sueldo + (horas - 40) * sueldo * 1.5;
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Polimorfismo, instanceof, Downcasting y final (Fig. 10.9)</h3>
+          <div class="code-card code-card--compact">
+            <div class="code-card__bar">
+              <span class="code-card__file">PruebaSistemaNomina.java</span>
+              <span class="code-card__tag">Cap. 10 · Sec. 10.5.6 y 10.6</span>
+            </div>
+            <pre><code class="language-java">public class PruebaSistemaNomina {
+    public static void main(String[] args) {
+        // Arreglo de tipo superclase abstracta: almacena objetos de CUALQUIER subclase concreta
+        Empleado[] empleados = new Empleado[4];
+        empleados[0] = new EmpleadoAsalariado("Ana", "Gómez", "111-11", 800.00);
+        empleados[1] = new EmpleadoPorHoras("Karen", "Price", "222-22", 16.75, 45);
+        empleados[2] = new EmpleadoPorComision("Sue", "Jones", "333-33", 10000, 0.06);
+        empleados[3] = new EmpleadoBaseMasComision("Bob", "Lewis", "444-44", 5000, 0.04, 300);
+
+        // Procesamiento POLIMÓRFICO en un solo bucle genérico
+        for (Empleado empleadoActual : empleados) {
+            System.out.println(empleadoActual); // llama dinámicamente al toString() real
+
+            // instanceof verifica de forma segura si el objeto real es EmpleadoBaseMasComision
+            if (empleadoActual instanceof EmpleadoBaseMasComision) {
+                // CONVERSIÓN DESCENDENTE (Downcasting) para invocar métodos propios de la subclase
+                EmpleadoBaseMasComision emp = (EmpleadoBaseMasComision) empleadoActual;
+                emp.establecerSalarioBase(1.10 * emp.obtenerSalarioBase()); // bono del 10%
+                System.out.printf("Nuevo salario base (+10%%): $%,.2f%n", emp.obtenerSalarioBase());
+            }
+
+            // Enlace dinámico: Java ejecuta el ingresos() de la clase real de cada elemento
+            System.out.printf("Ingresos: $%,.2f%n%n", empleadoActual.ingresos());
+        }
+    }
+}</code></pre>
+          </div>
+          <p class="muted-note"><span class="peach">Métodos y clases <code>final</code> (Sec. 10.6):</span> Un método <code>final</code> <strong>no</strong> puede sobrescribirse; una clase <code>final</code> (como <code>String</code> o <code>Math</code>) <strong>no</strong> puede extenderse.</p>
+        </section>
+
+        <section>
+          <h3>Interfaces: Contrato PorPagar y Clase Factura (Figs. 10.11–10.15)</h3>
+          <div class="code-card code-card--tall">
+            <div class="code-card__bar">
+              <span class="code-card__file">PorPagar.java &amp; Factura.java</span>
+              <span class="code-card__tag">Cap. 10 · Sec. 10.7</span>
+            </div>
+            <pre><code class="language-java">// INTERFAZ: todos sus métodos son implícitamente 'public abstract'
+// y sus campos (si tiene) son implícitamente 'public static final'.
+public interface PorPagar {
+    double obtenerMontoPago(); // contrato puro: sin implementación
+}
+
+// Factura NO hereda de Empleado, pero implementa el MISMO contrato PorPagar
+public class Factura implements PorPagar {
+    private String numeroPieza;
+    private String descripcionPieza;
+    private int cantidad;
+    private double precioPorArticulo;
+
+    public Factura(String pieza, String desc, int cant, double precio) {
+        this.numeroPieza = pieza;
+        this.descripcionPieza = desc;
+        this.cantidad = Math.max(cant, 0);
+        this.precioPorArticulo = Math.max(precio, 0.0);
+    }
+
+    @Override // Cumple el contrato de PorPagar
+    public double obtenerMontoPago() {
+        return cantidad * precioPorArticulo;
+    }
+}
+
+// Un mismo arreglo PorPagar[] puede mezclar Facturas y Empleados sin importar su jerarquía:
+// PorPagar[] cuentas = { new Factura("01234", "Asiento", 2, 375.0),
+//                        new EmpleadoAsalariado("Ana", "Gómez", "111", 800.0) };
+// for (PorPagar item : cuentas) System.out.println(item.obtenerMontoPago());</code></pre>
+          </div>
+        </section>
+
+        <section id="poly-lab">
+          <h3>Laboratorio Interactivo: Despacho Polimórfico en PorPagar[]</h3>
+          <div class="lab-shell">
+            <div class="lab-toolbar">
+              <div class="toolbar-group">
+                <label class="sr-only" for="poly-type-select">Tipo de objeto a agregar</label>
+                <select id="poly-type-select" class="lab-select">
+                  <option value="Factura">Factura (implements PorPagar)</option>
+                  <option value="EmpleadoAsalariado">EmpleadoAsalariado</option>
+                  <option value="EmpleadoPorHoras">EmpleadoPorHoras</option>
+                  <option value="EmpleadoPorComision">EmpleadoPorComision</option>
+                  <option value="EmpleadoBaseMasComision">EmpleadoBaseMasComision</option>
+                </select>
+                <button type="button" class="lab-btn lab-btn--preset" id="btn-poly-add">+ Agregar</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="lab-btn lab-btn--primary" id="btn-poly-run">Ejecutar Polimorfismo</button>
+                <button type="button" class="lab-btn lab-btn--danger" id="btn-poly-reset">Reiniciar</button>
+              </div>
+            </div>
+
+            <div class="lab-feedback" id="cap10-lab-feedback" role="status" aria-live="polite">
+              Todos implementan <code>PorPagar</code>: Java decidirá en tiempo de ejecución qué <code>obtenerMontoPago()</code> invocar.
+            </div>
+
+            <div class="lab-grid">
+              <div class="lab-panel">
+                <div class="lab-panel__header">
+                  <span class="lab-panel__title">Arreglo <code>PorPagar[]</code></span>
+                  <span class="lab-panel__metrics"><span>Elem: <strong class="accent" id="poly-count">5</strong></span><span>·</span><span>Total: <strong class="peach" id="poly-total">$0.00</strong></span></span>
+                </div>
+                <div class="lab-panel__body">
+                  <div class="poly-list" id="poly-list"></div>
+                </div>
+              </div>
+
+              <div class="lab-panel">
+                <div class="lab-panel__header">
+                  <span class="lab-panel__title">Traza de Enlace Dinámico (Consola JVM)</span>
+                  <span class="lab-panel__metrics"><code>obtenerMontoPago()</code></span>
+                </div>
+                <pre class="poly-log" id="poly-log"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Clase Abstracta vs. Interfaz e Interfaces de la API (Sec. 10.7.8)</h3>
+          <div class="table-wrap">
+            <table class="table--dense">
+              <thead>
+                <tr><th>Criterio</th><th>Clase <code class="code--on-dark">abstract</code></th><th><code class="code--on-dark">interface</code></th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Relación conceptual</td><td><strong>"Es un"</strong> (jerarquía estrecha: <code>Empleado</code>)</td><td><strong>"Puede hacer / contrato"</strong> (clases dispares: <code>PorPagar</code>)</td></tr>
+                <tr><td>Herencia múltiple</td><td>Una clase solo extiende <strong>1</strong> superclase</td><td>Una clase puede implementar <strong>múltiples</strong> interfaces</td></tr>
+                <tr><td>Atributos y constructores</td><td>Sí tiene campos de instancia y constructores</td><td>Sin constructores; campos son <code>public static final</code></td></tr>
+                <tr><td>Interfaces comunes de la API</td><td colspan="2"><code>Comparable</code> (orden natural) · <code>Serializable</code> (guardar objetos) · <code>Runnable</code> (hilos) · <code>ActionListener</code> (eventos GUI)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box box--answer">
+            <p><span class="accent">Regla de oro de Deitel (Cap. 10):</span> Evita bloques gigantes de <code>switch</code> o <code>if/else</code> preguntando por el tipo de objeto. Usa <strong>polimorfismo</strong> para agregar nuevas clases en el futuro sin modificar el código cliente existente.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CAPÍTULO 11: PROGRAMACIÓN FUNCIONAL EN JAVA 26
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 11</h2>
+          <p class="section-subtitle">Programación Funcional y Java 26 Moderno</p>
+          <p class="cover-meta">Evolución del estilo imperativo al declarativo en Java: expresiones lambda, interfaces funcionales, <strong>Streams API</strong>, <code>Optional&lt;T&gt;</code>, <code>record</code>, <code>sealed interface</code>, Pattern Matching y <code>Gatherers</code>.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Lambdas y ::</span>
+            <span class="topic-chip">Predicate / Function / Consumer</span>
+            <span class="topic-chip">Streams API</span>
+            <span class="topic-chip">Optional&lt;T&gt;</span>
+            <span class="topic-chip">record + sealed UML</span>
+            <span class="topic-chip">Lab Interactivo Streams</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Imperativo vs. Funcional: Lambdas y Referencias a Métodos</h3>
+          <p class="slide-lead">En programación funcional describes <strong>QUÉ</strong> quieres obtener (sin mutar estado externo), en lugar de detallar paso a paso índices y bucles manuales.</p>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">Estilo Imperativo (clásico)</span>
+                <span class="code-card__tag">Bucles y variables mutables</span>
+              </div>
+              <pre><code class="language-java">// Suma salarios mayores o iguales a $2,500
+double total = 0.0; // estado mutable
+for (EmpleadoRecord e : equipo) {
+    if (e.salario() &gt;= 2500.0) {
+        total += e.salario() * 1.10;
+    }
+}
+System.out.println("Total: " + total);</code></pre>
+            </div>
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">Estilo Funcional (Java 26)</span>
+                <span class="code-card__tag">Declarativo e Inmutable</span>
+              </div>
+              <pre><code class="language-java">// Pipeline inmutable: sin bucles ni mutación externa
+double total = equipo.stream()
+    .filter(e -&gt; e.salario() &gt;= 2500.0) // Predicate
+    .mapToDouble(e -&gt; e.salario() * 1.10) // transformación
+    .sum();                              // reducción terminal
+
+// Referencia a método (::) equivale a (x -&gt; System.out.println(x))
+List.of("Lambdas", "Streams", "Java 26").forEach(System.out::println);</code></pre>
+            </div>
+          </div>
+          <div class="box">
+            <p><span class="accent">Anatomía de una Lambda:</span> <code>(parámetros) -&gt; expresión</code>. Solo puede asignarse a una <strong>interfaz funcional</strong> (una interfaz con exactamente <em>un</em> método abstracto).</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Interfaces Funcionales Estándar (java.util.function)</h3>
+          <div class="split-grid split-grid--wide">
+            <div class="table-wrap">
+              <table class="table--dense">
+                <thead>
+                  <tr><th>Interfaz</th><th>Firma abstracta</th><th>Propósito</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Predicate&lt;T&gt;</code></td><td><code>boolean test(T t)</code></td><td>Evaluar una condición (<code>filter</code>)</td></tr>
+                  <tr><td><code>Function&lt;T,R&gt;</code></td><td><code>R apply(T t)</code></td><td>Transformar <code>T</code> en <code>R</code> (<code>map</code>)</td></tr>
+                  <tr><td><code>Consumer&lt;T&gt;</code></td><td><code>void accept(T t)</code></td><td>Ejecutar una acción sin retorno (<code>forEach</code>)</td></tr>
+                  <tr><td><code>Supplier&lt;T&gt;</code></td><td><code>T get()</code></td><td>Generar/proveer un valor sin argumentos</td></tr>
+                  <tr><td><code>BiFunction&lt;T,U,R&gt;</code></td><td><code>R apply(T t, U u)</code></td><td>Combinar dos entradas en un resultado</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">InterfacesFuncionales.java</span>
+                <span class="code-card__tag">@FunctionalInterface</span>
+              </div>
+              <pre><code class="language-java">@FunctionalInterface
+interface OperacionFinanciera {
+    double aplicar(double monto);
+}
+
+// Implementación concisa con lambda
+OperacionFinanciera conIva = m -&gt; m * 1.19;
+Predicate&lt;Double&gt; esAlto = m -&gt; m &gt;= 2500.0;
+Function&lt;String, Integer&gt; largo = String::length;
+
+System.out.println(conIva.aplicar(100.0)); // 119.0
+System.out.println(esAlto.test(3000.0));   // true
+System.out.println(largo.apply("Java26")); // 6</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Streams API: Pipeline Funcional y Collectors</h3>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 112" width="860" height="108" role="img" aria-label="Pipeline de Streams en Java: Fuente, filter, map, sorted y collect">
+              <defs>
+                <marker id="arr-st" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#00dbc2"></path>
+                </marker>
+              </defs>
+              <rect x="8" y="20" width="142" height="68" rx="9" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+              <text x="79" y="48" text-anchor="middle" fill="#21b8d2" font-size="13" font-weight="700">1. FUENTE</text>
+              <text x="79" y="70" text-anchor="middle" fill="#b8c4e0" font-size="11.5" font-family="JetBrains Mono, monospace">equipo.stream()</text>
+              <line x1="150" y1="54" x2="178" y2="54" stroke="#00dbc2" stroke-width="2" marker-end="url(#arr-st)"></line>
+
+              <rect x="182" y="20" width="150" height="68" rx="9" fill="rgba(33,184,210,0.1)" stroke="#21b8d2" stroke-width="2"></rect>
+              <text x="257" y="48" text-anchor="middle" fill="#ffbc7d" font-size="13" font-weight="700">2. FILTER (lazy)</text>
+              <text x="257" y="70" text-anchor="middle" fill="#f4f7fb" font-size="11.5" font-family="JetBrains Mono, monospace">.filter(Predicate)</text>
+              <line x1="332" y1="54" x2="360" y2="54" stroke="#00dbc2" stroke-width="2" marker-end="url(#arr-st)"></line>
+
+              <rect x="364" y="20" width="148" height="68" rx="9" fill="rgba(33,184,210,0.1)" stroke="#21b8d2" stroke-width="2"></rect>
+              <text x="438" y="48" text-anchor="middle" fill="#ffbc7d" font-size="13" font-weight="700">3. MAP (lazy)</text>
+              <text x="438" y="70" text-anchor="middle" fill="#f4f7fb" font-size="11.5" font-family="JetBrains Mono, monospace">.map(Function)</text>
+              <line x1="512" y1="54" x2="540" y2="54" stroke="#00dbc2" stroke-width="2" marker-end="url(#arr-st)"></line>
+
+              <rect x="544" y="20" width="148" height="68" rx="9" fill="rgba(33,184,210,0.1)" stroke="#21b8d2" stroke-width="2"></rect>
+              <text x="618" y="48" text-anchor="middle" fill="#ffbc7d" font-size="13" font-weight="700">4. SORTED</text>
+              <text x="618" y="70" text-anchor="middle" fill="#f4f7fb" font-size="11.5" font-family="JetBrains Mono, monospace">.sorted(Comparator)</text>
+              <line x1="692" y1="54" x2="720" y2="54" stroke="#00dbc2" stroke-width="2" marker-end="url(#arr-st)"></line>
+
+              <rect x="724" y="20" width="148" height="68" rx="9" fill="rgba(0,219,194,0.14)" stroke="#00dbc2" stroke-width="2"></rect>
+              <text x="798" y="48" text-anchor="middle" fill="#00dbc2" font-size="13" font-weight="700">5. TERMINAL</text>
+              <text x="798" y="70" text-anchor="middle" fill="#f4f7fb" font-size="11.5" font-family="JetBrains Mono, monospace">.toList() / collect</text>
+            </svg>
+          </div>
+          <div class="code-card code-card--compact">
+            <div class="code-card__bar">
+              <span class="code-card__file">cap11_funcional_java26/ProgramacionFuncionalJava26.java</span>
+              <span class="code-card__tag">Streams + Collectors + Gatherers</span>
+            </div>
+            <pre><code class="language-java">// Agrupar por departamento y calcular salario promedio en una sola expresión declarativa
+Map&lt;String, Double&gt; promedioPorDepto = equipo.stream()
+    .collect(Collectors.groupingBy(
+        EmpleadoRecord::departamento,
+        Collectors.averagingDouble(EmpleadoRecord::salario)
+    ));
+
+// Optional&lt;T&gt;: busca al mejor pagado evitando NullPointerException si la lista está vacía
+String mejor = equipo.stream()
+    .max(Comparator.comparingDouble(EmpleadoRecord::salario))
+    .map(e -&gt; e.nombre() + " ($" + e.salario() + ")")
+    .orElse("Sin empleados");
+
+// Java 24–26 Stream Gatherers: divide el flujo en lotes fijos de 2 elementos sin bucles
+List&lt;List&lt;String&gt;&gt; lotes = equipo.stream()
+    .map(EmpleadoRecord::nombre)
+    .gather(Gatherers.windowFixed(2))
+    .toList();</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h3>Java 26 Moderno: record, sealed interface y UML</h3>
+          <div class="split-grid split-grid--code">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">ModeladoAlgebraicoJava26.java</span>
+                <span class="code-card__tag">record + sealed + switch</span>
+              </div>
+              <pre><code class="language-java">// 'sealed interface' cierra la jerarquía: SOLO PagoFactura
+// y PagoNomina pueden implementarla.
+public sealed interface Pago
+    permits PagoFactura, PagoNomina {}
+
+// 'record' genera constructor, getters, equals, hashCode
+// y toString inmutables automáticamente:
+public record PagoFactura(String cod, int cant, double precio)
+    implements Pago {}
+public record PagoNomina(String emp, double base, double bono)
+    implements Pago {}
+
+// Pattern Matching + desestructuración en switch (Java 21–26):
+// ¡NO necesita default porque la jerarquía es sellada!
+double calcular(Pago p) {
+    return switch (p) {
+        case PagoFactura(var c, var cant, var pr) -&gt; cant * pr;
+        case PagoNomina(var e, var base, var bn)  -&gt; base + bn;
+    };
+}</code></pre>
+            </div>
+            <div class="diagram-stage">
+              <svg viewBox="0 0 330 256" width="320" height="248" role="img" aria-label="Diagrama de clases UML de interfaz sellada Pago y records PagoFactura y PagoNomina">
+                <rect x="42" y="8" width="246" height="54" rx="8" fill="rgba(0,219,194,0.14)" stroke="#00dbc2" stroke-width="2"></rect>
+                <text x="165" y="29" text-anchor="middle" fill="#00dbc2" font-size="11.5" font-family="JetBrains Mono, monospace">&lt;&lt;sealed interface&gt;&gt;</text>
+                <text x="165" y="50" text-anchor="middle" fill="#f4f7fb" font-size="15" font-weight="700">Pago</text>
+
+                <path d="M 86 122 L 86 94 L 142 94 L 142 62" fill="none" stroke="#00dbc2" stroke-width="1.8" stroke-dasharray="5 4"></path>
+                <path d="M 244 122 L 244 94 L 188 94 L 188 62" fill="none" stroke="#00dbc2" stroke-width="1.8" stroke-dasharray="5 4"></path>
+                <rect x="134" y="72" width="62" height="17" rx="4" fill="#0d1117"></rect>
+                <text x="165" y="84" text-anchor="middle" fill="#ffbc7d" font-size="11" font-family="JetBrains Mono, monospace">permits</text>
+
+                <rect x="8" y="122" width="152" height="122" rx="8" fill="#0b1120" stroke="#ffbc7d" stroke-width="2"></rect>
+                <text x="84" y="142" text-anchor="middle" fill="#ffbc7d" font-size="10.5" font-family="JetBrains Mono, monospace">&lt;&lt;record&gt;&gt;</text>
+                <text x="84" y="161" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="700">PagoFactura</text>
+                <line x1="8" y1="170" x2="160" y2="170" stroke="#ffbc7d" stroke-width="1.2"></line>
+                <text x="16" y="188" fill="#b8c4e0" font-size="10.5" font-family="JetBrains Mono, monospace">- cod : String</text>
+                <text x="16" y="206" fill="#b8c4e0" font-size="10.5" font-family="JetBrains Mono, monospace">- cant : int</text>
+                <text x="16" y="224" fill="#b8c4e0" font-size="10.5" font-family="JetBrains Mono, monospace">- precio : double</text>
+
+                <rect x="170" y="122" width="152" height="122" rx="8" fill="#0b1120" stroke="#21b8d2" stroke-width="2"></rect>
+                <text x="246" y="142" text-anchor="middle" fill="#21b8d2" font-size="10.5" font-family="JetBrains Mono, monospace">&lt;&lt;record&gt;&gt;</text>
+                <text x="246" y="161" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="700">PagoNomina</text>
+                <line x1="170" y1="170" x2="322" y2="170" stroke="#21b8d2" stroke-width="1.2"></line>
+                <text x="178" y="188" fill="#b8c4e0" font-size="10.5" font-family="JetBrains Mono, monospace">- emp : String</text>
+                <text x="178" y="206" fill="#b8c4e0" font-size="10.5" font-family="JetBrains Mono, monospace">- base : double</text>
+                <text x="178" y="224" fill="#b8c4e0" font-size="10.5" font-family="JetBrains Mono, monospace">- bono : double</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section id="streams-lab">
+          <h3>Laboratorio Interactivo: Pipeline de Streams (Java 26)</h3>
+          <div class="lab-shell">
+            <div class="lab-toolbar">
+              <div class="toolbar-group">
+                <label class="sr-only" for="stream-min-select">Salario mínimo</label>
+                <select id="stream-min-select" class="lab-select">
+                  <option value="0">filter: Todos (&gt;= $0)</option>
+                  <option value="2500" selected>filter: Salario &gt;= $2,500</option>
+                  <option value="3200">filter: Salario &gt;= $3,200</option>
+                  <option value="4500">filter: Salario &gt;= $4,500 (vacío)</option>
+                </select>
+                <label class="sr-only" for="stream-bonus-select">Bono map</label>
+                <select id="stream-bonus-select" class="lab-select">
+                  <option value="0">map: Sin bono (×1.00)</option>
+                  <option value="10" selected>map: Bono +10% (×1.10)</option>
+                  <option value="20">map: Bono +20% (×1.20)</option>
+                </select>
+                <label class="sr-only" for="stream-sort-select">Ordenamiento</label>
+                <select id="stream-sort-select" class="lab-select">
+                  <option value="salarioDesc" selected>sorted: Mayor salario primero</option>
+                  <option value="nombreAsc">sorted: Nombre A → Z</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lab-feedback" id="cap11-lab-feedback" role="status" aria-live="polite">
+              Ajusta <code>filter</code>, <code>map</code> y <code>sorted</code> para observar el pipeline funcional en vivo.
+            </div>
+
+            <div class="lab-grid">
+              <div class="lab-panel">
+                <div class="lab-panel__header">
+                  <span class="lab-panel__title">Resultado <code>List&lt;EmpleadoRecord&gt;</code></span>
+                  <span class="lab-panel__metrics"><span>Elem: <strong class="accent" id="stream-count">0</strong></span><span>·</span><span>Suma: <strong class="peach" id="stream-sum">$0.00</strong></span></span>
+                </div>
+                <div class="lab-panel__body">
+                  <div class="stream-chip-list" id="stream-results"></div>
+                </div>
+              </div>
+
+              <div class="lab-panel">
+                <div class="lab-panel__header">
+                  <span class="lab-panel__title">Código Java 26 Equivalente</span>
+                  <span class="lab-panel__metrics"><code>Stream API</code></span>
+                </div>
+                <pre class="poly-log" id="stream-code-out"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CIERRE
+      ================================================================== -->
+      <section class="slide-cover">
+        <h1>¡Listos para Programar en Java 26!</h1>
+        <h2 class="cover-subtitle">Deitel Cap. 1–10 · Programación Funcional · IntelliJ IDEA</h2>
+        <p class="cover-meta">Abre la carpeta <code>ejemplos-java/</code> en <strong>IntelliJ IDEA</strong> con <strong>JDK 26</strong> para compilar, depurar y experimentar con todos los paquetes (<code>cap01_intro_java26</code> hasta <code>cap11_funcional_java26</code>), sus diagramas UML y sus ejemplos comentados.</p>
+        <nav class="resource-links" aria-label="Acciones finales">
+          <button type="button" class="resource-link" data-open-drawer>
+            <span>Abrir Índice Completo</span>
+            <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+          <button type="button" class="resource-link" data-jump-h="0">
+            <span>Volver a la Portada</span>
+            <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+        </nav>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/highlight.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
