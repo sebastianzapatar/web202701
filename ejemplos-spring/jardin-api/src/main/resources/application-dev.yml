@@ -1,0 +1,30 @@
+# =====================================================================
+# application-dev.yml · PERFIL "dev" (desarrollo)
+# Solo se carga si activas el perfil:
+#   ./gradlew bootRun --args='--spring.profiles.active=dev'
+# o en IntelliJ: Run → Edit Configurations → Active profiles: dev
+#
+# Lo que pongas aquí SOBRESCRIBE lo de application.yml; lo demás se hereda.
+# =====================================================================
+
+logging:
+  level:
+    com.curso.jardin: DEBUG     # en desarrollo queremos ver también los log.debug(...)
+
+jardin:
+  flores-iniciales:             # en desarrollo sembramos un jardín más grande
+    - nombre: Girasol
+      color: amarillo
+      nectar-ml: 30
+    - nombre: Lavanda
+      color: morado
+      nectar-ml: 8
+    - nombre: Rosa
+      color: rojo
+      nectar-ml: 20
+    - nombre: Orquídea
+      color: blanco
+      nectar-ml: 12
+    - nombre: Tulipán
+      color: naranja
+      nectar-ml: 15

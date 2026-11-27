@@ -6,7 +6,7 @@ Presentación web interactiva y repositorio de ejemplos ejecutables en **Java 26
 
 ## Características principales
 
-- **81 diapositivas en Reveal.js** con navegación bidimensional:
+- **95 diapositivas en Reveal.js** con navegación bidimensional:
   - `←` / `→` para cambiar de capítulo.
   - `↑` / `↓` para profundizar en los temas de cada capítulo.
   - `M` (o botón **Índice**) para saltar directamente a cualquier capítulo.
@@ -24,6 +24,7 @@ Presentación web interactiva y repositorio de ejemplos ejecutables en **Java 26
 
 | Módulo | Tema | Código en IntelliJ (`ejemplos-java/src/`) |
 | :--- | :--- | :--- |
+| **Quiz** | **Quiz Diagnóstico Inicial (6 preguntas):** JVM, memoria, POO, polimorfismo, excepciones y `record` (Autoevaluación / Proyector) | Interactivo en `index.html` |
 | **Cap. 01** | Introducción, **IntelliJ IDEA + JDK 26**, **Maven y Gradle (Spring Boot)**, 5 fases JVM y POO | `cap01_intro_java26/` |
 | **Cap. 02** | Aplicaciones en Java: `print`/`printf`, `Scanner`, memoria RAM, aritmética e `if` | `cap02_aplicaciones/` |
 | **Cap. 03** | Clases y objetos, encapsulamiento (`private`, `set`/`get`), constructores, `Cuenta` y UML | `cap03_clases_objetos/` |
@@ -34,7 +35,19 @@ Presentación web interactiva y repositorio de ejemplos ejecutables en **Java 26
 | **Cap. 08** | Clases avanzadas: `Tiempo2`, `this`, **Composición** (UML `Empleado`/`Fecha`), `enum` avanzado, `static`, `final` y paquetes | `cap08_clases_avanzadas/` |
 | **Cap. 09** | Herencia: `extends`, `protected` vs. `private`, `super`, `@Override`, cadena de constructores, UML y `Object` | `cap09_herencia/` |
 | **Cap. 10** | Polimorfismo: enlace dinámico, `abstract`, nómina, `instanceof`/downcasting, `final`, interfaz `PorPagar` + **Lab #2** | `cap10_polimorfismo/` |
-| **Cap. 11** | **Programación Funcional en Java 26:** lambdas, `::`, interfaces funcionales, Streams, `Optional`, `record`, `sealed`, `Gatherers` + **Lab #3** | `cap11_funcional_java26/` |
+| **Cap. 11** | **Programación Funcional en Java 26:** lambdas, `::`, interfaces funcionales, Streams, `Optional`, `sealed`, `Gatherers` + **Lab #3** | `cap11_funcional_java26/` |
+| **Cap. 12** | **Manejo de Excepciones y `record` (Java 26):** jerarquía `Throwable`, `try/catch/finally`, `try-with-resources`, `throw/throws`, excepciones propias y `record` con constructor compacto | `cap12_excepciones_records/` |
+| **Retos** | **5 Problemas Prácticos en Java 26:** Cuenta Segura, Inventario `record`, Envíos Polimórficos, Lector Resiliente de Notas y Analítica con Streams | En `index.html` (con pistas revelables) |
+
+---
+
+## Presentación 2: Spring Boot desde Cero
+
+`spring-boot.html` continúa el curso (enlazada desde la portada, el índice y el cierre de `index.html`): qué es una **API** con la analogía de **la abeja que consume néctar de las flores** (ventajas y desventajas), **REST** y HTTP (métodos, códigos de estado y por qué importan, qué es **JSON**, REST vs. **GraphQL**, SOAP y gRPC) con un **laboratorio** que simula la API en el navegador, qué es **Spring Boot**, la **arquitectura por capas** (modelo, controlador, servicio, repositorio e inyección de dependencias), **records** (por qué usarlos en los DTOs), **Lombok** y logs con `@Slf4j`, **`application.yml`** y perfiles, **Spring Initializr** con **Gradle**, **mvnrepository.com**, y el ejemplo ejecutable [`ejemplos-spring/jardin-api`](ejemplos-spring/README.md) (Spring Boot 4.2.0 + Gradle, datos en memoria, sin H2 ni base de datos).
+
+## Presentación 3: Git y GitHub desde Cero
+
+`git-github.html` complementa el curso (basada en *Git y GitHub: Fundamentos y Buenas Prácticas para Desarrolladores*, MSc. Kenji Kawaida Villegas, 2026): arranca con un **quiz diagnóstico interactivo** de 6 preguntas (con **Modo Autoevaluación** y **Modo Proyector** para aula), explica por qué es clave el control de versiones, deja clarísima la **diferencia entre Git y GitHub** (diagrama, tabla y 6 mitos desmentidos), incluye un **simulador visual de las 3 áreas de Git + GitHub Remoto**, cubre commits atómicos, `.gitignore`, ramas, merge/conflictos, SSH/PAT, Pull Requests, `git reflog`, SemVer/Actions y cierra comparando **GitHub, GitLab y Bitbucket**.
 
 ---
 
@@ -74,6 +87,13 @@ Consulta más detalles y comandos de transición a **Maven / Gradle + Spring Boo
 ├── index.html          # Presentación interactiva Reveal.js (81 diapositivas)
 ├── styles.css          # Estilos del sistema visual y adaptación responsive
 ├── app.js              # Navegación, índice modal (M), copiar código y 3 laboratorios
+├── spring-boot.html    # Presentación 2: API REST (abeja y flores), Spring Boot, Initializr y mvnrepository
+├── spring-boot.css     # Estilos propios del deck de Spring Boot (badges HTTP, laboratorio del jardín)
+├── spring-boot.js      # Navegación del deck 2 + simulador REST "la abeja visita el jardín"
+├── git-github.html     # Presentación 3: Quiz diagnóstico, Git vs GitHub, flujo local, PRs, GitLab y Bitbucket
+├── git-github.css      # Estilos propios del deck de Git/GitHub (quiz diagnóstico, simulador de 3 áreas, comparativas)
+├── git-github.js       # Navegación del deck 3 + quiz diagnóstico interactivo + simulador visual Git/GitHub
+├── ejemplos-spring/    # jardin-api: API REST Spring Boot 4.2 + Gradle, en memoria (sin base de datos)
 ├── ejemplos-java/      # Proyecto IntelliJ IDEA con 18 archivos .java (Cap. 1–11)
 │   ├── README.md
 │   ├── ejemplos-java.iml

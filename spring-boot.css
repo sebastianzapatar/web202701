@@ -1,0 +1,293 @@
+@charset "utf-8";
+
+/* =====================================================================
+   Spring Boot deck · extensiones sobre styles.css
+   Reutiliza la misma paleta (DESIGN.md): cian = estructura, menta = acción,
+   coral = alertas/privado, ámbar = pistas/totales, cobalto = cabeceras.
+   ===================================================================== */
+
+/* ===== Cover grid: 8 módulos + laboratorio en 3 columnas ===== */
+.chapter-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ===== Badges de método HTTP y código de estado ===== */
+.http-badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.6em;
+  padding: 0.08em 0.5em;
+  border-radius: 5px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.86em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--steam-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.http-badge--get { background: var(--steam-accent); }
+.http-badge--post { background: var(--steam-secondary); }
+.http-badge--put { background: var(--steam-peach); }
+.http-badge--delete { background: var(--steam-primary); }
+
+.status-badge--ok { background: var(--steam-accent); }
+.status-badge--client { background: var(--steam-peach); }
+.status-badge--server { background: var(--steam-primary); }
+
+/* ===== Tarjetas de concepto en rejilla (analogía, por qué API) ===== */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: var(--space-3);
+}
+
+.concept-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.concept-card {
+  border: 1px solid var(--steam-border);
+  border-radius: 10px;
+  background: var(--steam-surface);
+  padding: 11px 13px;
+  font-size: 0.42em;
+  line-height: 1.42;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.concept-card__kicker {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--steam-peach);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.concept-card__title {
+  display: block;
+  font-weight: 600;
+  color: var(--steam-secondary);
+  margin-bottom: 4px;
+  font-size: 1.08em;
+}
+
+.concept-card p {
+  margin: 0;
+  color: var(--steam-text-muted);
+}
+
+.concept-card--accent { border-color: var(--steam-border-accent); background: rgba(0, 219, 194, 0.06); }
+.concept-card--warm { border-color: var(--steam-border-warm); background: rgba(244, 122, 102, 0.07); }
+
+/* ===== Lab: Simulador del Jardín (cliente REST en el navegador) ===== */
+.lab-input--path {
+  min-width: 15em;
+  flex: 1 1 15em;
+}
+
+.lab-textarea {
+  width: 100%;
+  min-height: 4.6em;
+  resize: vertical;
+  padding: 7px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--steam-border);
+  background: #0b1120;
+  color: #ffffff;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.92em;
+  line-height: 1.4;
+}
+
+.lab-textarea:focus-visible {
+  outline: 2px solid var(--steam-accent);
+  outline-offset: 2px;
+}
+
+.lab-textarea:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.garden-request {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 10px;
+  align-items: start;
+  font-size: 0.36em;
+}
+
+.garden-request__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.garden-request__label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.9em;
+  color: var(--steam-text-muted);
+  padding-top: 8px;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.32em;
+}
+
+.preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--steam-text);
+  font-family: Poppins, sans-serif;
+  font-size: 1em;
+  cursor: pointer;
+  transition: border-color 0.14s ease-out, background-color 0.14s ease-out;
+}
+
+.preset-btn:hover {
+  border-color: var(--steam-accent);
+  background: rgba(0, 219, 194, 0.1);
+}
+
+.preset-btn:focus-visible {
+  outline: 2px solid var(--steam-accent);
+  outline-offset: 2px;
+}
+
+.preset-btn .http-badge {
+  min-width: 0;
+  font-size: 0.84em;
+  padding: 0 0.4em;
+}
+
+.garden-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 232px;
+  overflow-y: auto;
+}
+
+.flower-card {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr) 5.2em;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.33em;
+  transition: border-color 0.18s ease-out, background-color 0.18s ease-out;
+}
+
+.flower-card.is-touched {
+  border-color: var(--steam-accent);
+  background: rgba(0, 219, 194, 0.13);
+}
+
+.flower-card.is-new {
+  border-color: var(--steam-secondary);
+  background: rgba(33, 184, 210, 0.14);
+}
+
+.flower-card__id {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: var(--steam-peach);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.flower-card__name {
+  color: var(--steam-text);
+  font-weight: 600;
+}
+
+.flower-card__color {
+  color: var(--steam-text-muted);
+  font-weight: 400;
+}
+
+.nectar-track {
+  display: block;
+  margin-top: 4px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.nectar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--steam-peach), #ffd59f);
+  transition: width 0.22s ease-out;
+}
+
+.flower-card__ml {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: var(--steam-peach);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.garden-empty {
+  color: var(--steam-text-muted);
+  font-size: 0.34em;
+  padding: 18px 8px;
+  text-align: center;
+}
+
+.reveal pre.http-log {
+  min-height: 232px;
+  max-height: 262px;
+}
+
+.http-log .log-req { color: var(--steam-secondary); }
+.http-log .log-ok { color: var(--steam-accent); font-weight: 600; }
+.http-log .log-warn { color: var(--steam-peach); font-weight: 600; }
+.http-log .log-err { color: var(--steam-primary); font-weight: 600; }
+.http-log .log-dim { color: #a6bbd4; }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .chapter-grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .concept-grid,
+  .concept-grid--four { grid-template-columns: 1fr; }
+  .concept-card { font-size: 0.88rem; }
+  .garden-request { grid-template-columns: 1fr; font-size: 0.9rem; }
+  .garden-request__label { padding-top: 0; }
+  .preset-row { font-size: 0.8rem; }
+  .flower-card { font-size: 0.84rem; }
+  .garden-empty { font-size: 0.86rem; }
+  .lab-input--path { min-width: 0; width: 100%; }
+}
+
+@media (pointer: coarse) {
+  .preset-btn,
+  .lab-textarea { min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preset-btn,
+  .flower-card,
+  .nectar-fill { transition: none; }
+}

@@ -1,0 +1,48 @@
+# =====================================================================
+# application.yml · Configuración de jardin-api
+# Spring Boot lee este archivo AL ARRANCAR. Aquí va todo lo que puede cambiar
+# sin recompilar el código Java: puertos, nombres, niveles de log, datos iniciales...
+#
+# Reglas de YAML:
+#   - La jerarquía se marca con INDENTACIÓN de 2 espacios (¡nunca tabulaciones!).
+#   - Después de los dos puntos va un espacio:  clave: valor
+#   - Las listas empiezan con guion:  - elemento
+#   - Los comentarios empiezan con #
+# Initializr lo genera como application.yaml: .yml y .yaml son equivalentes.
+# =====================================================================
+
+spring:
+  application:
+    name: jardin-api            # aparece en cada línea de log: [jardin-api]
+  web:
+    error:
+      # Incluir el mensaje de nuestras excepciones en el JSON de error
+      # (desde Spring Boot 4 se llaman spring.web.error.*; antes server.error.*)
+      include-message: always
+      # Nunca enviar la traza (stack trace) de Java al cliente
+      include-stacktrace: never
+
+server:
+  port: 8080                    # puerto de Tomcat (8080 es el valor por defecto)
+
+logging:
+  level:
+    root: INFO                  # nivel general: se ven INFO, WARN y ERROR
+  # Quita el # para guardar además los logs en un archivo:
+  # file:
+  #   name: logs/jardin.log
+
+# ===== Propiedades PROPIAS del jardín (las lee config/JardinProperties.java) =====
+# Cambia, agrega o quita flores aquí y reinicia: el jardín arranca distinto
+# SIN tocar una sola línea de Java.
+jardin:
+  flores-iniciales:
+    - nombre: Girasol
+      color: amarillo
+      nectar-ml: 30
+    - nombre: Lavanda
+      color: morado
+      nectar-ml: 8
+    - nombre: Rosa
+      color: rojo
+      nectar-ml: 20

@@ -2,19 +2,22 @@
   'use strict';
 
   const CHAPTERS = [
-    { h: 0, num: '00', title: 'Portada', sub: 'Java 26 · IntelliJ IDEA · Cap. 1–10 + Funcional' },
-    { h: 1, num: '01', title: 'Intro, Java 26, IntelliJ y Maven/Gradle', sub: 'JDK 26, IntelliJ, Maven/Gradle (Spring Boot), JVM y POO' },
-    { h: 2, num: '02', title: 'Aplicaciones en Java', sub: 'print/printf, Scanner, memoria y operadores' },
-    { h: 3, num: '03', title: 'Clases y Objetos + UML', sub: 'Encapsulamiento, constructores, Cuenta y UML' },
-    { h: 4, num: '04', title: 'Instrucciones de Control I', sub: 'if/else, while, contador, centinela y ++/--' },
-    { h: 5, num: '05', title: 'Instrucciones de Control II', sub: 'for, do...while, switch (->), break/continue' },
-    { h: 6, num: '06', title: 'Métodos al Detalle', sub: 'static, Math, Call Stack, Random, enum y sobrecarga' },
-    { h: 7, num: '07', title: 'Arreglos y UML Cartas', sub: '1D, for-each, diagrama Cartas, referencia, 2D y varargs' },
-    { h: 8, num: '08', title: 'Clases Avanzadas y Composición', sub: 'this, Tiempo2, UML composición, enum, static y final' },
-    { h: 9, num: '09', title: 'POO: Herencia y UML', sub: 'extends, protected vs private, super, UML y Object' },
-    { h: 10, num: '10', title: 'POO: Polimorfismo e Interfaces', sub: 'abstract, nómina, instanceof, PorPagar y Lab' },
-    { h: 11, num: '11', title: 'Programación Funcional (Java 26)', sub: 'Lambdas, Streams, Optional, record, sealed y Lab' },
-    { h: 12, num: 'FIN', title: 'Proyecto IntelliJ y Cierre', sub: 'Abrir ejemplos-java/ en IntelliJ y practicar' }
+    { h: 0, num: '00', title: 'Portada', sub: 'Java 26 · Quiz · Cap. 1–12 · 5 Problemas' },
+    { h: 1, num: 'QZ', title: 'Quiz Diagnóstico', sub: '6 preguntas iniciales (Autoevaluación / Proyector)' },
+    { h: 2, num: '01', title: 'Intro, Java 26, IntelliJ y Maven/Gradle', sub: 'JDK 26, IntelliJ, Maven/Gradle (Spring Boot), JVM y POO' },
+    { h: 3, num: '02', title: 'Aplicaciones en Java', sub: 'print/printf, Scanner, memoria y operadores' },
+    { h: 4, num: '03', title: 'Clases y Objetos + UML', sub: 'Encapsulamiento, constructores, Cuenta y UML' },
+    { h: 5, num: '04', title: 'Instrucciones de Control I', sub: 'if/else, while, contador, centinela y ++/--' },
+    { h: 6, num: '05', title: 'Instrucciones de Control II', sub: 'for, do...while, switch (->), break/continue' },
+    { h: 7, num: '06', title: 'Métodos al Detalle', sub: 'static, Math, Call Stack, Random, enum y sobrecarga' },
+    { h: 8, num: '07', title: 'Arreglos y UML Cartas', sub: '1D, for-each, diagrama Cartas, referencia, 2D y varargs' },
+    { h: 9, num: '08', title: 'Clases Avanzadas y Composición', sub: 'this, Tiempo2, UML composición, enum, static y final' },
+    { h: 10, num: '09', title: 'POO: Herencia y UML', sub: 'extends, protected vs private, super, UML y Object' },
+    { h: 11, num: '10', title: 'POO: Polimorfismo e Interfaces', sub: 'abstract, nómina, instanceof, PorPagar y Lab' },
+    { h: 12, num: '11', title: 'Programación Funcional (Java 26)', sub: 'Lambdas, Streams, Optional, sealed y Lab' },
+    { h: 13, num: '12', title: 'Excepciones y record (Java 26)', sub: 'Throwable, try/catch/finally, throw, record y constructor compacto' },
+    { h: 14, num: 'RT', title: '5 Problemas Prácticos', sub: 'Retos progresivos de POO, record, excepciones y Streams' },
+    { h: 15, num: 'FIN', title: 'Proyecto IntelliJ y Cierre', sub: 'Abrir ejemplos-java/ en IntelliJ y practicar' }
   ];
 
   // ===== 1. Reveal.js Initialization (matching reference responsive config) =====
@@ -113,9 +116,10 @@
     const ch = CHAPTERS[indices.h] || CHAPTERS[0];
     const totalV = getSlideCountForH(indices.h);
     if (hudChapterEl) {
-      hudChapterEl.textContent = ch.num === '00' || ch.num === 'FIN'
-        ? ch.title
-        : 'Cap. ' + parseInt(ch.num, 10) + ' · ' + ch.title;
+      hudChapterEl.textContent =
+        ch.num === '00' || ch.num === 'FIN' || ch.num === 'QZ' || ch.num === 'RT'
+          ? ch.title
+          : 'Cap. ' + parseInt(ch.num, 10) + ' · ' + ch.title;
     }
     if (hudPosEl) {
       hudPosEl.textContent = totalV > 1
@@ -595,4 +599,330 @@
     if (el) el.addEventListener('change', updateStreamLab);
   });
   updateStreamLab();
+
+  // ===== 7. Quiz Diagnóstico Inicial de Java 26 =====
+  const JAVA_QUESTIONS = [
+    {
+      topic: 'TEMA 1 · JVM Y COMPILACIÓN',
+      chapterRef: 'Cap. 1',
+      text: 'Al compilar un archivo MiPrograma.java con javac, ¿qué genera el compilador y quién lo ejecuta?',
+      options: [
+        { key: 'A', label: 'Genera bytecode (.class) que luego ejecuta la JVM (Java Virtual Machine).' },
+        { key: 'B', label: 'Genera un archivo .exe exclusivo para Windows.' },
+        { key: 'C', label: 'Lo convierte directamente a HTML para el navegador.' },
+        { key: 'D', label: 'Aún no lo sé / Es mi primer acercamiento a Java.', unsure: true }
+      ],
+      correct: 0,
+      explain: 'javac compila tu código fuente (.java) a bytecode portátil (.class), y la JVM lo ejecuta en cualquier sistema operativo.'
+    },
+    {
+      topic: 'TEMA 2 · PRIMITIVOS VS. REFERENCIAS',
+      chapterRef: 'Cap. 2–3',
+      text: 'Si comparas dos objetos String distintos con == en lugar de .equals(), ¿qué estás comparando realmente?',
+      options: [
+        { key: 'A', label: 'El texto carácter por carácter sin importar mayúsculas.' },
+        { key: 'B', label: 'Si apuntan a la misma dirección en memoria (referencia), no su contenido.' },
+        { key: 'C', label: 'La longitud de ambas cadenas.' },
+        { key: 'D', label: 'No estoy seguro/a de la diferencia todavía.', unsure: true }
+      ],
+      correct: 1,
+      explain: 'En Java, == compara referencias cuando se trata de objetos. Para comparar el contenido de un String siempre usa .equals().'
+    },
+    {
+      topic: 'TEMA 3 · ENCAPSULAMIENTO (POO)',
+      chapterRef: 'Cap. 3 y 8',
+      text: '¿Por qué declaramos los atributos de una clase como private y los modificamos mediante constructores o métodos?',
+      options: [
+        { key: 'A', label: 'Para que el programa compile más rápido.' },
+        { key: 'B', label: 'Para proteger la integridad de los datos y validar reglas antes de cambiar el estado.' },
+        { key: 'C', label: 'Porque Java prohíbe declarar atributos public.' },
+        { key: 'D', label: 'Todavía no tengo claro el encapsulamiento.', unsure: true }
+      ],
+      correct: 1,
+      explain: 'El encapsulamiento evita estados corruptos (como un saldo negativo) y centraliza las validaciones en un solo lugar.'
+    },
+    {
+      topic: 'TEMA 4 · POLIMORFISMO E INTERFACES',
+      chapterRef: 'Cap. 10',
+      text: 'Tienes un arreglo PorPagar[] que mezcla objetos Factura y Empleado. Al llamar elemento.obtenerMontoPago(), ¿cómo decide Java qué método ejecutar?',
+      options: [
+        { key: 'A', label: 'Siempre ejecuta el primer método que encuentre en el proyecto.' },
+        { key: 'B', label: 'Mediante enlace dinámico en tiempo de ejecución según el tipo real del objeto.' },
+        { key: 'C', label: 'No se puede mezclar Factura y Empleado en un mismo arreglo.' },
+        { key: 'D', label: 'No conozco bien el polimorfismo todavía.', unsure: true }
+      ],
+      correct: 1,
+      explain: 'Si ambas clases implementan la interfaz PorPagar, el polimorfismo despacha automáticamente la implementación de cada objeto real.'
+    },
+    {
+      topic: 'TEMA 5 · MANEJO DE EXCEPCIONES',
+      chapterRef: 'Cap. 12',
+      text: '¿Para qué sirve un bloque try { ... } catch (...) { ... } en Java?',
+      options: [
+        { key: 'A', label: 'Para repetir un ciclo un número fijo de veces.' },
+        { key: 'B', label: 'Para atrapar errores en tiempo de ejecución y manejarlos sin que el programa colapse.' },
+        { key: 'C', label: 'Para crear copias automáticas de un arreglo.' },
+        { key: 'D', label: 'Nunca he trabajado con try/catch.', unsure: true }
+      ],
+      correct: 1,
+      explain: 'El manejo de excepciones separa la lógica normal del tratamiento de errores (entradas inválidas, archivos faltantes, reglas de negocio).'
+    },
+    {
+      topic: 'TEMA 6 · JAVA 26 MODERNO (RECORD)',
+      chapterRef: 'Cap. 11–12',
+      text: '¿Qué ventaja principal ofrece declarar un record en Java moderno (Java 16–26)?',
+      options: [
+        { key: 'A', label: 'Permite guardar datos directamente en una base de datos SQL sin código.' },
+        { key: 'B', label: 'Define en una sola línea una clase inmutable con constructor, accesores, equals, hashCode y toString.' },
+        { key: 'C', label: 'Reemplaza a los bucles for y while.' },
+        { key: 'D', label: 'Aún no conozco los records de Java.', unsure: true }
+      ],
+      correct: 1,
+      explain: 'Un record elimina decenas de líneas repetitivas para modelar datos inmutables (DTOs, facturas, eventos) y admite validación en su constructor compacto.'
+    }
+  ];
+
+  function escapeQuizHtml(text) {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  const jQuizStage = document.getElementById('jquiz-stage');
+  const jQuizStepEl = document.getElementById('jquiz-step-label');
+  const jQuizDotsEl = document.getElementById('jquiz-dots');
+  const jQuizModeBtn = document.getElementById('jquiz-mode-btn');
+  const jQuizResetBtn = document.getElementById('jquiz-reset-btn');
+
+  if (jQuizStage && jQuizStepEl && jQuizDotsEl) {
+    let jqIdx = 0;
+    let jqSummary = false;
+    let jqProjector = false;
+    let jqAnswers = JAVA_QUESTIONS.map(function () { return null; });
+    let jqRevealed = JAVA_QUESTIONS.map(function () { return false; });
+
+    function countJavaCorrect() {
+      let c = 0;
+      JAVA_QUESTIONS.forEach(function (q, i) {
+        if (jqRevealed[i] && jqAnswers[i] === q.correct) c += 1;
+      });
+      return c;
+    }
+
+    function renderJavaDots() {
+      jQuizDotsEl.innerHTML = '';
+      JAVA_QUESTIONS.forEach(function (q, i) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'quiz-dot';
+        dot.setAttribute('aria-label', 'Ir a pregunta ' + (i + 1));
+        if (!jqSummary && i === jqIdx) dot.classList.add('is-current');
+        if (jqRevealed[i] && jqAnswers[i] !== null) {
+          if (jqAnswers[i] === q.correct) dot.classList.add('is-correct');
+          else if (q.options[jqAnswers[i]].unsure) dot.classList.add('is-unsure');
+          else dot.classList.add('is-wrong');
+        }
+        dot.addEventListener('click', function () {
+          jqSummary = false;
+          jqIdx = i;
+          renderJavaQuiz();
+        });
+        jQuizDotsEl.appendChild(dot);
+      });
+    }
+
+    function renderJavaSummary() {
+      JAVA_QUESTIONS.forEach(function (q, i) {
+        if (jqAnswers[i] !== null) jqRevealed[i] = true;
+      });
+      const score = countJavaCorrect();
+      const answered = jqAnswers.filter(function (a) { return a !== null; }).length;
+
+      let level = 'Nivel Inicial · Fundamentos';
+      let note = 'Excelente momento para construir bases sólidas desde el Capítulo 1 paso a paso en IntelliJ IDEA.';
+      if (score >= 5) {
+        level = 'Nivel Sólido · Java Moderno';
+        note = 'Tienes gran dominio de las bases. Aprovecha al máximo los laboratorios, Cap. 11 (Streams), Cap. 12 (Excepciones y record) y los 5 retos.';
+      } else if (score >= 3) {
+        level = 'Nivel Intermedio · En Progreso';
+        note = 'Ya manejas conceptos clave de POO. Refuerza especialmente polimorfismo, manejo de excepciones y records.';
+      }
+
+      jQuizStepEl.textContent = 'Diagnóstico Final (' + answered + '/6 respondidas)';
+      renderJavaDots();
+
+      let rows = '';
+      JAVA_QUESTIONS.forEach(function (q, i) {
+        const a = jqAnswers[i];
+        let tagText = 'Sin responder';
+        let tagClass = 'peach';
+        if (a !== null) {
+          if (a === q.correct) { tagText = 'Correcta'; tagClass = 'accent'; }
+          else if (q.options[a].unsure) { tagText = 'Por ver · ' + q.chapterRef; tagClass = 'peach'; }
+          else { tagText = 'Reforzar · ' + q.chapterRef; tagClass = 'primary'; }
+        }
+        rows +=
+          '<div class="quiz-breakdown__item">' +
+            '<span>' + escapeQuizHtml((i + 1) + '. ' + q.topic.replace(/^TEMA \d+ · /, '')) + '</span>' +
+            '<span class="quiz-breakdown__tag ' + tagClass + '">' + escapeQuizHtml(tagText) + '</span>' +
+          '</div>';
+      });
+
+      jQuizStage.innerHTML =
+        '<div class="quiz-summary">' +
+          '<div class="quiz-score-box">' +
+            '<span class="quiz-score-num">' + score + ' / ' + JAVA_QUESTIONS.length + '</span>' +
+            '<span class="quiz-level-pill">' + escapeQuizHtml(level) + '</span>' +
+            '<p class="quiz-score-note">' + escapeQuizHtml(note) + '</p>' +
+          '</div>' +
+          '<div class="quiz-breakdown">' + rows + '</div>' +
+        '</div>' +
+        '<div class="quiz-footer">' +
+          '<button type="button" class="lab-btn lab-btn--ghost" id="jquiz-back">← Revisar preguntas</button>' +
+          '<button type="button" class="lab-btn lab-btn--primary" id="jquiz-go-cap1">Empezar Capítulo 1 →</button>' +
+        '</div>';
+
+      const backBtn = document.getElementById('jquiz-back');
+      const goCap1Btn = document.getElementById('jquiz-go-cap1');
+      if (backBtn) {
+        backBtn.addEventListener('click', function () {
+          jqSummary = false;
+          jqIdx = 0;
+          renderJavaQuiz();
+        });
+      }
+      if (goCap1Btn) {
+        goCap1Btn.addEventListener('click', function () {
+          jumpToSlide(2, 0);
+        });
+      }
+    }
+
+    function renderJavaQuiz() {
+      if (jqSummary) {
+        renderJavaSummary();
+        return;
+      }
+
+      const q = JAVA_QUESTIONS[jqIdx];
+      const selected = jqAnswers[jqIdx];
+      const isRev = jqRevealed[jqIdx];
+
+      jQuizStepEl.textContent = 'Pregunta ' + (jqIdx + 1) + ' de ' + JAVA_QUESTIONS.length;
+      renderJavaDots();
+
+      let optsHtml = '';
+      q.options.forEach(function (opt, idx) {
+        let cls = 'quiz-option';
+        if (isRev) {
+          if (idx === q.correct) cls += ' is-correct';
+          else if (idx === selected && opt.unsure) cls += ' is-unsure';
+          else if (idx === selected) cls += ' is-wrong';
+        } else if (idx === selected) {
+          cls += ' is-selected';
+        }
+        optsHtml +=
+          '<button type="button" class="' + cls + '" data-jopt-idx="' + idx + '">' +
+            '<span class="quiz-option__key">' + opt.key + '</span>' +
+            '<span>' + escapeQuizHtml(opt.label) + '</span>' +
+          '</button>';
+      });
+
+      let expClass = 'quiz-explanation';
+      let expText = jqProjector
+        ? 'Modo Proyector activo: pregunta a la clase, marca la opción votada (opcional) y pulsa "Revelar respuesta".'
+        : 'Elige una opción para ver la explicación inmediata. Si aún no viste el tema, marca la opción D con tranquilidad.';
+
+      if (isRev) {
+        if (selected === q.correct) {
+          expClass += ' is-correct';
+          expText = '¡Correcto! ' + q.explain;
+        } else if (selected !== null && q.options[selected].unsure) {
+          expClass += ' is-unsure';
+          expText = '¡Perfecto reconocerlo! Lo trabajaremos a fondo en ' + q.chapterRef + ': ' + q.explain;
+        } else if (selected !== null) {
+          expClass += ' is-wrong';
+          expText = 'Buen punto para repasar (' + q.chapterRef + '): ' + q.explain;
+        } else {
+          expClass += ' is-correct';
+          expText = 'Respuesta correcta (' + q.options[q.correct].key + '): ' + q.explain;
+        }
+      }
+
+      const isLast = jqIdx === JAVA_QUESTIONS.length - 1;
+
+      jQuizStage.innerHTML =
+        '<div class="quiz-question-meta">' +
+          '<span>' + escapeQuizHtml(q.topic) + '</span>' +
+          '<span>Aciertos: ' + countJavaCorrect() + ' / ' + JAVA_QUESTIONS.length + '</span>' +
+        '</div>' +
+        '<p class="quiz-question-text">' + escapeQuizHtml(q.text) + '</p>' +
+        '<div class="quiz-options">' + optsHtml + '</div>' +
+        '<div class="' + expClass + '">' + escapeQuizHtml(expText) + '</div>' +
+        '<div class="quiz-footer">' +
+          '<div class="toolbar-group">' +
+            '<button type="button" class="lab-btn lab-btn--ghost" id="jquiz-prev"' + (jqIdx === 0 ? ' disabled' : '') + '>← Anterior</button>' +
+            (jqProjector && !isRev ? '<button type="button" class="lab-btn lab-btn--warm" id="jquiz-reveal">Revelar respuesta</button>' : '') +
+          '</div>' +
+          '<div class="toolbar-group">' +
+            '<button type="button" class="lab-btn lab-btn--primary" id="jquiz-next">' + (isLast ? 'Ver diagnóstico →' : 'Siguiente →') + '</button>' +
+          '</div>' +
+        '</div>';
+
+      jQuizStage.querySelectorAll('[data-jopt-idx]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          jqAnswers[jqIdx] = Number(btn.dataset.joptIdx);
+          if (!jqProjector) jqRevealed[jqIdx] = true;
+          renderJavaQuiz();
+        });
+      });
+
+      const prevBtn = document.getElementById('jquiz-prev');
+      const revealBtn = document.getElementById('jquiz-reveal');
+      const nextBtn = document.getElementById('jquiz-next');
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          if (jqIdx > 0) { jqIdx -= 1; renderJavaQuiz(); }
+        });
+      }
+      if (revealBtn) {
+        revealBtn.addEventListener('click', function () {
+          jqRevealed[jqIdx] = true;
+          renderJavaQuiz();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          if (jqIdx < JAVA_QUESTIONS.length - 1) jqIdx += 1;
+          else jqSummary = true;
+          renderJavaQuiz();
+        });
+      }
+    }
+
+    if (jQuizModeBtn) {
+      jQuizModeBtn.addEventListener('click', function () {
+        jqProjector = !jqProjector;
+        jQuizModeBtn.setAttribute('aria-pressed', String(jqProjector));
+        jQuizModeBtn.textContent = jqProjector ? 'Modo: Proyector (Clase)' : 'Modo: Autoevaluación';
+        jQuizModeBtn.className = jqProjector ? 'lab-btn lab-btn--warm' : 'lab-btn lab-btn--ghost';
+        renderJavaQuiz();
+      });
+    }
+
+    if (jQuizResetBtn) {
+      jQuizResetBtn.addEventListener('click', function () {
+        jqIdx = 0;
+        jqSummary = false;
+        jqAnswers = JAVA_QUESTIONS.map(function () { return null; });
+        jqRevealed = JAVA_QUESTIONS.map(function () { return false; });
+        renderJavaQuiz();
+      });
+    }
+
+    renderJavaQuiz();
+  }
 })();

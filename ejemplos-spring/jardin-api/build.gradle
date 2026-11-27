@@ -1,0 +1,66 @@
+// =====================================================================
+// build.gradle · API REST del jardín (Gradle - Groovy)
+// Generado en https://start.spring.io: Gradle - Groovy · Java · Spring Boot 4.2.0
+// Dependencias elegidas: Spring Web, Validation, Spring Boot DevTools y Lombok.
+// =====================================================================
+
+plugins {
+	id 'java'
+	// Plugin de Spring Boot: tareas bootRun (ejecutar) y bootJar (empaquetar el .jar ejecutable)
+	id 'org.springframework.boot' version '4.2.0'
+	// Administra las versiones: por eso los starters de Spring Boot NO llevan versión
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.curso'
+version = '0.0.1-SNAPSHOT'
+description = 'API REST del jardín: la abeja (cliente) consume néctar (datos) de las flores (recursos)'
+
+// Initializr genera:
+//     java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+// pero el toolchain EXIGE tener instalado exactamente el JDK 25.
+// Con "release = 25" compilamos para Java 25 usando el JDK que tengas (25 o 26).
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+}
+
+// De dónde se descargan las librerías: Maven Central (el mismo que indexa mvnrepository.com)
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// ===== Elegidas en Spring Initializr (SIN versión: la pone Spring Boot) =====
+
+	// "Spring Web": @RestController, JSON (Jackson) y Tomcat embebido en el puerto 8080
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+	// "Validation": @NotBlank, @PositiveOrZero, @Valid → 400 Bad Request automático
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+	// "Spring Boot DevTools": reinicia la app al recompilar (solo en desarrollo, no va en el .jar)
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	// "Lombok": genera código (constructores, getters, logger...) AL COMPILAR.
+	//   compileOnly         → se usa para compilar, pero NO viaja en el .jar final
+	//   annotationProcessor → es el "procesador" que escribe el código por nosotros
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	// ===== Agregada a mano desde https://mvnrepository.com (pestaña "Gradle (Short)") =====
+	// No la administra Spring Boot, por eso SÍ lleva versión (3.2.1).
+	// Swagger UI para probar la API en el navegador: http://localhost:8080/swagger-ui.html
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
+
+	// ===== Solo para pruebas (JUnit 6, AssertJ, Mockito...) =====
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	// Lombok también en las pruebas (ejemplos/Abeja.java)
+	testCompileOnly 'org.projectlombok:lombok'
+	testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

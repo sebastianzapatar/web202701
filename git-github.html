@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Git y GitHub · Fundamentos, Flujo Real y Buenas Prácticas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css" id="theme">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/monokai.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="git-github.css">
+</head>
+<body>
+
+  <!-- HUD persistente -->
+  <header class="deck-hud" aria-label="Navegación rápida de módulos">
+    <button type="button" class="hud-pill" data-open-drawer aria-haspopup="dialog" aria-controls="chapter-drawer">
+      <span class="hud-pill__dot" aria-hidden="true"></span>
+      <span class="hud-pill__chapter" id="hud-chapter-label">Portada</span>
+      <span class="hud-pill__meta" id="hud-slide-pos">1/11</span>
+    </button>
+    <button type="button" class="hud-pill" data-open-drawer aria-label="Abrir índice de módulos">
+      <svg class="hud-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+      <span>Índice</span>
+      <span class="hud-kbd">M</span>
+    </button>
+  </header>
+
+  <!-- Índice modal -->
+  <dialog id="chapter-drawer" class="chapter-drawer" aria-labelledby="drawer-title">
+    <div class="chapter-drawer__header">
+      <h2 class="chapter-drawer__title" id="drawer-title">Git y GitHub · Guía Interactiva</h2>
+      <button type="button" class="chapter-drawer__close" id="close-chapter-drawer" aria-label="Cerrar índice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="chapter-drawer__body">
+      <p class="chapter-drawer__hint">Usa <strong>← →</strong> para cambiar de módulo, <strong>↑ ↓</strong> para profundizar en cada tema y <strong>M</strong> para abrir este índice.</p>
+      <div id="chapter-drawer-list"></div>
+      <a class="drawer-series-link" href="index.html">
+        <span>← Serie del curso: Repaso POO en Java 26</span>
+        <span class="drawer-series-link__meta">index.html</span>
+      </a>
+      <a class="drawer-series-link" href="spring-boot.html">
+        <span>← Serie del curso: Spring Boot desde Cero</span>
+        <span class="drawer-series-link__meta">spring-boot.html</span>
+      </a>
+    </div>
+  </dialog>
+
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- =================================================================
+           PORTADA (h = 0)
+      ================================================================== -->
+      <section class="slide-cover">
+        <h1>Git y GitHub desde Cero</h1>
+        <h2 class="cover-subtitle">Fundamentos · Diferencias Claras · Buenas Prácticas</h2>
+        <p class="cover-meta">Basada en <em>Git y GitHub: Fundamentos y Buenas Prácticas para Desarrolladores</em> (<strong>MSc. Kenji Kawaida Villegas</strong>, 2026). Comenzamos con un <strong>quiz diagnóstico breve</strong> para medir qué conocemos, entendemos a fondo la diferencia entre <strong>Git</strong> y <strong>GitHub</strong>, practicamos en un <strong>simulador visual</strong> y cerramos comparando <strong>GitLab</strong> y <strong>Bitbucket</strong>.</p>
+
+        <div class="chapter-grid chapter-grid--five" role="navigation" aria-label="Acceso rápido a módulos">
+          <button type="button" class="chapter-tile chapter-tile--accent" data-jump-h="1" data-jump-v="0">
+            <span class="chapter-tile__num">QUIZ</span>
+            <span class="chapter-tile__name">Diagnóstico</span>
+            <span class="chapter-tile__desc">6 preguntas iniciales</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="2">
+            <span class="chapter-tile__num">MÓD 01</span>
+            <span class="chapter-tile__name">Control Versiones</span>
+            <span class="chapter-tile__desc">Por qué y conceptos</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="3">
+            <span class="chapter-tile__num">MÓD 02</span>
+            <span class="chapter-tile__name">Git vs. GitHub</span>
+            <span class="chapter-tile__desc">Diferencias y mitos</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="4">
+            <span class="chapter-tile__num">MÓD 03</span>
+            <span class="chapter-tile__name">Flujo Local + Lab</span>
+            <span class="chapter-tile__desc">3 áreas y simulador</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="5">
+            <span class="chapter-tile__num">MÓD 04</span>
+            <span class="chapter-tile__name">Commits e Ignore</span>
+            <span class="chapter-tile__desc">Mensajes y .gitignore</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="6">
+            <span class="chapter-tile__num">MÓD 05</span>
+            <span class="chapter-tile__name">Ramas y Merge</span>
+            <span class="chapter-tile__desc">Branches y conflictos</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="7">
+            <span class="chapter-tile__num">MÓD 06</span>
+            <span class="chapter-tile__name">GitHub y PRs</span>
+            <span class="chapter-tile__desc">SSH, push/pull, review</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="8">
+            <span class="chapter-tile__num">MÓD 07</span>
+            <span class="chapter-tile__name">Rescate y CI/CD</span>
+            <span class="chapter-tile__desc">reflog, SemVer, Actions</span>
+          </button>
+          <button type="button" class="chapter-tile chapter-tile--accent" data-jump-h="9">
+            <span class="chapter-tile__num">MÓD 08</span>
+            <span class="chapter-tile__name">GitLab y Bitbucket</span>
+            <span class="chapter-tile__desc">Otras plataformas Git</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="10">
+            <span class="chapter-tile__num">GUÍA</span>
+            <span class="chapter-tile__name">Chuleta y Reto</span>
+            <span class="chapter-tile__desc">Comandos y práctica</span>
+          </button>
+        </div>
+
+        <div class="deck-series">
+          <span class="deck-series__label">Serie del curso</span>
+          <a class="resource-link" href="index.html">
+            <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+            <span>Java 26 (POO)</span>
+          </a>
+          <a class="resource-link" href="spring-boot.html">
+            <span>Spring Boot</span>
+            <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           DIAGNÓSTICO INICIAL: QUIZ ANTES DE EMPEZAR (h = 1)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Antes de Empezar</h2>
+          <p class="section-subtitle">Quiz Diagnóstico · ¿Qué Sabemos de Git y GitHub?</p>
+          <p class="cover-meta"><strong>Sin nota y sin presión:</strong> son solo <strong>6 preguntas rápidas</strong> para saber qué conceptos ya manejan, aclarar falsas ideas desde el minuto uno y adaptar el ritmo de la clase. Si no sabes alguna respuesta, marca <em>"Aún no lo sé"</em> con total tranquilidad.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">6 preguntas · 3 minutos</span>
+            <span class="topic-chip">Git vs. GitHub</span>
+            <span class="topic-chip">Commits y Ramas</span>
+            <span class="topic-chip">Pull Requests y Ecosistema</span>
+          </div>
+          <div class="resource-links">
+            <button type="button" class="resource-link" data-jump-h="1" data-jump-v="1">
+              <span>Comenzar Quiz Diagnóstico</span>
+              <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <h3>Quiz Diagnóstico · Punto de Partida</h3>
+          <div class="quiz-shell" id="diag-quiz">
+            <div class="quiz-topbar">
+              <div class="quiz-progress">
+                <span id="quiz-step-label">Pregunta 1 de 6</span>
+                <div class="quiz-dots" id="quiz-dots" aria-label="Progreso del quiz"></div>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="lab-btn lab-btn--ghost" id="quiz-mode-btn" aria-pressed="false">Modo: Autoevaluación</button>
+                <button type="button" class="lab-btn lab-btn--danger" id="quiz-reset-btn">Reiniciar</button>
+              </div>
+            </div>
+
+            <div class="quiz-card" id="quiz-stage" aria-live="polite">
+              <div class="quiz-question-meta">
+                <span id="quiz-topic">TEMA · LOCAL VS REMOTO</span>
+                <span id="quiz-score-mini">Aciertos: 0 / 6</span>
+              </div>
+              <p class="quiz-question-text" id="quiz-question-text"></p>
+              <div class="quiz-options" id="quiz-options"></div>
+              <div class="quiz-explanation" id="quiz-explanation">
+                Selecciona una opción (o cambia a <strong>Modo Proyector</strong> para votar en clase antes de revelar la respuesta).
+              </div>
+              <div class="quiz-footer">
+                <div class="toolbar-group">
+                  <button type="button" class="lab-btn lab-btn--ghost" id="quiz-prev-btn">← Anterior</button>
+                  <button type="button" class="lab-btn lab-btn--warm" id="quiz-reveal-btn" hidden>Revelar respuesta</button>
+                </div>
+                <div class="toolbar-group">
+                  <button type="button" class="lab-btn lab-btn--primary" id="quiz-next-btn">Siguiente →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 1: ¿POR QUÉ CONTROL DE VERSIONES? (h = 2)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Módulo 1</h2>
+          <p class="section-subtitle">¿Por Qué Usar Control de Versiones?</p>
+          <p class="cover-meta">Antes de memorizar comandos debemos entender <strong>qué problema real resuelve</strong> el control de versiones. Sin él, cualquier cambio es irreversible; con él, tu proyecto tiene <strong>memoria histórica, respaldo y libertad para experimentar sin miedo</strong>.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">El caos sin versionado</span>
+            <span class="topic-chip">Por qué es clave en la industria</span>
+            <span class="topic-chip">Repositorio · Instantánea · Historial</span>
+            <span class="topic-chip">Centralizado vs. Distribuido</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>El Problema Real: Trabajar sin Control de Versiones</h3>
+          <div class="split-grid">
+            <div class="diagram-stage">
+              <svg viewBox="0 0 430 278" width="430" height="278" role="img" aria-label="Carpetas duplicadas sin control de versiones causando confusión">
+                <rect x="6" y="6" width="418" height="266" rx="10" fill="#0b1120" stroke="#f47a66" stroke-width="1.8"></rect>
+                <text x="215" y="30" text-anchor="middle" fill="#f47a66" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">SIN CONTROL DE VERSIONES</text>
+
+                <rect x="24" y="46" width="382" height="32" rx="6" fill="#141925" stroke="rgba(255,255,255,0.14)"></rect>
+                <text x="38" y="67" fill="#b8c4e0" font-size="12.5" font-family="JetBrains Mono, monospace">proyecto_java_v1/</text>
+                <text x="392" y="67" text-anchor="end" fill="#a6bbd4" font-size="11">10 oct</text>
+
+                <rect x="24" y="86" width="382" height="32" rx="6" fill="#141925" stroke="rgba(255,255,255,0.14)"></rect>
+                <text x="38" y="107" fill="#b8c4e0" font-size="12.5" font-family="JetBrains Mono, monospace">proyecto_java_FINAL/</text>
+                <text x="392" y="107" text-anchor="end" fill="#a6bbd4" font-size="11">14 oct</text>
+
+                <rect x="24" y="126" width="382" height="32" rx="6" fill="rgba(255,188,125,0.09)" stroke="#ffbc7d"></rect>
+                <text x="38" y="147" fill="#ffbc7d" font-size="12.5" font-family="JetBrains Mono, monospace">proyecto_FINAL_DEFINITIVO_2.zip</text>
+                <text x="392" y="147" text-anchor="end" fill="#ffbc7d" font-size="11">18 oct</text>
+
+                <rect x="24" y="166" width="382" height="32" rx="6" fill="rgba(244,122,102,0.13)" stroke="#f47a66"></rect>
+                <text x="38" y="187" fill="#f47a66" font-size="12.5" font-family="JetBrains Mono, monospace">proyecto_ESTE_SI_ANDRES_arreglado.zip</text>
+                <text x="392" y="187" text-anchor="end" fill="#f47a66" font-size="11">hoy 2am</text>
+
+                <text x="215" y="226" text-anchor="middle" fill="#f4f7fb" font-size="12.5" font-weight="600">¿Cuál funciona? ¿Qué cambió Andrés?</text>
+                <text x="215" y="246" text-anchor="middle" fill="#b8c4e0" font-size="11.5">Un ZIP enviado por WhatsApp sobrescribe el trabajo de todos.</text>
+              </svg>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="primary">4 dolores clásicos</span> que todo estudiante sufre:</p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="primary">Pérdida de trabajo:</span> si algo deja de compilar tras 3 horas de cambios, no sabes qué línea lo rompió ni cómo volver atrás.</li>
+                <li><span class="primary">Sobrescritura en equipo:</span> dos compañeros editan el mismo archivo y al unirlo por correo/USB se borran los cambios del otro.</li>
+                <li><span class="primary">Cero trazabilidad:</span> nadie sabe <em>quién</em> cambió esa función, <em>cuándo</em> ni <em>por qué</em>.</li>
+                <li><span class="primary">Miedo a experimentar:</span> evitas mejorar código que ya funciona por temor a dañarlo sin retorno.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>¿Por Qué Es Imprescindible Usar Git y GitHub?</h3>
+          <p class="slide-lead">El control de versiones convierte cada cambio de una <strong>sustitución irreversible</strong> en un paso <strong>observable, comparable y reversible</strong>.</p>
+          <div class="concept-grid">
+            <div class="concept-card concept-card--accent">
+              <span class="concept-card__kicker">01 · Memoria Técnica</span>
+              <span class="concept-card__title">Viajar en el tiempo</span>
+              <p>Puedes inspeccionar cualquier versión anterior de tu código y restaurarla en segundos si aparece un error.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-card__kicker">02 · Colaboración</span>
+              <span class="concept-card__title">Trabajo en paralelo real</span>
+              <p>Varias personas desarrollan pantallas o módulos a la vez sin pisarse, integrando sus aportes de forma ordenada.</p>
+            </div>
+            <div class="concept-card concept-card--peach">
+              <span class="concept-card__kicker">03 · Calidad</span>
+              <span class="concept-card__title">Revisión antes de integrar</span>
+              <p>Los cambios pasan por <strong>Pull Requests</strong> y pruebas automáticas antes de tocar la versión principal.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-card__kicker">04 · Respaldo</span>
+              <span class="concept-card__title">Tu proyecto no muere con tu PC</span>
+              <p>Si tu portátil se daña o se pierde la noche antes de la entrega, todo tu historial está seguro en el remoto.</p>
+            </div>
+            <div class="concept-card concept-card--warm">
+              <span class="concept-card__kicker">05 · Auditoría</span>
+              <span class="concept-card__title">Quién, cuándo y por qué</span>
+              <p>Cada cambio queda firmado con autor, fecha y explicación. Sirve para código, documentación y configuraciones.</p>
+            </div>
+            <div class="concept-card concept-card--accent">
+              <span class="concept-card__kicker">06 · Carrera Profesional</span>
+              <span class="concept-card__title">Estándar mundial de la industria</span>
+              <p>Casi el 100% de equipos de software usan Git a diario. Tu perfil de GitHub funciona además como portafolio técnico real.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>4 Conceptos Esenciales que Debes Dominar</h3>
+          <p class="slide-lead">El libro de Kawaida propone entender primero estas cuatro piezas antes de ejecutar cualquier comando:</p>
+          <div class="concept-grid concept-grid--two">
+            <div class="concept-card concept-card--accent">
+              <span class="concept-card__kicker">Concepto 1</span>
+              <span class="concept-card__title">Repositorio (Repo)</span>
+              <p>Es el espacio donde viven los archivos de tu proyecto <strong>junto con todo su historial completo</strong> (guardado dentro de la carpeta oculta <code>.git/</code>). Puede existir solo en tu PC o sincronizado en la nube.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-card__kicker">Concepto 2</span>
+              <span class="concept-card__title">Versión / Instantánea (Snapshot)</span>
+              <p>Git no guarda "parches sueltos"; cada vez que confirmas (<code>commit</code>), toma una <strong>fotografía fiel del estado de tus archivos</strong> en ese instante. Si un archivo no cambió, enlaza la foto anterior para ahorrar espacio.</p>
+            </div>
+            <div class="concept-card concept-card--peach">
+              <span class="concept-card__kicker">Concepto 3</span>
+              <span class="concept-card__title">Historial</span>
+              <p>La cadena cronológica y verificable de todas las instantáneas del proyecto. Cada punto tiene un identificador único (<strong>hash SHA</strong>), autor, fecha y mensaje que explica la intención técnica.</p>
+            </div>
+            <div class="concept-card concept-card--warm">
+              <span class="concept-card__kicker">Concepto 4</span>
+              <span class="concept-card__title">Cambio (Diff)</span>
+              <p>La diferencia exacta línea por línea entre dos estados: qué se agregó (<code class="accent">+</code>) y qué se eliminó (<code class="primary">-</code>). Permite revisar código con precisión quirúrgica.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Centralizado (SVN) vs. Distribuido (Git)</h3>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 282" width="880" height="282" role="img" aria-label="Comparación entre control de versiones centralizado con un solo servidor y distribuido donde cada desarrollador tiene una copia completa del historial">
+              <!-- Panel Centralizado -->
+              <rect x="8" y="8" width="414" height="266" rx="10" fill="#0b1120" stroke="#f47a66" stroke-width="1.8"></rect>
+              <text x="215" y="34" text-anchor="middle" fill="#f47a66" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">CENTRALIZADO (ej. SVN, CVS)</text>
+
+              <rect x="132" y="50" width="166" height="58" rx="8" fill="#141925" stroke="#f47a66" stroke-width="1.6"></rect>
+              <text x="215" y="74" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="700">Servidor Único</text>
+              <text x="215" y="94" text-anchor="middle" fill="#ffbc7d" font-size="11">Única copia del historial</text>
+
+              <line x1="175" y1="108" x2="108" y2="162" stroke="#f47a66" stroke-width="2" stroke-dasharray="5 4"></line>
+              <line x1="255" y1="108" x2="322" y2="162" stroke="#f47a66" stroke-width="2" stroke-dasharray="5 4"></line>
+
+              <rect x="36" y="164" width="144" height="46" rx="7" fill="#141925" stroke="rgba(255,255,255,0.2)"></rect>
+              <text x="108" y="184" text-anchor="middle" fill="#f4f7fb" font-size="12" font-weight="600">PC Ana</text>
+              <text x="108" y="201" text-anchor="middle" fill="#b8c4e0" font-size="11.5">Solo archivos actuales</text>
+
+              <rect x="250" y="164" width="144" height="46" rx="7" fill="#141925" stroke="rgba(255,255,255,0.2)"></rect>
+              <text x="322" y="184" text-anchor="middle" fill="#f4f7fb" font-size="12" font-weight="600">PC Luis</text>
+              <text x="322" y="201" text-anchor="middle" fill="#b8c4e0" font-size="11.5">Solo archivos actuales</text>
+
+              <text x="215" y="236" text-anchor="middle" fill="#f47a66" font-size="11.5" font-weight="600">Punto único de fallo:</text>
+              <text x="215" y="254" text-anchor="middle" fill="#b8c4e0" font-size="11">Sin red o si cae el servidor, nadie puede guardar versiones.</text>
+
+              <!-- Panel Distribuido -->
+              <rect x="458" y="8" width="414" height="266" rx="10" fill="#0b1120" stroke="#00dbc2" stroke-width="1.8"></rect>
+              <text x="665" y="34" text-anchor="middle" fill="#00dbc2" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">DISTRIBUIDO (GIT)</text>
+
+              <rect x="572" y="50" width="186" height="58" rx="8" fill="#141925" stroke="#21b8d2" stroke-width="1.6"></rect>
+              <text x="665" y="74" text-anchor="middle" fill="#21b8d2" font-size="13" font-weight="700">Remoto (GitHub / GitLab)</text>
+              <text x="665" y="94" text-anchor="middle" fill="#d6fff9" font-size="11">Repo completo para sincronizar</text>
+
+              <line x1="622" y1="108" x2="558" y2="162" stroke="#00dbc2" stroke-width="2"></line>
+              <line x1="708" y1="108" x2="772" y2="162" stroke="#00dbc2" stroke-width="2"></line>
+
+              <rect x="480" y="164" width="160" height="48" rx="7" fill="rgba(0,219,194,0.1)" stroke="#00dbc2" stroke-width="1.5"></rect>
+              <text x="560" y="184" text-anchor="middle" fill="#f4f7fb" font-size="12" font-weight="600">PC Ana (.git)</text>
+              <text x="560" y="202" text-anchor="middle" fill="#00dbc2" font-size="11.5">Historial 100% completo</text>
+
+              <rect x="690" y="164" width="160" height="48" rx="7" fill="rgba(0,219,194,0.1)" stroke="#00dbc2" stroke-width="1.5"></rect>
+              <text x="770" y="184" text-anchor="middle" fill="#f4f7fb" font-size="12" font-weight="600">PC Luis (.git)</text>
+              <text x="770" y="202" text-anchor="middle" fill="#00dbc2" font-size="11.5">Historial 100% completo</text>
+
+              <text x="665" y="236" text-anchor="middle" fill="#00dbc2" font-size="11.5" font-weight="600">Rápido, autónomo y resiliente:</text>
+              <text x="665" y="254" text-anchor="middle" fill="#b8c4e0" font-size="11">Trabajas offline (commits y ramas) y sincronizas cuando quieras.</text>
+            </svg>
+          </div>
+          <div class="hint-card hint-card--compact">
+            <span class="hint-label">Dato histórico:</span>
+            <p>Git fue creado en <strong>2005 por Linus Torvalds</strong> (creador de Linux) para coordinar a miles de programadores alrededor del mundo con velocidad, integridad criptográfica y trabajo distribuido.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 2: GIT VS GITHUB — DIFERENCIAS ULTRA CLARAS (h = 3)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Módulo 2</h2>
+          <p class="section-subtitle">Git vs. GitHub: ¡NO Son lo Mismo!</p>
+          <p class="cover-meta">Esta es la confusión número uno en los primeros semestres. Comprender desde hoy dónde termina <strong>Git</strong> y dónde empieza <strong>GitHub</strong> te ahorrará meses de frustración en proyectos personales y empresariales.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Motor local vs. Plataforma en la nube</span>
+            <span class="topic-chip">Analogía fácil de recordar</span>
+            <span class="topic-chip">Tabla comparativa completa</span>
+            <span class="topic-chip">6 mitos desmentidos</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>La Diferencia Fundamental en Una Sola Imagen</h3>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 286" width="880" height="286" role="img" aria-label="Git vive localmente en tu computador sin internet y registra versiones; GitHub vive en la nube y aloja repositorios Git para colaborar en equipo">
+              <!-- GIT LOCAL -->
+              <rect x="8" y="10" width="368" height="236" rx="12" fill="#0b1120" stroke="#00dbc2" stroke-width="2.2"></rect>
+              <rect x="24" y="24" width="112" height="24" rx="5" fill="#00dbc2"></rect>
+              <text x="80" y="40" text-anchor="middle" fill="#0d1117" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">EN TU PC</text>
+              <text x="192" y="76" text-anchor="middle" fill="#00dbc2" font-size="24" font-weight="700">GIT</text>
+              <text x="192" y="98" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="600">El programa de control de versiones</text>
+
+              <rect x="26" y="114" width="332" height="114" rx="8" fill="#141925" stroke="rgba(0,219,194,0.34)"></rect>
+              <text x="40" y="138" fill="#d6fff9" font-size="12.5" font-family="JetBrains Mono, monospace">• Se instala en tu computador</text>
+              <text x="40" y="160" fill="#d6fff9" font-size="12.5" font-family="JetBrains Mono, monospace">• Funciona 100% SIN internet</text>
+              <text x="40" y="182" fill="#d6fff9" font-size="12.5" font-family="JetBrains Mono, monospace">• Crea commits, ramas y fusiones</text>
+              <text x="40" y="204" fill="#ffbc7d" font-size="12" font-family="JetBrains Mono, monospace">Analogía: la cámara + tu diario local</text>
+
+              <!-- FLECHA DE SINCRONIZACIÓN -->
+              <line x1="384" y1="106" x2="486" y2="106" stroke="#21b8d2" stroke-width="2.6"></line>
+              <path d="M484 99 L498 106 L484 113 Z" fill="#21b8d2"></path>
+              <text x="440" y="94" text-anchor="middle" fill="#21b8d2" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">git push</text>
+
+              <line x1="498" y1="158" x2="396" y2="158" stroke="#ffbc7d" stroke-width="2.6"></line>
+              <path d="M398 151 L384 158 L398 165 Z" fill="#ffbc7d"></path>
+              <text x="440" y="180" text-anchor="middle" fill="#ffbc7d" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">git pull</text>
+
+              <!-- GITHUB REMOTO -->
+              <rect x="504" y="10" width="368" height="236" rx="12" fill="#0b1120" stroke="#21b8d2" stroke-width="2.2"></rect>
+              <rect x="520" y="24" width="132" height="24" rx="5" fill="#21b8d2"></rect>
+              <text x="586" y="40" text-anchor="middle" fill="#0d1117" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">EN LA NUBE</text>
+              <text x="688" y="76" text-anchor="middle" fill="#21b8d2" font-size="24" font-weight="700">GITHUB</text>
+              <text x="688" y="98" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="600">Plataforma web para alojar y colaborar</text>
+
+              <rect x="522" y="114" width="332" height="114" rx="8" fill="#141925" stroke="rgba(33,184,210,0.34)"></rect>
+              <text x="536" y="138" fill="#f4f7fb" font-size="12.5" font-family="JetBrains Mono, monospace">• Es un servicio web (github.com)</text>
+              <text x="536" y="160" fill="#f4f7fb" font-size="12.5" font-family="JetBrains Mono, monospace">• Requiere internet para sincronizar</text>
+              <text x="536" y="182" fill="#f4f7fb" font-size="12.5" font-family="JetBrains Mono, monospace">• Suma PRs, Issues, Reviews y CI/CD</text>
+              <text x="536" y="204" fill="#ffbc7d" font-size="12" font-family="JetBrains Mono, monospace">Analogía: Google Drive + red de devs</text>
+
+              <!-- Regla de oro -->
+              <text x="440" y="272" text-anchor="middle" fill="#f4f7fb" font-size="13.5">Puedes usar <tspan fill="#00dbc2" font-weight="700">Git sin GitHub</tspan>, pero <tspan fill="#f47a66" font-weight="700">GitHub NO puede existir sin Git</tspan>.</text>
+            </svg>
+          </div>
+          <div class="box box--answer box--compact">
+            <p><span class="accent">Otra analogía cotidiana:</span> <strong>Git</strong> es como <em>Microsoft Word</em> en tu computador (crea y edita documentos); <strong>GitHub</strong> es como <em>Google Drive / OneDrive</em> donde los guardas, los compartes y comentan en equipo.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Comparativa Directa: Git vs. GitHub</h3>
+          <div class="table-wrap">
+            <table class="table--dense">
+              <thead>
+                <tr>
+                  <th>Criterio</th>
+                  <th>Git <code class="code--on-dark">Software Local</code></th>
+                  <th>GitHub <code class="code--on-dark">Servicio en la Nube</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>¿Qué es?</strong></td>
+                  <td>Sistema de control de versiones distribuido (CLI / motor).</td>
+                  <td>Plataforma web que hospeda repositorios Git y gestiona equipos.</td>
+                </tr>
+                <tr>
+                  <td><strong>¿Dónde vive?</strong></td>
+                  <td>Instalado en tu computador (Windows, macOS, Linux).</td>
+                  <td>En servidores en la nube (<code>https://github.com</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>¿Necesita internet?</strong></td>
+                  <td><span class="accent">No.</span> <code>add</code>, <code>commit</code>, <code>branch</code>, <code>merge</code>, <code>log</code> son 100% locales.</td>
+                  <td><span class="peach">Sí</span>, para subir (<code>push</code>), bajar (<code>pull</code>), revisar PRs y ver Issues.</td>
+                </tr>
+                <tr>
+                  <td><strong>Licencia / Dueño</strong></td>
+                  <td>Software libre y abierto (GPL v2), creado por Linus Torvalds.</td>
+                  <td>Servicio comercial propiedad de Microsoft (con plan gratuito amplio).</td>
+                </tr>
+                <tr>
+                  <td><strong>Alternativas</strong></td>
+                  <td>Mercurial, Subversion (SVN) — hoy Git domina el mercado.</td>
+                  <td><strong>GitLab</strong>, <strong>Bitbucket</strong>, Azure DevOps, Gitea (todas usan Git).</td>
+                </tr>
+                <tr>
+                  <td><strong>Dependencia</strong></td>
+                  <td>Independiente: funciona solo en tu máquina.</td>
+                  <td>Construido sobre Git: aloja repositorios Git.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h3>¿Qué Pertenece a Git y Qué Pertenece a GitHub?</h3>
+          <p class="slide-lead">Cuando tengas duda en clase o en una entrevista técnica, separa así las responsabilidades:</p>
+          <div class="split-grid">
+            <div class="box box--answer box--compact">
+              <p><span class="git-badge git-badge--local">OPERACIONES DE GIT (LOCAL)</span></p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><code>git init</code> · Iniciar un repositorio en una carpeta.</li>
+                <li><code>git add</code> y <code>git commit</code> · Preparar y guardar instantáneas.</li>
+                <li><code>git status</code>, <code>git diff</code>, <code>git log</code> · Ver estado, cambios e historial.</li>
+                <li><code>git branch</code>, <code>git switch</code>, <code>git merge</code> · Crear y unir ramas.</li>
+                <li><code>git stash</code>, <code>git revert</code>, <code>git reflog</code> · Guardar temporalmente o rescatar errores.</li>
+              </ul>
+            </div>
+            <div class="box box--compact">
+              <p><span class="git-badge git-badge--cloud">FUNCIONES DE GITHUB (PLATAFORMA)</span></p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><strong>Alojamiento remoto</strong> (público o privado) con URL HTTPS / SSH.</li>
+                <li><strong>Pull Requests (PR)</strong> y <strong>Code Review</strong> con comentarios línea a línea.</li>
+                <li><strong>Issues y Projects</strong> para reportar errores y organizar tareas del equipo.</li>
+                <li><strong>Branch Protection</strong> y permisos por rol (admin, write, read).</li>
+                <li><strong>GitHub Actions</strong> (CI/CD), <strong>Releases</strong> y <strong>GitHub Pages</strong> (como esta guía).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>6 Mitos Comunes que Debemos Romper Hoy</h3>
+          <div class="myth-grid">
+            <div class="myth-card">
+              <span class="myth-card__q">Mito 1: "Si hago git commit, ya se subió a GitHub."</span>
+              <p class="myth-card__a"><span class="accent">Falso.</span> <code>git commit</code> guarda SOLO en tu PC. Para subirlo a GitHub necesitas ejecutar <code>git push</code>.</p>
+            </div>
+            <div class="myth-card">
+              <span class="myth-card__q">Mito 2: "Si se cae internet no puedo usar Git."</span>
+              <p class="myth-card__a"><span class="accent">Falso.</span> Puedes programar en un avión, crear ramas y hacer 20 commits offline; cuando vuelvas a tener red haces <code>push</code>.</p>
+            </div>
+            <div class="myth-card">
+              <span class="myth-card__q">Mito 3: "Si borran el repo de GitHub perdí todo."</span>
+              <p class="myth-card__a"><span class="accent">Falso.</span> Como Git es distribuido, cada compañero que clonó el proyecto tiene una copia completa del historial en su PC.</p>
+            </div>
+            <div class="myth-card">
+              <span class="myth-card__q">Mito 4: "Usar GitHub significa que todo el mundo ve mi código."</span>
+              <p class="myth-card__a"><span class="accent">Falso.</span> GitHub ofrece repositorios <strong>privados gratuitos</strong> ilimitados donde solo entran quienes tú autorices.</p>
+            </div>
+            <div class="myth-card">
+              <span class="myth-card__q">Mito 5: "Para usar Git tengo que saberme 100 comandos."</span>
+              <p class="myth-card__a"><span class="accent">Falso.</span> En el día a día profesional usarás ~12 comandos el 90% del tiempo — lo clave es <em>entender el flujo</em>.</p>
+            </div>
+            <div class="myth-card">
+              <span class="myth-card__q">Mito 6: "Si la empresa usa Bitbucket o GitLab, GitHub no sirve."</span>
+              <p class="myth-card__a"><span class="accent">Falso.</span> Todas funcionan sobre Git. Los comandos locales y el modelo de ramas y revisiones son prácticamente idénticos.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 3: PRIMEROS PASOS, LAS 3 ÁREAS Y LABORATORIO (h = 4)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Módulo 3</h2>
+          <p class="section-subtitle">Primeros Pasos, Las 3 Áreas y Simulador en Vivo</p>
+          <p class="cover-meta">El secreto para no cometer errores en Git no es memorizar comandos, sino <strong>visualizar dónde está cada archivo</strong>: en tu área de trabajo, en preparación (<em>Staging</em>), en tu repositorio local o en GitHub.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Instalación e identidad</span>
+            <span class="topic-chip">Carpeta oculta .git/</span>
+            <span class="topic-chip">Working · Staging · Repo</span>
+            <span class="topic-chip">Estados + git stash</span>
+            <span class="topic-chip">Lab Interactivo</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Instalación y Configuración Inicial (Una Sola Vez)</h3>
+          <div class="split-grid split-grid--code">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">terminal · configuración global</span>
+                <span class="code-card__tag">Cap. 3 del libro</span>
+              </div>
+              <pre><code class="language-bash"># 1. Verificar que Git está instalado
+git --version
+
+# 2. Definir tu identidad (aparecerá en cada commit)
+git config --global user.name "Tu Nombre Apellido"
+git config --global user.email "tu.correo@ejemplo.com"
+
+# 3. Usar 'main' como rama inicial estándar
+git config --global init.defaultBranch main
+
+# 4. (Opcional) Editor por defecto para mensajes largos
+git config --global core.editor "code --wait"
+
+# 5. Confirmar tu configuración actual
+git config --list</code></pre>
+            </div>
+            <div>
+              <div class="box box--compact">
+                <p><span class="accent">¿Dónde instalar Git?</span></p>
+                <p><strong>Windows:</strong> <code>git-scm.com</code> (incluye Git Bash).<br>
+                   <strong>macOS:</strong> <code>xcode-select --install</code> o <code>brew install git</code>.<br>
+                   <strong>Linux:</strong> <code>sudo apt install git</code>.</p>
+              </div>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">¡Muy importante con el correo!</span>
+                <p>Usa exactamente el <strong>mismo correo</strong> de tu cuenta de GitHub. Así GitHub enlazará cada commit a tu perfil y a tu gráfico de contribuciones.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Tu Primer Repositorio y la Carpeta Oculta <code>.git/</code></h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">terminal · crear repo local</span>
+                <span class="code-card__tag">git init</span>
+              </div>
+              <pre><code class="language-bash"># Crear la carpeta del proyecto y entrar
+mkdir mi-proyecto-java
+cd mi-proyecto-java
+
+# Inicializar Git en esta carpeta
+git init
+# Salida: Initialized empty Git repository in .../mi-proyecto-java/.git/
+
+# Ver el estado actual (tu mejor amigo)
+git status</code></pre>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="peach">¿Qué guarda la carpeta oculta <code>.git/</code>?</span></p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><code>objects/</code> · Todas las instantáneas comprimidas (archivos, carpetas y commits).</li>
+                <li><code>HEAD</code> · Apuntador que indica en qué rama o commit estás parado ahora mismo.</li>
+                <li><code>refs/</code> · Referencias a tus ramas locales, ramas remotas y etiquetas (tags).</li>
+                <li><code>config</code> · Configuración local del repositorio (URL de <code>origin</code>, etc.).</li>
+              </ul>
+              <div class="box box--warm box--compact">
+                <p><span class="primary">Regla de oro:</span> nunca borres ni edites manualmente <code>.git/</code>; si la eliminas, tu proyecto deja de ser un repositorio Git.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Las 3 Áreas de Git (+ Repositorio Remoto)</h3>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 284" width="880" height="284" role="img" aria-label="Flujo de las tres áreas locales de Git: Working Directory, Staging Area y Repositorio Local, conectados mediante push y pull al Repositorio Remoto en GitHub">
+              <!-- Fondo zona local -->
+              <rect x="6" y="8" width="644" height="240" rx="12" fill="rgba(0,219,194,0.04)" stroke="rgba(0,219,194,0.34)" stroke-dasharray="6 4"></rect>
+              <text x="22" y="29" fill="#00dbc2" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">TU COMPUTADOR (100% LOCAL · OFFLINE)</text>
+
+              <!-- 1. Working Directory -->
+              <rect x="20" y="46" width="176" height="178" rx="9" fill="#0b1120" stroke="#f47a66" stroke-width="2"></rect>
+              <text x="108" y="70" text-anchor="middle" fill="#f47a66" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">1 · WORKING DIR</text>
+              <text x="108" y="90" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="600">Área de Trabajo</text>
+              <text x="108" y="122" text-anchor="middle" fill="#b8c4e0" font-size="11.5">Archivos reales que</text>
+              <text x="108" y="139" text-anchor="middle" fill="#b8c4e0" font-size="11.5">creas y editas en</text>
+              <text x="108" y="156" text-anchor="middle" fill="#b8c4e0" font-size="11.5">IntelliJ o VS Code.</text>
+              <text x="108" y="196" text-anchor="middle" fill="#f47a66" font-size="11" font-family="JetBrains Mono, monospace">Borrador editable</text>
+
+              <!-- Flecha git add -->
+              <line x1="196" y1="126" x2="238" y2="126" stroke="#ffbc7d" stroke-width="2.4"></line>
+              <path d="M236 120 L248 126 L236 132 Z" fill="#ffbc7d"></path>
+              <text x="222" y="114" text-anchor="middle" fill="#ffbc7d" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">git add</text>
+
+              <!-- 2. Staging Area -->
+              <rect x="250" y="46" width="176" height="178" rx="9" fill="#0b1120" stroke="#ffbc7d" stroke-width="2"></rect>
+              <text x="338" y="70" text-anchor="middle" fill="#ffbc7d" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">2 · STAGING AREA</text>
+              <text x="338" y="90" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="600">Área de Preparación</text>
+              <text x="338" y="122" text-anchor="middle" fill="#b8c4e0" font-size="11.5">Filtro selectivo:</text>
+              <text x="338" y="139" text-anchor="middle" fill="#b8c4e0" font-size="11.5">eliges QUÉ cambios</text>
+              <text x="338" y="156" text-anchor="middle" fill="#b8c4e0" font-size="11.5">entran en la foto.</text>
+              <text x="338" y="196" text-anchor="middle" fill="#ffbc7d" font-size="11" font-family="JetBrains Mono, monospace">Caja lista (Index)</text>
+
+              <!-- Flecha git commit -->
+              <line x1="426" y1="126" x2="458" y2="126" stroke="#00dbc2" stroke-width="2.4"></line>
+              <path d="M456 120 L468 126 L456 132 Z" fill="#00dbc2"></path>
+              <text x="447" y="114" text-anchor="middle" fill="#00dbc2" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">commit</text>
+
+              <!-- 3. Local Repo -->
+              <rect x="470" y="46" width="166" height="178" rx="9" fill="#0b1120" stroke="#00dbc2" stroke-width="2"></rect>
+              <text x="553" y="70" text-anchor="middle" fill="#00dbc2" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">3 · REPO LOCAL</text>
+              <text x="553" y="90" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="600">Historial (.git/)</text>
+              <text x="553" y="122" text-anchor="middle" fill="#b8c4e0" font-size="11.5">Commits guardados</text>
+              <text x="553" y="139" text-anchor="middle" fill="#b8c4e0" font-size="11.5">permanentemente</text>
+              <text x="553" y="156" text-anchor="middle" fill="#b8c4e0" font-size="11.5">con hash y mensaje.</text>
+              <text x="553" y="196" text-anchor="middle" fill="#00dbc2" font-size="11" font-family="JetBrains Mono, monospace">Álbum en tu PC</text>
+
+              <!-- Flechas push / pull -->
+              <line x1="636" y1="108" x2="686" y2="108" stroke="#21b8d2" stroke-width="2.4"></line>
+              <path d="M684 102 L696 108 L684 114 Z" fill="#21b8d2"></path>
+              <text x="666" y="96" text-anchor="middle" fill="#21b8d2" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">push</text>
+
+              <line x1="696" y1="158" x2="646" y2="158" stroke="#ffbc7d" stroke-width="2.4"></line>
+              <path d="M648 152 L636 158 L648 164 Z" fill="#ffbc7d"></path>
+              <text x="666" y="177" text-anchor="middle" fill="#ffbc7d" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">pull</text>
+
+              <!-- 4. Remote GitHub -->
+              <rect x="698" y="46" width="174" height="178" rx="9" fill="#0b1120" stroke="#21b8d2" stroke-width="2.2"></rect>
+              <text x="785" y="70" text-anchor="middle" fill="#21b8d2" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">4 · REMOTO</text>
+              <text x="785" y="90" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="600">GitHub (origin)</text>
+              <text x="785" y="122" text-anchor="middle" fill="#b8c4e0" font-size="11.5">Copia compartida</text>
+              <text x="785" y="139" text-anchor="middle" fill="#b8c4e0" font-size="11.5">en la nube para tu</text>
+              <text x="785" y="156" text-anchor="middle" fill="#b8c4e0" font-size="11.5">equipo y respaldo.</text>
+              <text x="785" y="196" text-anchor="middle" fill="#21b8d2" font-size="11" font-family="JetBrains Mono, monospace">También GitLab/BB</text>
+
+              <text x="440" y="272" text-anchor="middle" fill="#b8c4e0" font-size="12.5">¿Por qué existe el <tspan fill="#ffbc7d" font-weight="700">Staging Area</tspan>? Porque te deja editar 5 archivos pero hacer un commit limpio solo con los 2 relacionados.</text>
+            </svg>
+          </div>
+        </section>
+
+        <section>
+          <h3>Estados de un Archivo, Flujo Diario y <code>git stash</code></h3>
+          <div class="split-grid">
+            <div>
+              <p class="slide-lead"><span class="accent">4 estados de un archivo</span> en Git:</p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="git-badge git-badge--err">Untracked</span> Nuevo archivo; Git aún no lo vigila.</li>
+                <li><span class="git-badge git-badge--local">Unmodified</span> Igual al último commit (limpio).</li>
+                <li><span class="git-badge git-badge--warn">Modified</span> Lo editaste, pero no está en Staging.</li>
+                <li><span class="git-badge git-badge--cloud">Staged</span> Marcado con <code>git add</code>, listo para el commit.</li>
+              </ul>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">¿Necesitas cambiar de rama sin terminar? → <code>git stash</code></span>
+                <p>Guarda cambios sin confirmar en una "gaveta temporal": <code>git stash</code> · cambia de rama · al volver ejecuta <code>git stash pop</code>.</p>
+              </div>
+            </div>
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">terminal · ciclo diario completo</span>
+                <span class="code-card__tag">Cap. 4 del libro</span>
+              </div>
+              <pre><code class="language-bash"># 1. Ver qué cambió en tu carpeta
+git status
+
+# 2. Inspeccionar líneas exactas modificadas
+git diff
+
+# 3. Pasar archivos elegidos a Staging
+git add src/Main.java README.md
+
+# 4. Guardar la instantánea en el repo local
+git commit -m "feat: agregar menú principal"
+
+# 5. Consultar historial resumido
+git log --oneline -n 5
+
+# 6. Guardar temporalmente si surge urgencia
+git stash push -m "wip: validando formulario"
+git stash pop</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Laboratorio Interactivo: Simulador de Git y GitHub</h3>
+          <div class="lab-shell" id="git-lab">
+            <div class="lab-toolbar">
+              <div class="toolbar-group">
+                <button type="button" class="lab-btn lab-btn--warm" id="gl-edit">1. Editar App.java</button>
+                <button type="button" class="lab-btn lab-btn--preset" id="gl-add">2. git add</button>
+                <label class="sr-only" for="gl-msg">Mensaje del commit</label>
+                <input type="text" id="gl-msg" class="lab-input lab-input--msg" value="feat: validar usuario" aria-label="Mensaje del commit">
+                <button type="button" class="lab-btn lab-btn--primary" id="gl-commit">3. git commit</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="lab-btn lab-btn--ghost" id="gl-branch">git switch -c feat</button>
+                <button type="button" class="lab-btn lab-btn--preset" id="gl-push">4. git push</button>
+                <button type="button" class="lab-btn lab-btn--danger" id="gl-reset">Reiniciar</button>
+              </div>
+            </div>
+
+            <div class="lab-feedback" id="gl-feedback" aria-live="polite">
+              Sigue los pasos 1 → 2 → 3 → 4 y observa cómo el commit nace en tu <strong>Repo Local</strong> y solo llega a <strong>GitHub</strong> con <code>git push</code>.
+            </div>
+
+            <div class="git-zones">
+              <div class="git-zone">
+                <div class="git-zone__header">
+                  <span class="git-zone__title">1. Working Dir</span>
+                  <span class="git-zone__scope" id="gl-work-count">0</span>
+                </div>
+                <div class="git-zone__body" id="gl-work-list"></div>
+              </div>
+
+              <div class="git-zone git-zone--staging">
+                <div class="git-zone__header">
+                  <span class="git-zone__title">2. Staging Area</span>
+                  <span class="git-zone__scope" id="gl-stage-count">0</span>
+                </div>
+                <div class="git-zone__body" id="gl-stage-list"></div>
+              </div>
+
+              <div class="git-zone git-zone--local">
+                <div class="git-zone__header">
+                  <span class="git-zone__title">3. Repo Local</span>
+                  <span class="git-zone__scope" id="gl-branch-badge">HEAD→main</span>
+                </div>
+                <div class="git-zone__body" id="gl-local-list"></div>
+              </div>
+
+              <div class="git-zone git-zone--remote">
+                <div class="git-zone__header">
+                  <span class="git-zone__title">4. GitHub (origin)</span>
+                  <span class="git-zone__scope" id="gl-remote-count">1</span>
+                </div>
+                <div class="git-zone__body" id="gl-remote-list"></div>
+              </div>
+            </div>
+
+            <pre class="git-term" id="gl-term"></pre>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 4: COMMITS CLAROS Y .GITIGNORE (h = 5)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Módulo 4</h2>
+          <p class="section-subtitle">Commits Profesionales y <code>.gitignore</code></p>
+          <p class="cover-meta">Como insiste el libro, la calidad de un repositorio no depende de la herramienta, sino de la <strong>disciplina con que la usas</strong>. Un historial lleno de <code>"cambios"</code> o con contraseñas filtradas se vuelve una trampa para todo el equipo.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Commits atómicos</span>
+            <span class="topic-chip">Conventional Commits</span>
+            <span class="topic-chip">Antipatrones vs. Ejemplos</span>
+            <span class="topic-chip">.gitignore y .gitattributes</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Anatomía de un Buen Commit y Commits Atómicos</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">estructura recomendada del mensaje</span>
+                <span class="code-card__tag">Cap. 5 del libro</span>
+              </div>
+              <pre><code class="language-text">fix(login): evitar NullPointerException si email es nulo
+
+Cuando el formulario llegaba sin campo email,
+AuthService lanzaba NPE en lugar de responder 400.
+Ahora se valida antes de consultar el repositorio.
+
+Closes #24</code></pre>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="accent">3 reglas de oro</span> para cada commit:</p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">1. Primera línea ≤ 50 caracteres:</span> en modo imperativo (<em>"agregar"</em>, <em>"corregir"</em>, <em>"actualizar"</em>). Es lo que muestra <code>git log --oneline</code>.</li>
+                <li><span class="accent">2. Commit atómico:</span> una sola intención lógica por commit. No mezcles un arreglo de bug con un cambio de colores y una nueva pantalla.</li>
+                <li><span class="accent">3. Cuerpo opcional para el "por qué":</span> el código muestra <em>qué</em> cambió; el cuerpo explica <em>por qué</em> se decidió así.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Conventional Commits y Antipatrones a Evitar</h3>
+          <div class="split-grid">
+            <div class="box box--answer box--compact">
+              <p><span class="accent">Prefijos estándar (Conventional Commits)</span></p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="cc-pill cc-pill--feat">feat:</span> Nueva funcionalidad (<code>feat: calcular interés compuesto</code>).</li>
+                <li><span class="cc-pill cc-pill--fix">fix:</span> Corrección de error (<code>fix: validar división entre cero</code>).</li>
+                <li><span class="cc-pill cc-pill--docs">docs:</span> Solo documentación o <code>README.md</code>.</li>
+                <li><span class="cc-pill cc-pill--refactor">refactor:</span> Mejora interna sin cambiar comportamiento.</li>
+              </ul>
+            </div>
+            <div class="box box--warm box--compact">
+              <p><span class="primary">Antipatrones (nunca hagas esto)</span></p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><code>git commit -m "cambios"</code> / <code>"arreglos"</code> / <code>"final2"</code> — no explican nada.</li>
+                <li><strong>Mega-commits:</strong> 45 archivos editados en una semana sin commits intermedios.</li>
+                <li>Subir código roto que ni siquiera compila a la rama compartida.</li>
+              </ul>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">¿Error de tipeo en el último commit?</span>
+                <p>Usa <code>git commit --amend -m "nuevo mensaje"</code> (<strong>solo</strong> si todavía no hiciste <code>git push</code>).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3><code>.gitignore</code>: Qué NUNCA Debe Subir al Repositorio</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">.gitignore (Java / Spring Boot / Node)</span>
+                <span class="code-card__tag">Cap. 6 del libro</span>
+              </div>
+              <pre><code class="language-bash"># Compilados y dependencias descargables
+target/
+build/
+*.class
+*.jar
+node_modules/
+
+# Archivos propios del IDE o sistema operativo
+.idea/
+*.iml
+.DS_Store
+
+# ¡CRÍTICO! Secretos, contraseñas y variables locales
+.env
+*.pem
+application-local.properties</code></pre>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="primary">¿Por qué ignorar estos archivos?</span></p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="primary">Seguridad:</span> subir claves o archivos <code>.env</code> a GitHub puede comprometer cuentas en minutos (hay bots escaneando repos públicos).</li>
+                <li><span class="peach">Peso y ruido:</span> carpetas como <code>target/</code> o <code>node_modules/</code> pesan cientos de MB y se regeneran con Maven/npm.</li>
+                <li><span class="accent">¿Lo subiste por error?</span> Quítalo del seguimiento sin borrarlo de tu PC con: <code>git rm --cached .env</code>.</li>
+                <li><span class="secondary">Complemento:</span> <code>.gitattributes</code> unifica finales de línea (<code>LF</code> vs <code>CRLF</code>) entre Windows y macOS/Linux.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 5: RAMAS, FUSIONES Y CONFLICTOS (h = 6)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Módulo 5</h2>
+          <p class="section-subtitle">Ramas (Branches), Fusiones y Conflictos</p>
+          <p class="cover-meta">Las ramas son el superpoder de Git: te permiten construir una nueva funcionalidad, probar una idea o corregir un fallo <strong>sin poner en riesgo la versión estable</strong> del proyecto.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Ramas = punteros ligeros</span>
+            <span class="topic-chip">git switch y git branch</span>
+            <span class="topic-chip">Fast-Forward vs. 3-Way Merge</span>
+            <span class="topic-chip">Resolver conflictos paso a paso</span>
+            <span class="topic-chip">rebase y cherry-pick</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>¿Qué Es Realmente una Rama en Git?</h3>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 250" width="880" height="250" role="img" aria-label="Grafo de commits mostrando main en C2 y la rama feature/login avanzando a C3 y C4 con el puntero HEAD">
+              <rect x="8" y="8" width="864" height="234" rx="12" fill="#0b1120" stroke="rgba(33,184,210,0.34)"></rect>
+
+              <!-- Línea main -->
+              <line x1="90" y1="92" x2="290" y2="92" stroke="#21b8d2" stroke-width="3"></line>
+              <!-- Bifurcación -->
+              <path d="M 290 92 C 360 92, 360 168, 430 168 L 650 168" fill="none" stroke="#ffbc7d" stroke-width="3"></path>
+
+              <!-- Commits main -->
+              <circle cx="90" cy="92" r="22" fill="#141925" stroke="#21b8d2" stroke-width="2.5"></circle>
+              <text x="90" y="97" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">C1</text>
+
+              <circle cx="290" cy="92" r="22" fill="#141925" stroke="#21b8d2" stroke-width="2.5"></circle>
+              <text x="290" y="97" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">C2</text>
+
+              <!-- Etiqueta main -->
+              <rect x="242" y="28" width="96" height="26" rx="6" fill="#21b8d2"></rect>
+              <text x="290" y="45" text-anchor="middle" fill="#0d1117" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">main</text>
+              <line x1="290" y1="54" x2="290" y2="68" stroke="#21b8d2" stroke-width="2"></line>
+
+              <!-- Commits feature -->
+              <circle cx="450" cy="168" r="22" fill="#141925" stroke="#ffbc7d" stroke-width="2.5"></circle>
+              <text x="450" y="173" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">C3</text>
+
+              <circle cx="650" cy="168" r="22" fill="#141925" stroke="#00dbc2" stroke-width="2.8"></circle>
+              <text x="650" y="173" text-anchor="middle" fill="#f4f7fb" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">C4</text>
+
+              <!-- Etiqueta feature + HEAD -->
+              <rect x="572" y="88" width="156" height="26" rx="6" fill="#ffbc7d"></rect>
+              <text x="650" y="105" text-anchor="middle" fill="#0d1117" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">feature/login</text>
+              <line x1="650" y1="114" x2="650" y2="144" stroke="#ffbc7d" stroke-width="2"></line>
+
+              <rect x="752" y="88" width="88" height="26" rx="6" fill="#00dbc2"></rect>
+              <text x="796" y="105" text-anchor="middle" fill="#0d1117" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">HEAD ←</text>
+              <line x1="752" y1="101" x2="730" y2="101" stroke="#00dbc2" stroke-width="2"></line>
+
+              <text x="440" y="226" text-anchor="middle" fill="#b8c4e0" font-size="12.5">Una rama <tspan fill="#00dbc2" font-weight="700">NO duplica carpetas</tspan>: es solo un puntero de 41 bytes hacia un commit. <tspan fill="#ffbc7d" font-weight="700">HEAD</tspan> indica en cuál trabajas ahora.</text>
+            </svg>
+          </div>
+          <div class="box box--compact">
+            <p><span class="accent">Buena práctica del libro:</span> mantén <code>main</code> siempre limpia y funcional. Todo cambio nuevo nace en una rama con nombre descriptivo: <code>feature/registro</code>, <code>fix/calculo-iva</code> o <code>docs/readme</code>.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>Crear, Cambiar y Gestionar Ramas</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">terminal · comandos modernos de ramas</span>
+                <span class="code-card__tag">Cap. 7 del libro</span>
+              </div>
+              <pre><code class="language-bash"># Listar ramas locales (el * marca la activa)
+git branch
+
+# Crear una nueva rama y cambiar a ella de una vez
+git switch -c feature/carrito
+
+# Volver a la rama principal
+git switch main
+
+# Renombrar la rama actual
+git branch -m feature/carrito-compras
+
+# Borrar una rama ya fusionada
+git branch -d feature/carrito-compras
+
+# Ver historial gráfico de todas las ramas
+git log --oneline --graph --all</code></pre>
+            </div>
+            <div>
+              <div class="box box--answer box--compact">
+                <p><span class="accent"><code>git switch</code> vs. <code>git checkout</code></span></p>
+                <p>Desde Git 2.23 se recomienda <code>git switch</code> para cambiar de rama (y <code>git restore</code> para archivos). Verás el clásico <code>git checkout -b</code> en tutoriales viejos: hace exactamente lo mismo que <code>git switch -c</code>.</p>
+              </div>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">Convención clara de nombres:</span>
+                <p>Usa minúsculas y guiones: <code>feature/filtro-precio</code> · <code>fix/error-404</code> · <code>refactor/servicio-pagos</code>. Evita nombres vagos como <code>pruebas</code> o <code>mi-rama</code>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Combinar Cambios: <code>git merge</code> (Fast-Forward vs. 3-Way)</h3>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 264" width="880" height="264" role="img" aria-label="Comparación entre Fast-Forward merge donde main solo avanza y 3-Way merge donde se crea un commit de fusión">
+              <!-- Fast Forward -->
+              <rect x="8" y="8" width="416" height="248" rx="10" fill="#0b1120" stroke="#00dbc2" stroke-width="1.8"></rect>
+              <text x="216" y="34" text-anchor="middle" fill="#00dbc2" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">FAST-FORWARD (AVANCE RÁPIDO)</text>
+              <text x="216" y="54" text-anchor="middle" fill="#b8c4e0" font-size="11.5">Nadie agregó commits nuevos a main mientras trabajabas.</text>
+
+              <line x1="64" y1="128" x2="360" y2="128" stroke="#00dbc2" stroke-width="3"></line>
+              <circle cx="72" cy="128" r="19" fill="#141925" stroke="#21b8d2" stroke-width="2.2"></circle>
+              <text x="72" y="133" text-anchor="middle" fill="#f4f7fb" font-size="12" font-family="JetBrains Mono, monospace">C1</text>
+
+              <circle cx="192" cy="128" r="19" fill="#141925" stroke="#21b8d2" stroke-width="2.2"></circle>
+              <text x="192" y="133" text-anchor="middle" fill="#f4f7fb" font-size="12" font-family="JetBrains Mono, monospace">C2</text>
+
+              <circle cx="342" cy="128" r="19" fill="#141925" stroke="#00dbc2" stroke-width="2.5"></circle>
+              <text x="342" y="133" text-anchor="middle" fill="#f4f7fb" font-size="12" font-family="JetBrains Mono, monospace">C3</text>
+
+              <rect x="292" y="74" width="100" height="24" rx="5" fill="#00dbc2"></rect>
+              <text x="342" y="90" text-anchor="middle" fill="#0d1117" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">main → C3</text>
+
+              <text x="216" y="196" text-anchor="middle" fill="#d6fff9" font-size="12">Git simplemente mueve el puntero <tspan fill="#00dbc2" font-family="JetBrains Mono, monospace">main</tspan></text>
+              <text x="216" y="216" text-anchor="middle" fill="#b8c4e0" font-size="11.5">hacia adelante. Sin commit extra ni conflictos.</text>
+
+              <!-- 3-Way Merge -->
+              <rect x="456" y="8" width="416" height="248" rx="10" fill="#0b1120" stroke="#ffbc7d" stroke-width="1.8"></rect>
+              <text x="664" y="34" text-anchor="middle" fill="#ffbc7d" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">MERGE DE 3 VÍAS (COMMIT DE FUSIÓN)</text>
+              <text x="664" y="54" text-anchor="middle" fill="#b8c4e0" font-size="11.5">Ambas ramas avanzaron en paralelo con cambios distintos.</text>
+
+              <line x1="506" y1="112" x2="796" y2="112" stroke="#21b8d2" stroke-width="2.8"></line>
+              <path d="M 520 112 C 564 112, 564 166, 616 166 L 700 166 C 742 166, 750 112, 796 112" fill="none" stroke="#ffbc7d" stroke-width="2.8"></path>
+
+              <circle cx="516" cy="112" r="18" fill="#141925" stroke="#21b8d2" stroke-width="2.2"></circle>
+              <text x="516" y="117" text-anchor="middle" fill="#f4f7fb" font-size="11.5" font-family="JetBrains Mono, monospace">C1</text>
+
+              <circle cx="654" cy="112" r="18" fill="#141925" stroke="#21b8d2" stroke-width="2.2"></circle>
+              <text x="654" y="117" text-anchor="middle" fill="#f4f7fb" font-size="11.5" font-family="JetBrains Mono, monospace">C2</text>
+
+              <circle cx="654" cy="166" r="18" fill="#141925" stroke="#ffbc7d" stroke-width="2.2"></circle>
+              <text x="654" y="171" text-anchor="middle" fill="#f4f7fb" font-size="11.5" font-family="JetBrains Mono, monospace">C3</text>
+
+              <circle cx="796" cy="112" r="19" fill="#141925" stroke="#00dbc2" stroke-width="2.6"></circle>
+              <text x="796" y="117" text-anchor="middle" fill="#00dbc2" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">M</text>
+
+              <text x="664" y="212" text-anchor="middle" fill="#ffe8cf" font-size="12">Git une las dos historias en un commit <tspan fill="#00dbc2" font-weight="700">M</tspan>.</text>
+              <text x="664" y="232" text-anchor="middle" fill="#b8c4e0" font-size="11.5">Comando: <tspan fill="#00dbc2" font-family="JetBrains Mono, monospace">git switch main &amp;&amp; git merge feature</tspan></text>
+            </svg>
+          </div>
+        </section>
+
+        <section>
+          <h3>Conflictos de Fusión: Entenderlos y Resolverlos Sin Pánico</h3>
+          <p class="slide-lead">Un conflicto <strong>no es un error grave</strong>: ocurre cuando dos ramas modificaron la <strong>misma línea del mismo archivo</strong> y Git te pide decidir qué versión conservar.</p>
+          <div class="split-grid">
+            <div>
+              <div class="conflict-box" aria-label="Ejemplo de marcadores de conflicto en Git">
+                <div class="conflict-line conflict-line--sep">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (tu rama actual: main)</div>
+                <div class="conflict-line conflict-line--head">double iva = 0.19; // Tarifa general</div>
+                <div class="conflict-line conflict-line--sep">=======</div>
+                <div class="conflict-line conflict-line--other">double iva = 0.13; // Tarifa reducida</div>
+                <div class="conflict-line conflict-line--sep">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/impuestos</div>
+              </div>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">En IntelliJ IDEA / VS Code:</span>
+                <p>El editor te muestra botones visuales (<em>Accept Current</em>, <em>Accept Incoming</em>, <em>Accept Both</em>) para resolverlo en un clic.</p>
+              </div>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="accent">4 pasos exactos para resolverlo:</span></p>
+              <ol class="step-list step-list--compact">
+                <li><strong>Identifica</strong> el archivo afectado con <code>git status</code>.</li>
+                <li><strong>Edita el archivo:</strong> elige la versión correcta (o combina ambas) y <strong>borra</strong> las líneas <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</li>
+                <li><strong>Marca como resuelto:</strong> <code>git add Impuesto.java</code>.</li>
+                <li><strong>Confirma la fusión:</strong> <code>git commit</code> (o cancela todo si te arrepientes con <code>git merge --abort</code>).</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Más Herramientas del Libro: <code>rebase</code> y <code>cherry-pick</code></h3>
+          <div class="split-grid">
+            <div class="box box--compact">
+              <p><span class="peach"><code>git rebase</code> · Historial lineal</span></p>
+              <p>Toma los commits de tu rama y los "vuelve a aplicar" encima de la punta más reciente de <code>main</code>, evitando commits de merge innecesarios.</p>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">rebase local</span>
+                  <span class="code-card__tag">Cap. 8.6</span>
+                </div>
+                <pre><code class="language-bash">git switch feature/perfil
+git rebase main</code></pre>
+              </div>
+              <p><span class="primary">Regla de oro del rebase:</span> <strong>NUNCA</strong> hagas rebase de commits que ya subiste a una rama compartida con otros compañeros (reescribe los hashes).</p>
+            </div>
+            <div class="box box--answer box--compact">
+              <p><span class="accent"><code>git cherry-pick</code> · Traer un commit puntual</span></p>
+              <p>¿Un compañero corrigió un fallo urgente en otra rama y necesitas <strong>solo ese commit</strong> sin traer toda su rama inacabada? Copia ese commit por su hash:</p>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">cherry-pick puntual</span>
+                  <span class="code-card__tag">Cap. 8.7</span>
+                </div>
+                <pre><code class="language-bash"># Ver el hash del commit que quieres traer
+git log --oneline otra-rama
+
+# Aplicar SOLO ese commit en tu rama actual
+git cherry-pick a3f91c2</code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 6: GITHUB Y TRABAJO COLABORATIVO (h = 7)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Módulo 6</h2>
+          <p class="section-subtitle">GitHub, Sincronización y Pull Requests</p>
+          <p class="cover-meta">Ahora conectamos tu repositorio local con la nube. Veremos cómo autenticarte de forma segura, cómo sincronizar con tu equipo y cómo las <strong>Pull Requests</strong> elevan la calidad del código.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">clone · fetch · pull · push</span>
+            <span class="topic-chip">SSH · PAT · GitHub CLI</span>
+            <span class="topic-chip">Pull Requests y Code Review</span>
+            <span class="topic-chip">GitHub Flow en equipo</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Conectar Local y Remoto: <code>clone</code>, <code>fetch</code>, <code>pull</code> y <code>push</code></h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">terminal · publicar o clonar en GitHub</span>
+                <span class="code-card__tag">Cap. 9–10</span>
+              </div>
+              <pre><code class="language-bash"># Caso A: Clonar un proyecto que YA está en GitHub
+git clone git@github.com:usuario/proyecto.git
+
+# Caso B: Subir un proyecto local por primera vez
+git remote add origin git@github.com:usuario/proyecto.git
+git push -u origin main
+
+# Ver remotos conectados
+git remote -v
+
+# Traer novedades del equipo SIN mezclar todavía
+git fetch origin
+
+# Traer Y mezclar cambios en tu rama (fetch + merge)
+git pull origin main</code></pre>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="secondary">Diferencia clave que debes recordar:</span></p>
+              <div class="concept-card concept-card--accent concept-card--spaced">
+                <span class="concept-card__kicker">Seguro e informativo</span>
+                <span class="concept-card__title"><code>git fetch</code></span>
+                <p>Descarga los commits nuevos desde GitHub para que puedas inspeccionarlos, pero <strong>no toca tus archivos</strong> actuales.</p>
+              </div>
+              <div class="concept-card concept-card--peach">
+                <span class="concept-card__kicker">Descarga + Fusión</span>
+                <span class="concept-card__title"><code>git pull</code></span>
+                <p>Ejecuta <code>fetch</code> y enseguida intenta fusionar los cambios remotos en tu rama actual. Hazlo siempre antes de iniciar trabajo nuevo.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Autenticación Moderna en GitHub (Adiós Contraseñas)</h3>
+          <p class="slide-lead">Desde 2021, GitHub <strong>eliminó el uso de contraseña</strong> en <code>git push</code> por seguridad. El libro destaca las <strong>3 vías oficiales</strong>:</p>
+          <div class="split-grid split-grid--wide">
+            <div class="table-wrap">
+              <table class="table--dense">
+                <thead>
+                  <tr><th>Método</th><th>Cómo funciona</th><th>Recomendado para</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="git-badge git-badge--local">SSH</span></td>
+                    <td>Par de llaves criptográficas (<code>ed25519</code>). Subes la pública a GitHub; nunca vuelves a escribir clave.</td>
+                    <td><strong>Uso diario (recomendada)</strong> en tu computador personal.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="git-badge git-badge--warn">PAT</span></td>
+                    <td><em>Personal Access Token</em> de grano fino con permisos mínimos y fecha de vencimiento (HTTPS).</td>
+                    <td>Equipos temporales, scripts o redes que bloquean puerto SSH.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="git-badge git-badge--cloud">gh CLI</span></td>
+                    <td><code>gh auth login</code> configura sesión vía navegador y permite crear PRs desde terminal.</td>
+                    <td>Inicio rapidísimo y flujos de equipo en terminal.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">generar llave SSH</span>
+                <span class="code-card__tag">Cap. 9.7.2</span>
+              </div>
+              <pre><code class="language-bash"># 1. Crear par ed25519
+ssh-keygen -t ed25519 -C "tu@correo.com"
+
+# 2. Copiar la llave PÚBLICA (.pub)
+cat ~/.ssh/id_ed25519.pub
+# → Pegar en GitHub: Settings → SSH keys
+
+# 3. Probar la conexión
+ssh -T git@github.com</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Pull Requests (PR) y Revisión de Código</h3>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 236" width="880" height="236" role="img" aria-label="Ciclo de vida de una Pull Request: crear rama, push, abrir PR, revisión de código por compañeros, ajustes y merge aprobado hacia main">
+              <rect x="8" y="8" width="864" height="220" rx="12" fill="#0b1120" stroke="rgba(33,184,210,0.34)"></rect>
+
+              <!-- Paso 1 -->
+              <rect x="24" y="44" width="144" height="110" rx="8" fill="#141925" stroke="#21b8d2" stroke-width="1.8"></rect>
+              <text x="96" y="68" text-anchor="middle" fill="#21b8d2" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">1 · RAMA</text>
+              <text x="96" y="92" text-anchor="middle" fill="#f4f7fb" font-size="12.5" font-weight="600">Desarrollas</text>
+              <text x="96" y="112" text-anchor="middle" fill="#b8c4e0" font-size="11">Commits atómicos</text>
+              <text x="96" y="130" text-anchor="middle" fill="#00dbc2" font-size="11" font-family="JetBrains Mono, monospace">en feat/pagos</text>
+
+              <line x1="168" y1="98" x2="194" y2="98" stroke="#00dbc2" stroke-width="2.2"></line>
+              <path d="M192 92 L202 98 L192 104 Z" fill="#00dbc2"></path>
+
+              <!-- Paso 2 -->
+              <rect x="204" y="44" width="144" height="110" rx="8" fill="#141925" stroke="#21b8d2" stroke-width="1.8"></rect>
+              <text x="276" y="68" text-anchor="middle" fill="#21b8d2" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">2 · PUSH</text>
+              <text x="276" y="92" text-anchor="middle" fill="#f4f7fb" font-size="12.5" font-weight="600">Subes a GitHub</text>
+              <text x="276" y="114" text-anchor="middle" fill="#00dbc2" font-size="11" font-family="JetBrains Mono, monospace">git push -u</text>
+              <text x="276" y="130" text-anchor="middle" fill="#00dbc2" font-size="11" font-family="JetBrains Mono, monospace">origin feat/pagos</text>
+
+              <line x1="348" y1="98" x2="374" y2="98" stroke="#00dbc2" stroke-width="2.2"></line>
+              <path d="M372 92 L382 98 L372 104 Z" fill="#00dbc2"></path>
+
+              <!-- Paso 3 -->
+              <rect x="384" y="44" width="144" height="110" rx="8" fill="#141925" stroke="#ffbc7d" stroke-width="1.8"></rect>
+              <text x="456" y="68" text-anchor="middle" fill="#ffbc7d" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">3 · ABRIR PR</text>
+              <text x="456" y="92" text-anchor="middle" fill="#f4f7fb" font-size="12.5" font-weight="600">Propones Merge</text>
+              <text x="456" y="112" text-anchor="middle" fill="#b8c4e0" font-size="11">Explicas qué, por</text>
+              <text x="456" y="130" text-anchor="middle" fill="#b8c4e0" font-size="11">qué y cómo probar</text>
+
+              <line x1="528" y1="98" x2="554" y2="98" stroke="#00dbc2" stroke-width="2.2"></line>
+              <path d="M552 92 L562 98 L552 104 Z" fill="#00dbc2"></path>
+
+              <!-- Paso 4 -->
+              <rect x="564" y="44" width="144" height="110" rx="8" fill="#141925" stroke="#f47a66" stroke-width="1.8"></rect>
+              <text x="636" y="68" text-anchor="middle" fill="#f47a66" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">4 · REVIEW</text>
+              <text x="636" y="92" text-anchor="middle" fill="#f4f7fb" font-size="12.5" font-weight="600">Revisión Equipo</text>
+              <text x="636" y="112" text-anchor="middle" fill="#b8c4e0" font-size="11">Comentarios en</text>
+              <text x="636" y="130" text-anchor="middle" fill="#b8c4e0" font-size="11">líneas + pruebas CI</text>
+
+              <line x1="708" y1="98" x2="734" y2="98" stroke="#00dbc2" stroke-width="2.2"></line>
+              <path d="M732 92 L742 98 L732 104 Z" fill="#00dbc2"></path>
+
+              <!-- Paso 5 -->
+              <rect x="744" y="44" width="112" height="110" rx="8" fill="rgba(0,219,194,0.12)" stroke="#00dbc2" stroke-width="2"></rect>
+              <text x="800" y="68" text-anchor="middle" fill="#00dbc2" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">5 · MERGE</text>
+              <text x="800" y="94" text-anchor="middle" fill="#f4f7fb" font-size="12.5" font-weight="600">Integrado</text>
+              <text x="800" y="114" text-anchor="middle" fill="#d6fff9" font-size="11">Entra a <tspan fill="#00dbc2" font-family="JetBrains Mono, monospace">main</tspan></text>
+              <text x="800" y="132" text-anchor="middle" fill="#d6fff9" font-size="11">y se borra rama</text>
+
+              <text x="440" y="196" text-anchor="middle" fill="#b8c4e0" font-size="12.5">Una PR no es un trámite burocrático: es un <tspan fill="#00dbc2" font-weight="700">espacio de conversación técnica</tspan> que detecta errores antes de llegar a producción.</text>
+            </svg>
+          </div>
+          <div class="box box--compact">
+            <p><span class="peach">Estados de una PR:</span> <strong>Draft</strong> (borrador) → <strong>Abierta</strong> → <strong>Cambios solicitados</strong> (haces nuevos commits en la misma rama y la PR se actualiza sola) → <strong>Aprobada</strong> → <strong>Fusionada</strong>.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>GitHub Flow: Acuerdos Simples para Equipos Efectivos</h3>
+          <div class="split-grid">
+            <ul class="feature-list feature-list--dense feature-list--compact">
+              <li><span class="accent">1. <code>main</code> siempre funciona:</span> protege la rama en GitHub (<em>Settings → Rules / Branch Protection</em>) para prohibir <code>push</code> directo.</li>
+              <li><span class="accent">2. Una tarea = una rama corta:</span> ramas que viven semanas acumulan conflictos dolorosos. Integra pequeño y frecuente.</li>
+              <li><span class="accent">3. Conecta PR con Issues:</span> escribe <code>Closes #15</code> en la descripción de la PR y GitHub cerrará el Issue automáticamente al fusionar.</li>
+              <li><span class="accent">4. Revisa el código, nunca a la persona:</span> comenta con respeto, claridad y sugerencias constructivas.</li>
+            </ul>
+            <div class="box box--answer box--compact">
+              <p><span class="accent">Plantilla rápida para una buena PR</span></p>
+              <p><strong>¿Qué cambia?</strong> Agrega validación de correo y contraseña en <code>RegistroService</code>.<br><br>
+                 <strong>¿Por qué?</strong> Permitía crear cuentas vacías (<code>Closes #12</code>).<br><br>
+                 <strong>¿Cómo se probó?</strong> <code>./mvnw test</code> pasó (14/14 tests verdes) y se probó POST en Swagger UI.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 7: RED DE SEGURIDAD Y MANTENIMIENTO (h = 8)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Módulo 7</h2>
+          <p class="section-subtitle">Red de Seguridad, <code>reflog</code> y Mantenimiento</p>
+          <p class="cover-meta">Todos cometemos errores en Git: un archivo borrado, un commit equivocado o un <code>reset</code> impulsivo. Aprender a <strong>deshacer de forma segura</strong> y organizar el proyecto con <strong>tags, releases y CI</strong> te convierte en un desarrollador confiable.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">restore · revert · reset</span>
+            <span class="topic-chip">git reflog (máquina del tiempo)</span>
+            <span class="topic-chip">README e Issues</span>
+            <span class="topic-chip">Tags, SemVer y Releases</span>
+            <span class="topic-chip">GitHub Actions (CI)</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Deshacer Cambios Sin Romper el Trabajo del Equipo</h3>
+          <div class="table-wrap">
+            <table class="table--dense">
+              <thead>
+                <tr>
+                  <th>Situación</th>
+                  <th>Comando</th>
+                  <th>¿Seguro en ramas compartidas?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Descartar cambios no confirmados en un archivo</td>
+                  <td><code>git restore Archivo.java</code></td>
+                  <td><span class="git-badge git-badge--warn">Solo local</span> (borra edición actual)</td>
+                </tr>
+                <tr>
+                  <td>Sacar un archivo del Staging Area sin perder cambios</td>
+                  <td><code>git restore --staged Archivo.java</code></td>
+                  <td><span class="git-badge git-badge--local">Totalmente seguro</span></td>
+                </tr>
+                <tr>
+                  <td>Deshacer un commit <strong>ya publicado</strong> en GitHub</td>
+                  <td><code>git revert &lt;hash&gt;</code></td>
+                  <td><span class="git-badge git-badge--local">Sí · Recomendado</span> (crea un commit inverso)</td>
+                </tr>
+                <tr>
+                  <td>Retroceder commits locales antes de hacer <code>push</code></td>
+                  <td><code>git reset --soft HEAD~1</code></td>
+                  <td><span class="git-badge git-badge--err">NO en remoto</span> (reescribe el historial)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hint-card hint-card--compact">
+            <span class="hint-label">Regla mental simple:</span>
+            <p>¿El commit ya está en GitHub y otros pueden tenerlo? Usa <strong><code>git revert</code></strong> (honesto y seguro). ¿Solo existe en tu PC? Puedes usar <code>git reset</code> o <code>--amend</code>.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3><code>git reflog</code>: La Red de Seguridad de Git</h3>
+          <p class="slide-lead">A diferencia de <code>git log</code>, el <strong>reflog</strong> registra en tu máquina cada movimiento de <code>HEAD</code> durante ~90 días: aunque borres una rama o ejecutes <code>reset --hard</code>, ¡casi nada se pierde!</p>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">terminal · rescatar un commit "perdido"</span>
+                <span class="code-card__tag">Cap. 14.7 del libro</span>
+              </div>
+              <pre><code class="language-bash"># 1. Ver el diario completo de movimientos de HEAD
+git reflog
+# Salida ejemplo:
+# 9c4e12a HEAD@{0}: reset: moving to HEAD~2
+# b71d80f HEAD@{1}: commit: feat: pantalla de facturas
+# 4a20e11 HEAD@{2}: commit: feat: modelo Cliente
+
+# 2. Recuperar el trabajo en una rama de rescate
+git switch -c rescate-facturas b71d80f</code></pre>
+            </div>
+            <div>
+              <div class="box box--answer box--compact">
+                <p><span class="accent">Lo que <code>reflog</code> SÍ puede salvar:</span></p>
+                <p>Commits borrados con <code>reset --hard</code>, ramas eliminadas por accidente (<code>branch -D</code>) y rebases que salieron mal.</p>
+              </div>
+              <div class="box box--warm box--compact">
+                <p><span class="primary">Limitación clave:</span></p>
+                <p>Solo salva trabajo que al menos llegó a tener un <strong>commit</strong>, y vive únicamente en tu máquina local (no se sube a GitHub).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Organizar un Proyecto Serio: README, Issues, Tags y Releases</h3>
+          <div class="concept-grid concept-grid--two">
+            <div class="concept-card concept-card--accent">
+              <span class="concept-card__kicker">Documentación mínima</span>
+              <span class="concept-card__title"><code>README.md</code> en la raíz</span>
+              <p>La carta de presentación del proyecto: qué hace, requisitos (ej. JDK 26), cómo instalar y ejecutar, y capturas o endpoints clave.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-card__kicker">Gestión del trabajo</span>
+              <span class="concept-card__title">GitHub Issues + Etiquetas</span>
+              <p>Registra bugs (<code>bug</code>), mejoras (<code>enhancement</code>) y tareas pendientes. Así el equipo no depende de mensajes perdidos en chats.</p>
+            </div>
+            <div class="concept-card concept-card--peach">
+              <span class="concept-card__kicker">Versionado Semántico (SemVer)</span>
+              <span class="concept-card__title"><code>vMAJOR.MINOR.PATCH</code></span>
+              <p>Ej. <code>v1.4.2</code>: <strong>MAJOR</strong> (cambio incompatible), <strong>MINOR</strong> (nueva función compatible), <strong>PATCH</strong> (corrección de error).</p>
+            </div>
+            <div class="concept-card concept-card--warm">
+              <span class="concept-card__kicker">Entregas oficiales</span>
+              <span class="concept-card__title">Tags (Git) vs. Releases (GitHub)</span>
+              <p>Un <code>tag</code> (<code>git tag -a v1.0.0 -m "..."</code>) marca un commit fijo; una <strong>Release</strong> en GitHub añade notas de cambios y archivos descargables (<code>.jar</code>).</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Automatización: Vista Panorámica de GitHub Actions (CI)</h3>
+          <p class="slide-lead"><strong>GitHub Actions</strong> ejecuta tareas automáticas en la nube cada vez que haces <code>push</code> o abres una <strong>Pull Request</strong> (compilar, correr tests, verificar estilo o desplegar).</p>
+          <div class="split-grid split-grid--code">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">.github/workflows/ci-java.yml</span>
+                <span class="code-card__tag">Cap. 15.6 del libro</span>
+              </div>
+              <pre><code class="language-yaml">name: CI Java · Compilar y Probar
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Ejecutar pruebas con Maven
+        run: ./mvnw test</code></pre>
+            </div>
+            <div>
+              <div class="box box--answer box--compact">
+                <p><span class="accent">¿Qué ganas con CI?</span></p>
+                <p>Si alguien abre una PR que rompe la compilación o falla una prueba, GitHub muestra una <strong>X roja</strong> antes de fusionar a <code>main</code>.</p>
+              </div>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">Otro uso muy popular:</span>
+                <p><strong>GitHub Pages</strong> publica sitios estáticos gratis directo desde tu repositorio — así se publican guías interactivas y portafolios.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           MÓDULO 8: MÁS ALLÁ DE GITHUB — GITLAB Y BITBUCKET (h = 9)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Módulo 8</h2>
+          <p class="section-subtitle">Otras Plataformas: GitLab y Bitbucket</p>
+          <p class="cover-meta">Ahora que tienes clarísimo que <strong>Git</strong> es el motor y <strong>GitHub</strong> es una plataforma construida encima, veamos las otras dos grandes plataformas que encontrarás en el mundo laboral: <strong>GitLab</strong> y <strong>Bitbucket</strong>.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Git como estándar universal</span>
+            <span class="topic-chip">GitHub · GitLab · Bitbucket</span>
+            <span class="topic-chip">Pull Request vs. Merge Request</span>
+            <span class="topic-chip">Cuándo elegir cada una</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Un Solo Motor (Git), Múltiples Plataformas</h3>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 262" width="880" height="262" role="img" aria-label="Git como núcleo local conectándose con los mismos comandos a GitHub, GitLab y Bitbucket">
+              <!-- Núcleo Git -->
+              <rect x="28" y="64" width="224" height="136" rx="12" fill="#0b1120" stroke="#00dbc2" stroke-width="2.4"></rect>
+              <text x="140" y="96" text-anchor="middle" fill="#00dbc2" font-size="22" font-weight="700">GIT</text>
+              <text x="140" y="118" text-anchor="middle" fill="#f4f7fb" font-size="12.5" font-weight="600">El motor en tu PC</text>
+              <text x="140" y="144" text-anchor="middle" fill="#b8c4e0" font-size="11.5" font-family="JetBrains Mono, monospace">add · commit · branch</text>
+              <text x="140" y="164" text-anchor="middle" fill="#b8c4e0" font-size="11.5" font-family="JetBrains Mono, monospace">merge · push · pull</text>
+              <text x="140" y="186" text-anchor="middle" fill="#ffbc7d" font-size="11">¡Los mismos comandos!</text>
+
+              <!-- Conectores -->
+              <path d="M 252 104 C 330 104, 340 44, 424 44" fill="none" stroke="#00dbc2" stroke-width="2.2"></path>
+              <path d="M 252 132 L 424 132" fill="none" stroke="#f47a66" stroke-width="2.2"></path>
+              <path d="M 252 160 C 330 160, 340 220, 424 220" fill="none" stroke="#21b8d2" stroke-width="2.2"></path>
+
+              <!-- GitHub -->
+              <rect x="426" y="12" width="430" height="66" rx="9" fill="#0b1120" stroke="#00dbc2" stroke-width="1.8"></rect>
+              <text x="444" y="38" fill="#00dbc2" font-size="15" font-weight="700">GitHub</text>
+              <text x="530" y="38" fill="#ffbc7d" font-size="11.5" font-family="JetBrains Mono, monospace">Microsoft · github.com</text>
+              <text x="444" y="60" fill="#b8c4e0" font-size="12">Líder en Open Source, comunidad, GitHub Actions y portafolio.</text>
+
+              <!-- GitLab -->
+              <rect x="426" y="98" width="430" height="66" rx="9" fill="#0b1120" stroke="#f47a66" stroke-width="1.8"></rect>
+              <text x="444" y="124" fill="#f47a66" font-size="15" font-weight="700">GitLab</text>
+              <text x="530" y="124" fill="#ffbc7d" font-size="11.5" font-family="JetBrains Mono, monospace">GitLab Inc. · gitlab.com</text>
+              <text x="444" y="146" fill="#b8c4e0" font-size="12">Plataforma DevSecOps todo-en-uno · CI/CD integrado y self-hosted.</text>
+
+              <!-- Bitbucket -->
+              <rect x="426" y="184" width="430" height="66" rx="9" fill="#0b1120" stroke="#21b8d2" stroke-width="1.8"></rect>
+              <text x="444" y="210" fill="#21b8d2" font-size="15" font-weight="700">Bitbucket</text>
+              <text x="546" y="210" fill="#ffbc7d" font-size="11.5" font-family="JetBrains Mono, monospace">Atlassian · bitbucket.org</text>
+              <text x="444" y="232" fill="#b8c4e0" font-size="12">Integración nativa con Jira, Trello y Confluence en empresas.</text>
+            </svg>
+          </div>
+          <div class="box box--answer box--compact">
+            <p><span class="accent">Lo único que cambia al saltar de plataforma</span> es la URL del remoto (<code>git remote set-url origin ...</code>) y la interfaz web. Todo lo que aprendiste de Git sigue funcionando exactamente igual.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3>GitHub vs. GitLab vs. Bitbucket al Detalle</h3>
+          <div class="platform-grid">
+            <div class="platform-card platform-card--github">
+              <div class="platform-card__head">
+                <span class="platform-card__name">GitHub</span>
+                <span class="platform-card__owner">Microsoft</span>
+              </div>
+              <ul>
+                <li><strong>Mayor comunidad mundial:</strong> hogar de casi todo el software libre (Linux mirrors, Spring, React, Java).</li>
+                <li><strong>Automatización:</strong> GitHub Actions con miles de bloques reutilizables.</li>
+                <li><strong>Ideal para:</strong> portafolio estudiantil, proyectos abiertos, startups y empresas modernas.</li>
+              </ul>
+            </div>
+
+            <div class="platform-card platform-card--gitlab">
+              <div class="platform-card__head">
+                <span class="platform-card__name">GitLab</span>
+                <span class="platform-card__owner">GitLab Inc.</span>
+              </div>
+              <ul>
+                <li><strong>DevSecOps todo-en-uno:</strong> CI/CD (<code>.gitlab-ci.yml</code>), escaneo de seguridad y registro de contenedores nativos.</li>
+                <li><strong>Auto-hospedaje (Self-Hosted):</strong> bancos, gobiernos y universidades lo instalan en sus propios servidores.</li>
+                <li><strong>Ideal para:</strong> pipelines complejos y privacidad de infraestructura interna.</li>
+              </ul>
+            </div>
+
+            <div class="platform-card platform-card--bitbucket">
+              <div class="platform-card__head">
+                <span class="platform-card__name">Bitbucket</span>
+                <span class="platform-card__owner">Atlassian</span>
+              </div>
+              <ul>
+                <li><strong>Ecosistema Atlassian:</strong> enlaza ramas y commits directo con tarjetas de <strong>Jira</strong>, documentación en <strong>Confluence</strong> y tableros <strong>Trello</strong>.</li>
+                <li><strong>CI/CD:</strong> Bitbucket Pipelines (<code>bitbucket-pipelines.yml</code>).</li>
+                <li><strong>Ideal para:</strong> equipos corporativos que ya gestionan sprints en Jira.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Vocabulario Equivalente y Criterio de Elección</h3>
+          <div class="table-wrap">
+            <table class="table--dense">
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th>GitHub</th>
+                  <th>GitLab</th>
+                  <th>Bitbucket</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Propuesta de integración</td>
+                  <td><strong>Pull Request (PR)</strong></td>
+                  <td><strong>Merge Request (MR)</strong></td>
+                  <td><strong>Pull Request (PR)</strong></td>
+                </tr>
+                <tr>
+                  <td>Automatización CI/CD</td>
+                  <td>GitHub Actions</td>
+                  <td>GitLab CI/CD</td>
+                  <td>Bitbucket Pipelines</td>
+                </tr>
+                <tr>
+                  <td>Gestión de tareas</td>
+                  <td>Issues / Projects</td>
+                  <td>Issues / Boards</td>
+                  <td>Jira (integración nativa)</td>
+                </tr>
+                <tr>
+                  <td>Instalación en servidor propio</td>
+                  <td>Enterprise Server (pago)</td>
+                  <td>Community Edition (gratis)</td>
+                  <td>Data Center (corporativo)</td>
+                </tr>
+                <tr>
+                  <td>Motor de versiones debajo</td>
+                  <td><span class="accent">Git</span></td>
+                  <td><span class="accent">Git</span></td>
+                  <td><span class="accent">Git</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hint-card hint-card--compact">
+            <span class="hint-label">Conclusión para tu carrera:</span>
+            <p>Aprende bien los <strong>fundamentos de Git</strong> y los hábitos de revisión y commits claros. El día que una empresa te diga <em>"aquí usamos GitLab"</em> o <em>"trabajamos con Bitbucket y Jira"</em>, te adaptarás en una tarde.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CIERRE, CHULETA Y PRÁCTICA (h = 10)
+      ================================================================== -->
+      <section>
+        <section>
+          <h3>Chuleta Esencial y Mini-Reto de Consolidación</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">12 comandos que usarás el 90% del tiempo</span>
+                <span class="code-card__tag">Referencia rápida</span>
+              </div>
+              <pre><code class="language-bash">git init                    # Iniciar repo local
+git clone &lt;url&gt;             # Clonar repo remoto
+git status                  # Ver estado actual
+git add &lt;archivo&gt;           # Pasar a Staging
+git commit -m "feat: ..."   # Guardar instantánea local
+git log --oneline --graph   # Ver historial visual
+git switch -c feat/tarea    # Crear y cambiar de rama
+git merge feat/tarea        # Integrar rama en actual
+git pull origin main        # Traer cambios del equipo
+git push -u origin rama     # Subir rama a GitHub
+git revert &lt;hash&gt;           # Deshacer commit seguro
+git reflog                  # Rescatar errores locales</code></pre>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="accent">Mini-proyecto del aula (20 min):</span></p>
+              <ol class="step-list step-list--compact">
+                <li>Crea un repositorio local con un <code>README.md</code> y un <code>.gitignore</code> para Java/IntelliJ.</li>
+                <li>Haz <strong>2 commits atómicos</strong> usando Conventional Commits (<code>docs:</code> y <code>feat:</code>).</li>
+                <li>Crea la rama <code>feature/saludo</code>, modifica un archivo y haz commit.</li>
+                <li>Sube el proyecto a <strong>GitHub</strong> con SSH o PAT y abre tu primera <strong>Pull Request</strong> hacia <code>main</code>.</li>
+                <li>En parejas: revisa la PR de un compañero, deja un comentario constructivo y fusiona.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide-cover">
+          <h1>¡Listos para Trabajar con Git y GitHub!</h1>
+          <h2 class="cover-subtitle">Git Local · GitHub Colaborativo · GitLab y Bitbucket</h2>
+          <p class="cover-meta">Recuerda la idea central del libro de <strong>MSc. Kenji Kawaida Villegas</strong>: el dominio de Git y GitHub no se mide por cuántos comandos memorizas, sino por la <strong>claridad de tu historial, la disciplina con tus ramas y la calidad con la que colaboras en equipo</strong>.</p>
+          <nav class="resource-links" aria-label="Acciones finales">
+            <button type="button" class="resource-link" data-jump-h="1" data-jump-v="1">
+              <span>Repetir Quiz Diagnóstico</span>
+              <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 4v6h6M23 20v-6h-6"></path>
+                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+              </svg>
+            </button>
+            <button type="button" class="resource-link" data-jump-h="4" data-jump-v="5">
+              <span>Abrir Simulador Git</span>
+              <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </button>
+            <a class="resource-link" href="index.html">
+              <span>Ir a Java 26 (POO)</span>
+              <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="resource-link" href="spring-boot.html">
+              <span>Ir a Spring Boot</span>
+              <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </nav>
+        </section>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/highlight.min.js"></script>
+  <script src="git-github.js"></script>
+</body>
+</html>

@@ -20,7 +20,7 @@
     <button type="button" class="hud-pill" data-open-drawer aria-haspopup="dialog" aria-controls="chapter-drawer">
       <span class="hud-pill__dot" aria-hidden="true"></span>
       <span class="hud-pill__chapter" id="hud-chapter-label">Portada</span>
-      <span class="hud-pill__meta" id="hud-slide-pos">1/12</span>
+      <span class="hud-pill__meta" id="hud-slide-pos">1/16</span>
     </button>
     <button type="button" class="hud-pill" data-open-drawer aria-label="Abrir índice de capítulos">
       <svg class="hud-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -36,7 +36,7 @@
   <!-- Chapter Index Dialog -->
   <dialog id="chapter-drawer" class="chapter-drawer" aria-labelledby="drawer-title">
     <div class="chapter-drawer__header">
-      <h2 class="chapter-drawer__title" id="drawer-title">Java 26 · Deitel 1–10 + Funcional</h2>
+      <h2 class="chapter-drawer__title" id="drawer-title">Java 26 · Quiz, Cap. 1–12 y Retos</h2>
       <button type="button" class="chapter-drawer__close" id="close-chapter-drawer" aria-label="Cerrar índice">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <path d="M18 6L6 18M6 6l12 12"></path>
@@ -46,6 +46,14 @@
     <div class="chapter-drawer__body">
       <p class="chapter-drawer__hint">Usa <strong>← →</strong> para cambiar de capítulo, <strong>↑ ↓</strong> para profundizar en los temas de cada capítulo y <strong>M</strong> para abrir este índice.</p>
       <div id="chapter-drawer-list"></div>
+      <a class="drawer-series-link" href="spring-boot.html">
+        <span>Siguiente presentación: Spring Boot →</span>
+        <span class="drawer-series-link__meta">spring-boot.html</span>
+      </a>
+      <a class="drawer-series-link" href="git-github.html">
+        <span>Presentación 3: Git y GitHub desde Cero →</span>
+        <span class="drawer-series-link__meta">git-github.html</span>
+      </a>
     </div>
   </dialog>
 
@@ -57,71 +65,139 @@
       ================================================================== -->
       <section class="slide-cover">
         <h1>Cómo Programar en Java 26</h1>
-        <h2 class="cover-subtitle">Deitel Cap. 1–10 · Programación Funcional · IntelliJ IDEA</h2>
-        <p class="cover-meta">Basada en <strong>Deitel</strong> (7ª ed.) y actualizada a <strong>JDK 26</strong> trabajando en <strong>IntelliJ IDEA</strong>. Incluye diagramas de clases UML, 3 laboratorios interactivos y el proyecto ejecutable <code>ejemplos-java/</code> comentado línea por línea.</p>
+        <h2 class="cover-subtitle">Quiz Inicial · Cap. 1–12 (Excepciones y record) · 5 Retos</h2>
+        <p class="cover-meta">Basada en <strong>Deitel</strong> y actualizada a <strong>JDK 26</strong> en <strong>IntelliJ IDEA</strong>. Arrancamos con un <strong>quiz diagnóstico</strong>, cubrimos POO, Funcional, <strong>Excepciones y <code>record</code></strong>, 3 laboratorios en vivo y cerramos con <strong>5 problemas prácticos</strong>.</p>
 
-        <div class="chapter-grid" role="navigation" aria-label="Acceso rápido a capítulos y entorno Java 26">
-          <button type="button" class="chapter-tile chapter-tile--accent" data-jump-h="1" data-jump-v="1">
-            <span class="chapter-tile__num">ENTORNO</span>
-            <span class="chapter-tile__name">IntelliJ + JDK 26</span>
-            <span class="chapter-tile__desc">Instalación y atajos</span>
-          </button>
-          <button type="button" class="chapter-tile" data-jump-h="1">
-            <span class="chapter-tile__num">CAP 01</span>
-            <span class="chapter-tile__name">Intro y JVM</span>
-            <span class="chapter-tile__desc">5 fases, Java 26, POO</span>
+        <div class="chapter-grid chapter-grid--seven" role="navigation" aria-label="Acceso rápido al quiz, capítulos y retos de Java 26">
+          <button type="button" class="chapter-tile chapter-tile--accent" data-jump-h="1">
+            <span class="chapter-tile__num">QUIZ</span>
+            <span class="chapter-tile__name">Diagnóstico</span>
+            <span class="chapter-tile__desc">6 preguntas clave</span>
           </button>
           <button type="button" class="chapter-tile" data-jump-h="2">
+            <span class="chapter-tile__num">CAP 01</span>
+            <span class="chapter-tile__name">Intro y JDK 26</span>
+            <span class="chapter-tile__desc">IntelliJ, Maven, JVM</span>
+          </button>
+          <button type="button" class="chapter-tile" data-jump-h="3">
             <span class="chapter-tile__num">CAP 02</span>
             <span class="chapter-tile__name">Aplicaciones</span>
             <span class="chapter-tile__desc">printf, Scanner, if</span>
           </button>
-          <button type="button" class="chapter-tile" data-jump-h="3">
+          <button type="button" class="chapter-tile" data-jump-h="4">
             <span class="chapter-tile__num">CAP 03</span>
             <span class="chapter-tile__name">Clases y UML</span>
             <span class="chapter-tile__desc">set/get, new, Cuenta</span>
           </button>
-          <button type="button" class="chapter-tile" data-jump-h="4">
+          <button type="button" class="chapter-tile" data-jump-h="5">
             <span class="chapter-tile__num">CAP 04</span>
             <span class="chapter-tile__name">Control I</span>
             <span class="chapter-tile__desc">if/else, while, ++/--</span>
           </button>
-          <button type="button" class="chapter-tile" data-jump-h="5">
+          <button type="button" class="chapter-tile" data-jump-h="6">
             <span class="chapter-tile__num">CAP 05</span>
             <span class="chapter-tile__name">Control II</span>
             <span class="chapter-tile__desc">for, switch -&gt;, lógica</span>
           </button>
-          <button type="button" class="chapter-tile" data-jump-h="6">
+          <button type="button" class="chapter-tile" data-jump-h="7">
             <span class="chapter-tile__num">CAP 06</span>
             <span class="chapter-tile__name">Métodos</span>
-            <span class="chapter-tile__desc">Stack, Random, enum</span>
+            <span class="chapter-tile__desc">Stack, Random, Lab</span>
           </button>
-          <button type="button" class="chapter-tile" data-jump-h="7">
+          <button type="button" class="chapter-tile" data-jump-h="8">
             <span class="chapter-tile__num">CAP 07</span>
             <span class="chapter-tile__name">Arreglos + UML</span>
             <span class="chapter-tile__desc">1D, 2D, cartas, varargs</span>
           </button>
-          <button type="button" class="chapter-tile" data-jump-h="8">
+          <button type="button" class="chapter-tile" data-jump-h="9">
             <span class="chapter-tile__num">CAP 08</span>
             <span class="chapter-tile__name">POO Avanzada</span>
-            <span class="chapter-tile__desc">this, UML composición</span>
+            <span class="chapter-tile__desc">this, composición, enum</span>
           </button>
-          <button type="button" class="chapter-tile" data-jump-h="9">
+          <button type="button" class="chapter-tile" data-jump-h="10">
             <span class="chapter-tile__num">CAP 09</span>
             <span class="chapter-tile__name">Herencia + UML</span>
             <span class="chapter-tile__desc">extends, super, Object</span>
           </button>
-          <button type="button" class="chapter-tile" data-jump-h="10">
+          <button type="button" class="chapter-tile" data-jump-h="11">
             <span class="chapter-tile__num">CAP 10</span>
             <span class="chapter-tile__name">Polimorfismo</span>
             <span class="chapter-tile__desc">abstract, PorPagar, Lab</span>
           </button>
-          <button type="button" class="chapter-tile chapter-tile--accent" data-jump-h="11">
+          <button type="button" class="chapter-tile" data-jump-h="12">
             <span class="chapter-tile__num">CAP 11</span>
             <span class="chapter-tile__name">Prog. Funcional</span>
             <span class="chapter-tile__desc">Lambdas, Streams, Lab</span>
           </button>
+          <button type="button" class="chapter-tile chapter-tile--accent" data-jump-h="13">
+            <span class="chapter-tile__num">CAP 12</span>
+            <span class="chapter-tile__name">Excepciones</span>
+            <span class="chapter-tile__desc">try/catch y record</span>
+          </button>
+          <button type="button" class="chapter-tile chapter-tile--accent" data-jump-h="14">
+            <span class="chapter-tile__num">RETOS</span>
+            <span class="chapter-tile__name">5 Problemas</span>
+            <span class="chapter-tile__desc">Práctica integradora</span>
+          </button>
         </div>
+
+        <div class="deck-series">
+          <span class="deck-series__label">Serie del curso</span>
+          <a class="resource-link" href="spring-boot.html">
+            <span>Spring Boot</span>
+            <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+          <a class="resource-link" href="git-github.html">
+            <span>Git y GitHub</span>
+            <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           DIAGNÓSTICO INICIAL: QUIZ ANTES DE EMPEZAR (h = 1)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Antes de Empezar</h2>
+          <p class="section-subtitle">Quiz Diagnóstico · ¿Qué Tal Estamos en Java?</p>
+          <p class="cover-meta"><strong>Sin nota y sin presión:</strong> responde <strong>6 preguntas rápidas</strong> para identificar qué bases ya manejas (JVM, tipos, POO, polimorfismo, excepciones y <code>record</code>) y en qué capítulos conviene detenernos más en clase.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">6 preguntas · 3 minutos</span>
+            <span class="topic-chip">JVM y Memoria</span>
+            <span class="topic-chip">POO y Polimorfismo</span>
+            <span class="topic-chip">Excepciones y record</span>
+          </div>
+          <div class="resource-links">
+            <button type="button" class="resource-link" data-jump-h="1" data-jump-v="1">
+              <span>Comenzar Quiz Diagnóstico</span>
+              <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <h3>Quiz Diagnóstico · Punto de Partida en Java</h3>
+          <div class="quiz-shell" id="java-diag-quiz">
+            <div class="quiz-topbar">
+              <div class="quiz-progress">
+                <span id="jquiz-step-label">Pregunta 1 de 6</span>
+                <div class="quiz-dots" id="jquiz-dots" aria-label="Progreso del quiz diagnóstico"></div>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="lab-btn lab-btn--ghost" id="jquiz-mode-btn" aria-pressed="false">Modo: Autoevaluación</button>
+                <button type="button" class="lab-btn lab-btn--danger" id="jquiz-reset-btn">Reiniciar</button>
+              </div>
+            </div>
+            <div class="quiz-card" id="jquiz-stage" aria-live="polite"></div>
+          </div>
+        </section>
       </section>
 
       <!-- =================================================================
@@ -317,8 +393,8 @@ dependencies {
             </div>
           </div>
           <div class="hint-card hint-card--compact">
-            <span class="hint-label">Cómo crearemos Spring Boot en el futuro:</span>
-            <p>Desde <strong>start.spring.io</strong> (o <em>New Project → Spring Boot</em> en IntelliJ) elegiremos <strong>Maven o Gradle</strong>, <strong>Java 26</strong> y los <em>starters</em>; el wrapper (<code>mvnw</code> / <code>gradlew</code>) garantiza que compile igual en cualquier equipo sin instalar nada extra.</p>
+            <span class="hint-label">Cómo crearemos Spring Boot:</span>
+            <p>Desde <strong>start.spring.io</strong> elegiremos <strong>Maven o Gradle</strong>, <strong>Java 25 (LTS)</strong> (tu JDK 26 lo compila) y los <em>starters</em>; el wrapper (<code>mvnw</code> / <code>gradlew</code>) compila igual en cualquier equipo. Paso a paso en <a href="spring-boot.html#/6">la presentación de Spring Boot</a>.</p>
           </div>
         </section>
 
@@ -3195,25 +3271,447 @@ double calcular(Pago p) {
       </section>
 
       <!-- =================================================================
-           CIERRE
+           CAPÍTULO 12: MANEJO DE EXCEPCIONES Y RECORDS (JAVA 26) (h = 13)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Capítulo 12</h2>
+          <p class="section-subtitle">Manejo de Excepciones y <code>record</code> en Java 26</p>
+          <p class="cover-meta">Dos pilares indispensables para escribir software robusto y moderno (y pasar directo a Spring Boot): controlar fallos de ejecución con <strong>excepciones</strong> sin que el programa colapse, y modelar datos inmutables en una línea con <strong><code>record</code></strong>.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">Jerarquía Throwable</span>
+            <span class="topic-chip">try · catch · finally</span>
+            <span class="topic-chip">try-with-resources</span>
+            <span class="topic-chip">Excepciones personalizadas</span>
+            <span class="topic-chip">record y constructor compacto</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Manejo de Excepciones: Jerarquía <code>Throwable</code></h3>
+          <p class="slide-lead">Una <strong>excepción</strong> es un objeto que indica un problema ocurrido en tiempo de ejecución (división por cero, archivo inexistente, entrada inválida). Capturarla permite recuperarse con elegancia.</p>
+          <div class="diagram-stage">
+            <svg viewBox="0 0 880 250" width="880" height="250" role="img" aria-label="Jerarquía de excepciones en Java: Throwable se divide en Error y Exception, y Exception se divide en Checked y Unchecked RuntimeException">
+              <rect x="330" y="8" width="220" height="44" rx="8" fill="#1840f4" stroke="#21b8d2" stroke-width="1.8"></rect>
+              <text x="440" y="35" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">Throwable</text>
+
+              <path d="M 440 52 L 440 74 L 185 74 L 185 94" fill="none" stroke="#f47a66" stroke-width="2"></path>
+              <path d="M 440 74 L 620 74 L 620 94" fill="none" stroke="#00dbc2" stroke-width="2"></path>
+
+              <!-- Error -->
+              <rect x="45" y="94" width="280" height="142" rx="9" fill="#0b1120" stroke="#f47a66" stroke-width="1.8"></rect>
+              <text x="185" y="118" text-anchor="middle" fill="#f47a66" font-size="13.5" font-weight="700" font-family="JetBrains Mono, monospace">Error (JVM)</text>
+              <text x="185" y="142" text-anchor="middle" fill="#f4f7fb" font-size="12">Fallos graves del entorno</text>
+              <text x="185" y="166" text-anchor="middle" fill="#b8c4e0" font-size="11.5" font-family="JetBrains Mono, monospace">OutOfMemoryError</text>
+              <text x="185" y="186" text-anchor="middle" fill="#b8c4e0" font-size="11.5" font-family="JetBrains Mono, monospace">StackOverflowError</text>
+              <text x="185" y="218" text-anchor="middle" fill="#f47a66" font-size="11.5" font-weight="600">NO se capturan normalmente</text>
+
+              <!-- Exception -->
+              <rect x="490" y="94" width="260" height="38" rx="8" fill="#141925" stroke="#00dbc2" stroke-width="1.8"></rect>
+              <text x="620" y="118" text-anchor="middle" fill="#00dbc2" font-size="13.5" font-weight="700" font-family="JetBrains Mono, monospace">Exception</text>
+
+              <path d="M 555 132 L 555 148 L 465 148 L 465 160" fill="none" stroke="#ffbc7d" stroke-width="2"></path>
+              <path d="M 685 132 L 685 148 L 745 148 L 745 160" fill="none" stroke="#21b8d2" stroke-width="2"></path>
+
+              <!-- Checked -->
+              <rect x="345" y="160" width="245" height="78" rx="8" fill="#0b1120" stroke="#ffbc7d" stroke-width="1.8"></rect>
+              <text x="467" y="181" text-anchor="middle" fill="#ffbc7d" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Checked (Verificadas)</text>
+              <text x="467" y="201" text-anchor="middle" fill="#b8c4e0" font-size="11.5" font-family="JetBrains Mono, monospace">IOException · SQLException</text>
+              <text x="467" y="222" text-anchor="middle" fill="#ffe8cf" font-size="11.5">Compilador exige try o throws</text>
+
+              <!-- Unchecked -->
+              <rect x="608" y="160" width="264" height="78" rx="8" fill="#0b1120" stroke="#21b8d2" stroke-width="1.8"></rect>
+              <text x="740" y="181" text-anchor="middle" fill="#21b8d2" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">Unchecked (RuntimeException)</text>
+              <text x="740" y="201" text-anchor="middle" fill="#b8c4e0" font-size="11.5" font-family="JetBrains Mono, monospace">NullPointer · IllegalArgument</text>
+              <text x="740" y="222" text-anchor="middle" fill="#d6fff9" font-size="11.5">Errores de lógica o validación</text>
+            </svg>
+          </div>
+        </section>
+
+        <section>
+          <h3><code>try</code>, <code>catch</code>, <code>finally</code> y <code>try-with-resources</code></h3>
+          <div class="split-grid split-grid--code">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">cap12_excepciones_records/DemoExcepciones.java</span>
+                <span class="code-card__tag">try-with-resources</span>
+              </div>
+              <pre><code class="language-java">// try-with-resources cierra 'entrada' automáticamente al salir
+try (Scanner entrada = new Scanner(System.in)) {
+    System.out.print("¿Cuánto deseas retirar? ");
+    double monto = entrada.nextDouble();
+
+    saldo = retirar(saldo, monto);
+    System.out.printf("Nuevo saldo: $%.2f%n", saldo);
+} catch (InputMismatchException e) {
+    // Captura específica: el usuario escribió texto en vez de número
+    System.err.println("Error: escribe un número válido.");
+} catch (IllegalArgumentException | SaldoInsuficienteException e) {
+    // Multi-catch: agrupa excepciones con el mismo tratamiento
+    System.err.println("Rechazado: " + e.getMessage());
+} finally {
+    // Se ejecuta SIEMPRE, ocurra excepción o no
+    System.out.println("Sesión de cajero finalizada.");
+}</code></pre>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="accent">4 claves para usar <code>try/catch</code> bien:</span></p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">Orden de lo específico a lo general:</span> coloca subclases antes que <code>Exception</code> o no compila.</li>
+                <li><span class="accent"><code>try-with-resources</code>:</span> úsalo siempre con <code>Scanner</code>, archivos o conexiones (<code>AutoCloseable</code>).</li>
+                <li><span class="peach"><code>finally</code>:</span> bloque garantizado para limpieza final.</li>
+                <li><span class="primary">Antipatrón:</span> nunca dejes un <code>catch (Exception e) {}</code> vacío escondiendo fallos.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3><code>throw</code>, <code>throws</code> y Excepciones Personalizadas</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">SaldoInsuficienteException.java</span>
+                <span class="code-card__tag">Excepción propia</span>
+              </div>
+              <pre><code class="language-java">package cap12_excepciones_records;
+
+// Hereda de RuntimeException (unchecked): limpia y expresiva
+public class SaldoInsuficienteException
+        extends RuntimeException {
+    private final double saldoActual;
+    private final double montoSolicitado;
+
+    public SaldoInsuficienteException(
+            double saldoActual, double montoSolicitado) {
+        super(String.format(
+            "Saldo insuficiente: tienes $%.2f y pediste $%.2f",
+            saldoActual, montoSolicitado));
+        this.saldoActual = saldoActual;
+        this.montoSolicitado = montoSolicitado;
+    }
+}</code></pre>
+            </div>
+            <div>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">Lanzar con throw vs. declarar throws</span>
+                  <span class="code-card__tag">Regla de negocio</span>
+                </div>
+                <pre><code class="language-java">// 'throw' lanza una instancia concreta de excepción:
+if (monto &lt;= 0) {
+    throw new IllegalArgumentException(
+        "El monto debe ser mayor que 0.");
+}
+if (monto &gt; saldo) {
+    throw new SaldoInsuficienteException(saldo, monto);
+}
+
+// 'throws' avisa en la firma cuando una excepción
+// verificada (Checked) se delega al llamador:
+String leer(Path ruta) throws IOException {
+    return Files.readString(ruta);
+}</code></pre>
+              </div>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">Puente directo a Spring Boot:</span>
+                <p>En <code>jardin-api</code> usamos exactamente este patrón (<code>FlorNoEncontradaException</code>) para devolver HTTP <code>404</code> o <code>409</code> automáticamente.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3><code>record</code> en Java 26: Clases Inmutables en 1 Línea</h3>
+          <p class="slide-lead">Introducidos en Java 16 y estándar en Java 26: un <strong><code>record</code></strong> modela datos inmutables eliminando todo el código repetitivo (<em>boilerplate</em>).</p>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">Antes: clase POJO tradicional (~35 líneas)</span>
+                <span class="code-card__tag">Mucho código repetido</span>
+              </div>
+              <pre><code class="language-java">public final class ProductoClasico {
+    private final String codigo;
+    private final String nombre;
+    private final double precio;
+
+    public ProductoClasico(String c, String n, double p) {
+        this.codigo = c;
+        this.nombre = n;
+        this.precio = p;
+    }
+    public String getCodigo() { return codigo; }
+    public String getNombre() { return nombre; }
+    public double getPrecio() { return precio; }
+    // + implementar equals(), hashCode() y toString()...
+}</code></pre>
+            </div>
+            <div>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">Ahora: record en Java 26 (1 línea)</span>
+                  <span class="code-card__tag">Inmutable y completo</span>
+                </div>
+                <pre><code class="language-java">// Genera automáticamente:
+// 1. Campos private final
+// 2. Constructor canónico
+// 3. Accesores: p.codigo(), p.nombre(), p.precio()
+// 4. equals(), hashCode() y toString() por valor
+public record Producto(
+    String codigo, String nombre, double precio) {}
+
+var p = new Producto("CAF-01", "Café", 25.0);
+System.out.println(p.nombre()); // sin 'get'
+System.out.println(p);
+// Producto[codigo=CAF-01, nombre=Café, precio=25.0]</code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3><code>record</code>: Constructor Compacto, Validación y Reglas</h3>
+          <div class="split-grid split-grid--code">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">cap12_excepciones_records/DemoRecordsJava26.java</span>
+                <span class="code-card__tag">Constructor compacto</span>
+              </div>
+              <pre><code class="language-java">public record Producto(String codigo, String nombre, double precio) {
+    // Constructor compacto: valida y normaliza ANTES de asignar
+    public Producto {
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("Código obligatorio");
+        }
+        if (precio &lt;= 0) {
+            throw new IllegalArgumentException("Precio debe ser &gt; 0");
+        }
+        codigo = codigo.trim().toUpperCase();
+    }
+
+    // Puede tener métodos propios (y usar 'implements')
+    public double precioConIva(double tasa) {
+        return precio * (1.0 + tasa);
+    }
+}</code></pre>
+            </div>
+            <div>
+              <p class="slide-lead"><span class="peach">¿Cuándo usar <code>record</code> vs. <code>class</code>?</span></p>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">Usa <code>record</code>:</span> DTOs, respuestas JSON en APIs, coordenadas, facturas, resultados de Streams (inmutables por diseño).</li>
+                <li><span class="secondary">Usa <code>class</code>:</span> entidades con estado mutable (<code>Cuenta</code> cuyo saldo cambia) o que necesiten herencia (<code>extends</code>).</li>
+                <li><span class="primary">Límites de <code>record</code>:</span> siempre es <code>final</code>, no puede usar <code>extends</code> (sí <code>implements</code>) ni declarar atributos de instancia mutables.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           RETOS PRÁCTICOS: 5 PROBLEMAS PARA RESOLVER (h = 14)
+      ================================================================== -->
+      <section>
+        <section class="slide-cover">
+          <h2>Taller Práctico</h2>
+          <p class="section-subtitle">5 Problemas para Resolver en Java 26</p>
+          <p class="cover-meta">Cinco retos diseñados en dificultad progresiva para aplicar en <strong>IntelliJ IDEA</strong> todo el curso: <strong>POO, encapsulamiento, herencia/polimorfismo, manejo de excepciones, <code>record</code> y Streams</strong>. Cada problema incluye requisitos claros y una pista revelable.</p>
+          <div class="chapter-topics">
+            <span class="topic-chip">1 · Cuenta Segura</span>
+            <span class="topic-chip">2 · Catálogo con record</span>
+            <span class="topic-chip">3 · Envíos Polimórficos</span>
+            <span class="topic-chip">4 · Lector Resiliente de Notas</span>
+            <span class="topic-chip">5 · Analítica con Streams</span>
+          </div>
+        </section>
+
+        <section>
+          <h3>Problema 1 · Cuenta Bancaria Segura</h3>
+          <div class="challenge-meta">
+            <span class="challenge-badge challenge-badge--basic">Nivel Básico</span>
+            <span class="challenge-tag">POO · Encapsulamiento</span>
+            <span class="challenge-tag">Excepciones personalizadas</span>
+          </div>
+          <div class="split-grid">
+            <div class="box box--compact">
+              <p><span class="accent">Enunciado:</span> Construye una clase <code>CuentaSegura</code> (<code>titular</code>, <code>saldo</code> privados) que proteja su estado ante operaciones inválidas y permita operar desde un menú en consola sin que el programa se cierre ante un error.</p>
+              <ol class="step-list step-list--compact">
+                <li><code>depositar(double monto)</code>: lanza <code>IllegalArgumentException</code> si <code>monto &lt;= 0</code>.</li>
+                <li><code>retirar(double monto)</code>: lanza una excepción propia <code>SaldoInsuficienteException</code> si <code>monto &gt; saldo</code>.</li>
+                <li>En <code>main</code>, usa <code>try/catch</code> para capturar ambos fallos y mostrar el saldo actualizado.</li>
+              </ol>
+            </div>
+            <div>
+              <div class="console-out"><span class="console-out__label">Salida esperada:</span>Saldo inicial (Ana): $500.00
+Retiro $700 -&gt; Error: Saldo insuficiente ($500.00)
+Depósito -$20 -&gt; Error: Monto debe ser &gt; 0
+Retiro $150 -&gt; OK · Nuevo saldo: $350.00</div>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">Pista (clic/espacio para revelar):</span>
+                <p class="fragment answer-reveal">Haz que <code>SaldoInsuficienteException</code> extienda de <code>RuntimeException</code> y pase el mensaje formateado a <code>super(...)</code>. Valida también que el saldo inicial en el constructor no sea negativo.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Problema 2 · Inventario Inmutable con <code>record</code></h3>
+          <div class="challenge-meta">
+            <span class="challenge-badge challenge-badge--basic">Nivel Básico–Medio</span>
+            <span class="challenge-tag">record · Constructor compacto</span>
+            <span class="challenge-tag">Arreglos / List</span>
+          </div>
+          <div class="split-grid">
+            <div class="box box--compact">
+              <p><span class="accent">Enunciado:</span> Modela un inventario de tienda usando un <code>record Producto(String sku, String nombre, double precio, int stock)</code> y genera un reporte financiero en consola.</p>
+              <ol class="step-list step-list--compact">
+                <li>En el <strong>constructor compacto</strong>, valida: <code>sku</code> no vacío, <code>precio &gt; 0</code> y <code>stock &gt;= 0</code> (lanza <code>IllegalArgumentException</code> si fallan).</li>
+                <li>Agrega el método <code>double valorTotal()</code> (<code>precio * stock</code>).</li>
+                <li>Carga 5 productos y calcula: <strong>valor total del inventario</strong> y <strong>producto más costoso</strong>.</li>
+              </ol>
+            </div>
+            <div>
+              <div class="console-out"><span class="console-out__label">Salida esperada:</span>Producto[sku=LAP-01, nombre=Portátil, ...]
+Valor total inventario : $4,820.00
+Producto más costoso   : Portátil ($1,200.00)
+Prueba inválida (-5)   : Precio debe ser &gt; 0</div>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">Pista (clic/espacio para revelar):</span>
+                <p class="fragment answer-reveal">En el constructor compacto escribe <code>public Producto { ... }</code> sin paréntesis; puedes normalizar <code>sku = sku.trim().toUpperCase();</code> y probar un producto inválido dentro de un <code>try/catch</code>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Problema 3 · Calculadora Polimórfica de Envíos</h3>
+          <div class="challenge-meta">
+            <span class="challenge-badge challenge-badge--mid">Nivel Medio</span>
+            <span class="challenge-tag">Interfaces · Polimorfismo</span>
+            <span class="challenge-tag">record + implements</span>
+          </div>
+          <div class="split-grid">
+            <div class="box box--compact">
+              <p><span class="accent">Enunciado:</span> Una empresa de logística maneja 3 tipos de envío con distintas fórmulas. Diseña la solución con <strong>polimorfismo</strong> (sin usar cadenas de <code>if/else</code> preguntando por el tipo).</p>
+              <ol class="step-list step-list--compact">
+                <li>Crea la interfaz <code>Envio</code> con <code>double calcularCosto()</code> y <code>String descripcion()</code>.</li>
+                <li>Implementa 3 clases o <code>record</code>s: <code>EnvioEstandar</code> ($5 + $2/kg), <code>EnvioExpress</code> ($12 + $3.5/kg) y <code>EnvioInternacional</code> ($25 + $6/kg + 10% aduana).</li>
+                <li>Recorre una lista <code>List&lt;Envio&gt;</code> imprimiendo cada tarifa y el costo total del lote.</li>
+              </ol>
+            </div>
+            <div>
+              <div class="console-out"><span class="console-out__label">Salida esperada:</span>Estándar (3.0 kg)       : $11.00
+Express (2.0 kg)        : $19.00
+Internacional (4.0 kg)  : $53.90
+TOTAL DEL LOTE          : $83.90</div>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">Pista (clic/espacio para revelar):</span>
+                <p class="fragment answer-reveal">Si usas <code>record EnvioExpress(double pesoKg) implements Envio</code>, validas <code>pesoKg &gt; 0</code> en su constructor compacto y el bucle solo invoca <code>e.calcularCosto()</code> (enlace dinámico).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Problema 4 · Lector Resiliente de Calificaciones</h3>
+          <div class="challenge-meta">
+            <span class="challenge-badge challenge-badge--mid">Nivel Medio</span>
+            <span class="challenge-tag">try-with-resources · catch</span>
+            <span class="challenge-tag">Ciclos y validación</span>
+          </div>
+          <div class="split-grid">
+            <div class="box box--compact">
+              <p><span class="accent">Enunciado:</span> Escribe un programa que pida al usuario <strong>5 calificaciones válidas</strong> (entre <code>0.0</code> y <code>5.0</code>) y calcule promedio, nota máxima y nota mínima sin romperse ante entradas incorrectas.</p>
+              <ol class="step-list step-list--compact">
+                <li>Usa <code>try (Scanner sc = new Scanner(System.in))</code>.</li>
+                <li>Si el usuario escribe texto (<code>InputMismatchException</code>), limpia el búfer (<code>sc.nextLine()</code>) y <strong>vuelve a pedir esa misma nota</strong>.</li>
+                <li>Si el número está fuera de <code>0.0..5.0</code>, lanza y captura <code>IllegalArgumentException</code> y reintenta.</li>
+              </ol>
+            </div>
+            <div>
+              <div class="console-out"><span class="console-out__label">Ejemplo de ejecución:</span>Nota #1: hola  -&gt; Error: ingresa un número.
+Nota #1: 6.5   -&gt; Error: rango válido 0.0 a 5.0.
+Nota #1: 4.2   -&gt; Registrada.
+...
+Promedio: 3.94 | Máx: 4.8 | Mín: 2.9</div>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">Pista (clic/espacio para revelar):</span>
+                <p class="fragment answer-reveal">Usa un <code>while (contador &lt; 5)</code> con el <code>try/catch</code> <strong>dentro</strong> del ciclo. Solo incrementa <code>contador++</code> cuando la nota pase ambas validaciones.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Problema 5 · Analítica Académica con Java 26</h3>
+          <div class="challenge-meta">
+            <span class="challenge-badge challenge-badge--adv">Nivel Integrador</span>
+            <span class="challenge-tag">record · Streams · Collectors</span>
+            <span class="challenge-tag">Optional</span>
+          </div>
+          <div class="split-grid">
+            <div class="box box--compact">
+              <p><span class="accent">Enunciado:</span> Define <code>record Estudiante(String nombre, String carrera, double promedio)</code> (con validación <code>0.0..5.0</code>) y procesa una lista de al menos 8 estudiantes usando <strong>Streams API</strong>.</p>
+              <ol class="step-list step-list--compact">
+                <li>Filtra los estudiantes aprobados (<code>promedio &gt;= 3.0</code>) y ordénalos de mayor a menor promedio.</li>
+                <li>Calcula el promedio por carrera usando <code>Collectors.groupingBy</code> + <code>averagingDouble</code>.</li>
+                <li>Encuentra al mejor estudiante devolviendo un <code>Optional&lt;Estudiante&gt;</code> y maneja también el caso de lista vacía sin <code>NullPointerException</code>.</li>
+              </ol>
+            </div>
+            <div>
+              <div class="console-out"><span class="console-out__label">Salida esperada:</span>Aprobados (6): Laura (4.9), Mateo (4.6)...
+Promedio por carrera:
+  Sistemas   : 4.25
+  Industrial : 3.80
+Mejor estudiante: Laura (4.90)</div>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">Pista (clic/espacio para revelar):</span>
+                <p class="fragment answer-reveal">Encadena <code>.max(Comparator.comparingDouble(Estudiante::promedio))</code> y usa <code>.ifPresentOrElse(e -&gt; ..., () -&gt; System.out.println("Sin datos"))</code>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================
+           CIERRE (h = 15)
       ================================================================== -->
       <section class="slide-cover">
         <h1>¡Listos para Programar en Java 26!</h1>
-        <h2 class="cover-subtitle">Deitel Cap. 1–10 · Programación Funcional · IntelliJ IDEA</h2>
-        <p class="cover-meta">Abre la carpeta <code>ejemplos-java/</code> en <strong>IntelliJ IDEA</strong> con <strong>JDK 26</strong> para compilar, depurar y experimentar con todos los paquetes (<code>cap01_intro_java26</code> hasta <code>cap11_funcional_java26</code>), sus diagramas UML y sus ejemplos comentados.</p>
+        <h2 class="cover-subtitle">Quiz · Cap. 1–12 (Excepciones y record) · 5 Retos · IntelliJ IDEA</h2>
+        <p class="cover-meta">Abre la carpeta <code>ejemplos-java/</code> en <strong>IntelliJ IDEA</strong> con <strong>JDK 26</strong> para compilar, depurar y experimentar con todos los paquetes (<code>cap01_intro_java26</code> hasta <code>cap12_excepciones_records</code>) y resuelve los <strong>5 problemas prácticos</strong>.</p>
         <nav class="resource-links" aria-label="Acciones finales">
+          <button type="button" class="resource-link" data-jump-h="1" data-jump-v="1">
+            <span>Repetir Quiz Inicial</span>
+            <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 4v6h6M23 20v-6h-6"></path>
+              <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+            </svg>
+          </button>
+          <button type="button" class="resource-link" data-jump-h="14" data-jump-v="0">
+            <span>Ir a los 5 Problemas</span>
+            <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </button>
+          <a class="resource-link" href="spring-boot.html">
+            <span>Siguiente: Spring Boot</span>
+            <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+          <a class="resource-link" href="git-github.html">
+            <span>Git y GitHub</span>
+            <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
           <button type="button" class="resource-link" data-open-drawer>
             <span>Abrir Índice Completo</span>
             <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="6" x2="20" y2="6"></line>
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <line x1="4" y1="18" x2="20" y2="18"></line>
-            </svg>
-          </button>
-          <button type="button" class="resource-link" data-jump-h="0">
-            <span>Volver a la Portada</span>
-            <svg class="resource-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M19 12H5M12 19l-7-7 7-7"></path>
             </svg>
           </button>
         </nav>

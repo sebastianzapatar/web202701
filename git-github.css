@@ -1,0 +1,809 @@
+@charset "utf-8";
+
+/* =====================================================================
+   Git y GitHub deck · extensiones sobre styles.css
+   Reutiliza la paleta de DESIGN.md:
+   cian (#21b8d2) = estructura, menta (#00dbc2) = acción/éxito,
+   coral (#f47a66) = alertas/antipatrones/subtítulos,
+   ámbar (#ffbc7d) = pistas/métricas/notas, cobalto (#1840f4) = cabeceras.
+   ===================================================================== */
+
+/* ===== Portada: grilla 5x2 (Quiz + 8 Módulos + Chuleta) ===== */
+.chapter-grid--five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* ===== Rejilla de tarjetas conceptuales (reutiliza patrón spring-boot.css) ===== */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: var(--space-3);
+}
+
+.concept-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.concept-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.concept-card {
+  border: 1px solid var(--steam-border);
+  border-radius: 10px;
+  background: var(--steam-surface);
+  padding: 11px 13px;
+  font-size: 0.42em;
+  line-height: 1.44;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.concept-card__kicker {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--steam-peach);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.concept-card__title {
+  display: block;
+  font-weight: 600;
+  color: var(--steam-secondary);
+  margin-bottom: 4px;
+  font-size: 1.06em;
+}
+
+.concept-card p {
+  margin: 0;
+  color: var(--steam-text-muted);
+}
+
+.concept-card--accent {
+  border-color: var(--steam-border-accent);
+  background: rgba(0, 219, 194, 0.065);
+}
+
+.concept-card--accent .concept-card__title {
+  color: var(--steam-accent);
+}
+
+.concept-card--warm {
+  border-color: var(--steam-border-warm);
+  background: rgba(244, 122, 102, 0.075);
+}
+
+.concept-card--warm .concept-card__title {
+  color: var(--steam-primary);
+}
+
+.concept-card--peach {
+  border-color: rgba(255, 188, 125, 0.38);
+  background: rgba(255, 188, 125, 0.065);
+}
+
+.concept-card--peach .concept-card__title {
+  color: var(--steam-peach);
+}
+
+.concept-card--spaced {
+  margin-bottom: 10px;
+}
+
+.lab-input--msg {
+  width: 15em;
+}
+
+/* ===== Insignias semánticas de estado / plataforma ===== */
+.git-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.14em 0.58em;
+  border-radius: 5px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: max(0.88em, 12px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--steam-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.git-badge--local { background: var(--steam-accent); }
+.git-badge--cloud { background: var(--steam-secondary); }
+.git-badge--warn  { background: var(--steam-peach); }
+.git-badge--err   { background: var(--steam-primary); }
+
+/* ===== Etiquetas de Conventional Commits ===== */
+.cc-pill {
+  display: inline-block;
+  padding: 0.1em 0.48em;
+  border-radius: 5px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: max(0.88em, 12px);
+  font-weight: 600;
+  color: var(--steam-ink);
+  margin-right: 4px;
+}
+
+.cc-pill--feat     { background: var(--steam-accent); }
+.cc-pill--fix      { background: var(--steam-primary); }
+.cc-pill--docs     { background: var(--steam-secondary); }
+.cc-pill--refactor { background: var(--steam-peach); }
+
+/* ===== Quiz Diagnóstico Interactivo ===== */
+.quiz-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  font-size: 0.36em;
+}
+
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--steam-text-muted);
+}
+
+.quiz-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quiz-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(33, 184, 210, 0.45);
+  background: rgba(11, 17, 32, 0.85);
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, transform 0.15s ease-out;
+}
+
+.quiz-dot.is-current {
+  border-color: var(--steam-secondary);
+  background: var(--steam-secondary);
+  transform: scale(1.18);
+}
+
+.quiz-dot.is-correct {
+  border-color: var(--steam-accent);
+  background: var(--steam-accent);
+}
+
+.quiz-dot.is-wrong {
+  border-color: var(--steam-primary);
+  background: var(--steam-primary);
+}
+
+.quiz-dot.is-unsure {
+  border-color: var(--steam-peach);
+  background: var(--steam-peach);
+}
+
+.quiz-card {
+  background: #0b1120;
+  border: 1px solid var(--steam-border);
+  border-radius: 10px;
+  padding: 15px 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.quiz-question-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.34em;
+  color: var(--steam-peach);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.quiz-question-text {
+  margin: 0;
+  font-size: 0.52em;
+  font-weight: 600;
+  color: var(--steam-text);
+  line-height: 1.38;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--steam-text);
+  font-family: Poppins, sans-serif;
+  font-size: 0.39em;
+  line-height: 1.38;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease-out, background-color 0.14s ease-out, transform 0.14s ease-out;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--steam-secondary);
+  background: rgba(33, 184, 210, 0.11);
+}
+
+.quiz-option:focus-visible {
+  outline: 2px solid var(--steam-accent);
+  outline-offset: 2px;
+}
+
+.quiz-option__key {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(33, 184, 210, 0.16);
+  border: 1px solid rgba(33, 184, 210, 0.36);
+  color: var(--steam-secondary);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.quiz-option.is-selected {
+  border-color: var(--steam-secondary);
+  background: rgba(33, 184, 210, 0.18);
+}
+
+.quiz-option.is-correct {
+  border-color: var(--steam-accent);
+  background: rgba(0, 219, 194, 0.16);
+}
+
+.quiz-option.is-correct .quiz-option__key {
+  background: var(--steam-accent);
+  border-color: var(--steam-accent);
+  color: var(--steam-ink);
+}
+
+.quiz-option.is-wrong {
+  border-color: var(--steam-primary);
+  background: rgba(244, 122, 102, 0.16);
+}
+
+.quiz-option.is-wrong .quiz-option__key {
+  background: var(--steam-primary);
+  border-color: var(--steam-primary);
+  color: var(--steam-ink);
+}
+
+.quiz-option.is-unsure {
+  border-color: var(--steam-peach);
+  background: rgba(255, 188, 125, 0.15);
+}
+
+.quiz-option.is-unsure .quiz-option__key {
+  background: var(--steam-peach);
+  border-color: var(--steam-peach);
+  color: var(--steam-ink);
+}
+
+.quiz-explanation {
+  font-size: 0.38em;
+  line-height: 1.44;
+  padding: 9px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(33, 184, 210, 0.28);
+  background: rgba(20, 25, 37, 0.9);
+  color: var(--steam-text-muted);
+  min-height: 2.8em;
+}
+
+.quiz-explanation.is-correct {
+  border-color: var(--steam-border-accent);
+  background: rgba(0, 219, 194, 0.08);
+  color: #d6fff9;
+}
+
+.quiz-explanation.is-wrong {
+  border-color: var(--steam-border-warm);
+  background: rgba(244, 122, 102, 0.09);
+  color: #ffe3de;
+}
+
+.quiz-explanation.is-unsure {
+  border-color: rgba(255, 188, 125, 0.45);
+  background: rgba(255, 188, 125, 0.09);
+  color: #ffe8cf;
+}
+
+.quiz-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.36em;
+}
+
+.quiz-summary {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.quiz-score-box {
+  background: rgba(20, 25, 37, 0.95);
+  border: 1px solid var(--steam-border-accent);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.quiz-score-num {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 1.25em;
+  font-weight: 700;
+  color: var(--steam-accent);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.quiz-level-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 188, 125, 0.16);
+  border: 1px solid rgba(255, 188, 125, 0.45);
+  color: var(--steam-peach);
+  font-size: 0.38em;
+  font-weight: 600;
+}
+
+.quiz-score-note {
+  font-size: 0.37em;
+  color: var(--steam-text-muted);
+  margin: 4px 0 0;
+  line-height: 1.42;
+}
+
+.quiz-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.36em;
+}
+
+.quiz-breakdown__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quiz-breakdown__tag {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.9em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===== Laboratorio Visual de Git (3 Áreas + GitHub Remoto) ===== */
+.git-zones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.git-zone {
+  background: #0b1120;
+  border: 1px solid var(--steam-border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.git-zone--staging {
+  border-color: rgba(255, 188, 125, 0.42);
+}
+
+.git-zone--local {
+  border-color: var(--steam-border-accent);
+}
+
+.git-zone--remote {
+  border-color: rgba(33, 184, 210, 0.52);
+}
+
+.git-zone__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.32em;
+}
+
+.git-zone__title {
+  font-weight: 600;
+  color: var(--steam-text);
+  white-space: nowrap;
+}
+
+.git-zone__scope {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: max(0.92em, 11.5px);
+  color: var(--steam-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.git-zone__body {
+  padding: 9px;
+  min-height: 158px;
+  max-height: 175px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-image: radial-gradient(rgba(33, 184, 210, 0.1) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.git-item {
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(20, 25, 37, 0.92);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.3em;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.git-item--modified {
+  border-color: rgba(244, 122, 102, 0.55);
+  background: rgba(244, 122, 102, 0.12);
+}
+
+.git-item--staged {
+  border-color: rgba(255, 188, 125, 0.55);
+  background: rgba(255, 188, 125, 0.12);
+}
+
+.git-item--commit {
+  border-color: rgba(0, 219, 194, 0.45);
+  background: rgba(0, 219, 194, 0.09);
+}
+
+.git-item--remote {
+  border-color: rgba(33, 184, 210, 0.48);
+  background: rgba(33, 184, 210, 0.11);
+}
+
+.git-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.git-item__hash {
+  color: var(--steam-peach);
+  font-weight: 600;
+}
+
+.git-item__branch {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--steam-accent);
+  color: var(--steam-ink);
+  font-size: max(0.92em, 11px);
+  font-weight: 700;
+}
+
+.git-item__branch--feat {
+  background: var(--steam-peach);
+}
+
+.git-item__msg {
+  color: var(--steam-text);
+  word-break: break-word;
+}
+
+.git-zone__empty {
+  margin: auto;
+  text-align: center;
+  font-size: 0.31em;
+  color: var(--steam-text-muted);
+  padding: 10px 4px;
+}
+
+.reveal pre.git-term {
+  margin: 0;
+  width: 100%;
+  min-height: 92px;
+  max-height: 110px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 219, 194, 0.26);
+  background: rgba(7, 11, 20, 0.9);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.3em;
+  line-height: 1.44;
+  color: #d6fff9;
+  box-shadow: none;
+  white-space: pre-wrap;
+}
+
+.git-term .t-cmd { color: var(--steam-secondary); font-weight: 600; }
+.git-term .t-ok  { color: var(--steam-accent); }
+.git-term .t-warn { color: var(--steam-peach); }
+.git-term .t-err { color: var(--steam-primary); }
+
+/* ===== Tarjetas de mito vs realidad ===== */
+.myth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: var(--space-3);
+}
+
+.myth-card {
+  border-radius: 10px;
+  border: 1px solid var(--steam-border);
+  background: var(--steam-surface);
+  padding: 10px 13px;
+  font-size: 0.42em;
+  line-height: 1.42;
+}
+
+.myth-card__q {
+  display: block;
+  color: var(--steam-primary);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.myth-card__a {
+  margin: 0;
+  color: var(--steam-text);
+}
+
+/* ===== Comparativa de plataformas (GitHub, GitLab, Bitbucket) ===== */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: var(--space-3);
+}
+
+.platform-card {
+  border-radius: 10px;
+  border: 1px solid var(--steam-border);
+  background: #0b1120;
+  padding: 13px 14px;
+  font-size: 0.42em;
+  line-height: 1.44;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+.platform-card--github { border-color: var(--steam-border-accent); }
+.platform-card--gitlab { border-color: rgba(244, 122, 102, 0.46); }
+.platform-card--bitbucket { border-color: rgba(33, 184, 210, 0.46); }
+
+.platform-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.platform-card__name {
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--steam-text);
+}
+
+.platform-card__owner {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8em;
+  color: var(--steam-peach);
+}
+
+.platform-card ul {
+  margin: 0;
+  padding-left: 1.15em;
+  color: var(--steam-text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ===== Bloque visual de conflicto ===== */
+.conflict-box {
+  background: #141925;
+  border: 1px solid var(--steam-border-warm);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.34em;
+  line-height: 1.5;
+  margin-top: var(--space-2);
+}
+
+.conflict-line {
+  padding: 4px 10px;
+  border-radius: 5px;
+  white-space: pre;
+}
+
+.conflict-line--head {
+  background: rgba(0, 219, 194, 0.14);
+  color: #d6fff9;
+}
+
+.conflict-line--sep {
+  background: rgba(255, 188, 125, 0.16);
+  color: var(--steam-peach);
+  font-weight: 700;
+}
+
+.conflict-line--other {
+  background: rgba(244, 122, 102, 0.14);
+  color: #ffe3de;
+}
+
+/* ===== Responsive móvil (piso >= 0.88rem según DESIGN.md) ===== */
+@media (max-width: 768px) {
+  .chapter-grid--five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .concept-grid,
+  .concept-grid--two,
+  .concept-grid--four,
+  .myth-grid,
+  .platform-grid,
+  .quiz-options,
+  .quiz-summary,
+  .git-zones {
+    grid-template-columns: 1fr;
+  }
+
+  .concept-card,
+  .myth-card,
+  .platform-card {
+    font-size: 0.88rem;
+  }
+
+  .quiz-topbar,
+  .quiz-footer,
+  .quiz-question-meta,
+  .quiz-breakdown {
+    font-size: 0.84rem;
+  }
+
+  .quiz-question-text {
+    font-size: 1rem;
+  }
+
+  .quiz-option {
+    font-size: 0.88rem;
+    min-height: 44px;
+  }
+
+  .quiz-explanation,
+  .quiz-score-note {
+    font-size: 0.86rem;
+  }
+
+  .quiz-level-pill {
+    font-size: 0.84rem;
+  }
+
+  .quiz-score-num {
+    font-size: 2rem;
+  }
+
+  .git-zone__header,
+  .git-item,
+  .git-zone__empty {
+    font-size: 0.82rem;
+  }
+
+  .git-zone__body {
+    min-height: 82px;
+    max-height: none;
+  }
+
+  .reveal pre.git-term {
+    font-size: 12.4px;
+    max-height: 150px;
+  }
+
+  .conflict-box {
+    font-size: 12.2px;
+    overflow-x: auto;
+  }
+
+  .lab-input--msg {
+    width: 100%;
+  }
+}
+
+@media (pointer: coarse) {
+  .quiz-option,
+  .quiz-dot {
+    min-height: 40px;
+  }
+
+  .quiz-dot {
+    width: 18px;
+    height: 18px;
+    min-height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-option,
+  .quiz-dot {
+    transition: none;
+  }
+}

@@ -11,6 +11,8 @@
 # =============================================================================
 *.class
 *.jar
+# Excepción: el Gradle Wrapper necesita su .jar para que ./gradlew funcione sin instalar Gradle
+!**/gradle/wrapper/gradle-wrapper.jar
 *.war
 *.ear
 *.log

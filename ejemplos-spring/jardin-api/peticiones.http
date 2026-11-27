@@ -1,0 +1,64 @@
+### =====================================================================
+### Peticiones de prueba para la API del Jardín
+### Ábrelo en IntelliJ IDEA y pulsa el ▶ verde junto a cada petición
+### (o copia los comandos curl del README en la terminal).
+### Primero arranca la app: ./gradlew bootRun   (Windows: gradlew.bat bootRun)
+### =====================================================================
+
+### 1. GET: la abeja pregunta qué flores hay
+GET http://localhost:8080/api/flores
+
+### 2. GET: ver una flor concreta (Girasol)
+GET http://localhost:8080/api/flores/1
+
+### 3. GET: una flor que no existe → 404 Not Found
+GET http://localhost:8080/api/flores/99
+
+### 4. POST: plantar una flor nueva → 201 Created + cabecera Location
+POST http://localhost:8080/api/flores
+Content-Type: application/json
+
+{
+  "nombre": "Margarita",
+  "color": "blanco",
+  "nectarMl": 15
+}
+
+### 5. POST inválido: nombre vacío y néctar negativo → 400 Bad Request
+POST http://localhost:8080/api/flores
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "color": "azul",
+  "nectarMl": -3
+}
+
+### 6. POST: la abeja visita el Girasol y se lleva 5 ml → nectarMl baja de 30 a 25
+POST http://localhost:8080/api/flores/1/visitas
+Content-Type: application/json
+
+{
+  "ml": 5
+}
+
+### 7. POST: pedir más néctar del que hay (Lavanda tiene 8) → 409 Conflict
+POST http://localhost:8080/api/flores/2/visitas
+Content-Type: application/json
+
+{
+  "ml": 10
+}
+
+### 8. PUT: reemplazar por completo la Rosa
+PUT http://localhost:8080/api/flores/3
+Content-Type: application/json
+
+{
+  "nombre": "Rosa",
+  "color": "rosado",
+  "nectarMl": 25
+}
+
+### 9. DELETE: arrancar la Lavanda → 204 No Content
+DELETE http://localhost:8080/api/flores/2
