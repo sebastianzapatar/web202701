@@ -6,6 +6,9 @@
 **/*.pdf
 **/*.PDF
 
+# Excepción: guías propias del curso que SÍ se publican (agregar una línea por guía)
+!/guia-git-github-comandos.pdf
+
 # =============================================================================
 # Java / Compilados / Maven / Gradle
 # =============================================================================
