@@ -62,6 +62,8 @@ Presentación web interactiva y repositorio de ejemplos ejecutables en **Java 26
 
 Incluye **cuatro laboratorios** (sigue las claves foráneas, páginas del jardín, ¿qué valor recibe `${DB_PASSWORD}`? y ¿qué llega a GitHub?) y el ejemplo ejecutable [`ejemplos-spring/jardin-db`](ejemplos-spring/jardin-db/README.md) (Spring Boot 4.2.0 + Gradle + MapStruct, H2 → PostgreSQL 18).
 
+Ambas presentaciones explican **por qué usar perfiles** y cómo activarlos desde Gradle, IntelliJ, un JAR y Docker. Los dos proyectos incluyen **Dockerfile de dos etapas** (JDK 25 → JRE 25), `.dockerignore` y **`compose.yaml`**. El Compose de `jardin-api` inicia la **API en memoria**; el de `jardin-db` ejecuta **API + PostgreSQL**, activa el perfil `postgres` y espera a que la BD esté lista. Ambos permiten cambiar el puerto con `API_PORT` para ejecutarlos a la vez. Para trabajar con la API en IntelliJ, inicia solo la base de datos con `docker compose up -d postgres` desde `jardin-db`. Consulta los comandos completos en los README de cada proyecto.
+
 ---
 
 ## Cómo abrir la presentación web

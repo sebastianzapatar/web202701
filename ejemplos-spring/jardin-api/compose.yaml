@@ -1,0 +1,17 @@
+# API del jardín con datos en memoria (sin base de datos ni volumen).
+#   docker compose up --build -d       → compila e inicia la API
+#   docker compose logs -f api        → ver los logs (Ctrl+C sale del seguimiento)
+#   docker compose down               → detiene y elimina el contenedor
+#   API_PORT=8081 docker compose up -d → usa otro puerto en tu equipo
+
+services:
+  api:
+    image: jardin-api:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      # "default" usa application.yml; "dev" añade logs DEBUG y cinco flores.
+      SPRING_PROFILES_ACTIVE: "${SPRING_PROFILES_ACTIVE:-default}"
+    ports:
+      - "${API_PORT:-8080}:8080"

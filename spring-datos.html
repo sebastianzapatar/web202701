@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Spring Boot con Bases de Datos · H2, PostgreSQL, application.yml y .env</title>
+  <title>Spring Boot con Bases de Datos · Perfiles, Docker, H2, PostgreSQL y .env</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap">
@@ -130,7 +130,7 @@
           <button type="button" class="chapter-tile" data-jump-h="9">
             <span class="chapter-tile__num">MÓD 09</span>
             <span class="chapter-tile__name">Paso 2 · PostgreSQL</span>
-            <span class="chapter-tile__desc">Docker Compose · perfiles</span>
+            <span class="chapter-tile__desc">Perfiles · Dockerfile · Compose</span>
           </button>
           <button type="button" class="chapter-tile" data-jump-h="10">
             <span class="chapter-tile__num">MÓD 10</span>
@@ -2542,8 +2542,9 @@ public ProblemDetail inesperado(Exception ex) {
             <span class="topic-chip">H2 vs. PostgreSQL</span>
             <span class="topic-chip">¿Qué cambia y qué no?</span>
             <span class="topic-chip">compose.yaml</span>
+            <span class="topic-chip">Dockerfile: JDK → JRE</span>
             <span class="topic-chip">application-postgres.yml</span>
-            <span class="topic-chip">Perfil postgres en Gradle e IntelliJ</span>
+            <span class="topic-chip">Perfiles: por qué y cómo usarlos</span>
             <span class="topic-chip">Comprobar la persistencia</span>
           </div>
         </section>
@@ -2600,13 +2601,34 @@ public ProblemDetail inesperado(Exception ex) {
           </div>
         </section>
 
+        <section id="importancia-perfiles">
+          <h3>Perfiles: el Mismo Jardín en Distintos Entornos</h3>
+          <p class="slide-lead">Un perfil reúne ajustes que cambian juntos. Nos permite elegir la base de datos y los logs <strong>sin editar Java ni reconstruir la imagen</strong>.</p>
+          <div class="table-wrap">
+            <table class="table--dense">
+              <thead><tr><th>Ajuste</th><th><code>h2</code> · aprender y probar</th><th><code>postgres</code> · practicar persistencia</th></tr></thead>
+              <tbody>
+                <tr><td>Base de datos</td><td>En memoria, dentro de la app</td><td>Servidor PostgreSQL independiente</td></tr>
+                <tr><td>Tablas</td><td><code>create-drop</code></td><td><code>update</code> en este ejemplo</td></tr>
+                <tr><td>Diagnóstico</td><td>SQL visible y logs DEBUG</td><td>SQL oculto y logs INFO</td></tr>
+                <tr><td>Credenciales</td><td><code>sa</code> y contraseña vacía</td><td><code>DB_USERNAME</code> y <code>DB_PASSWORD</code> externos</td></tr>
+                <tr><td>Activación</td><td>Por defecto, sin perfiles activos</td><td><code>SPRING_PROFILES_ACTIVE=postgres</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hint-card hint-card--compact">
+            <span class="hint-label">Por qué importa</span>
+            <p>Pruebas rápidas sin instalar PostgreSQL, cambios de entorno reproducibles y menos errores por editar archivos a mano. <code>application.yml</code> aporta lo común; <code>application-{perfil}.yml</code> sobrescribe las diferencias.</p>
+          </div>
+        </section>
+
         <section>
-          <h3>PostgreSQL con Docker Compose</h3>
+          <h3>Solo PostgreSQL en Docker: API en IntelliJ</h3>
           <div class="split-grid split-grid--code">
             <div class="code-card code-card--compact code-card--tall">
               <div class="code-card__bar">
-                <span class="code-card__file">compose.yaml</span>
-                <span class="code-card__tag">Docker</span>
+                <span class="code-card__file">compose.yaml · servicio postgres</span>
+                <span class="code-card__tag">fragmento</span>
               </div>
               <pre><code class="language-yaml">services:
   postgres:
@@ -2629,7 +2651,7 @@ volumes:
             <div>
               <div class="console-out"><span class="console-out__label">TERMINAL:</span>
 cp .env.example .env    # edita DB_PASSWORD
-docker compose up -d
+docker compose up -d postgres
 docker compose ps
 NAME              STATUS
 jardin-postgres   Up 6 seconds (healthy)</div>
@@ -2675,6 +2697,159 @@ jardin-postgres   Up 6 seconds (healthy)</div>
               <div class="console-out"><span class="console-out__label">CONSOLA REAL:</span>The following 1 profile is active: "postgres"
 HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection
 Jardín sembrado: 2 jardines, 8 flores y 3 abejas desde application.yml</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="usar-perfiles">
+          <h3>Elegir el Perfil al Arrancar</h3>
+          <div class="split-grid">
+            <div>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">Terminal · dentro de jardin-db</span>
+                  <span class="code-card__tag">elige una forma</span>
+                </div>
+                <pre><code class="language-bash"># Gradle: perfil explícito
+./gradlew bootRun --args='--spring.profiles.active=postgres'
+
+# JAR: después de ./gradlew bootJar
+java -jar build/libs/jardin-db-0.0.1-SNAPSHOT.jar \
+  --spring.profiles.active=postgres
+
+# Variable de entorno (macOS/Linux)
+SPRING_PROFILES_ACTIVE=postgres \
+  java -jar build/libs/jardin-db-0.0.1-SNAPSHOT.jar</code></pre>
+              </div>
+            </div>
+            <div>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">application.yml · configuración común</span>
+                  <span class="code-card__tag">ya existe</span>
+                </div>
+                <pre><code class="language-yaml">spring:
+  profiles:
+    default: h2   # se usa si NO hay perfiles activos</code></pre>
+              </div>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">IntelliJ:</span> <em>Run → Edit Configurations → Active profiles:</em> <code>postgres</code>.</li>
+                <li><span class="accent">Docker:</span> el Compose define <code>SPRING_PROFILES_ACTIVE: postgres</code> en el servicio de la API.</li>
+                <li><span class="accent">Comprueba el log:</span> debe indicar <code>profile is active: "postgres"</code>. Si no activas ninguno, anuncia el perfil por defecto <code>h2</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="buenas-practicas-perfiles">
+          <h3>Perfiles: Reglas que Evitan Sorpresas</h3>
+          <div class="table-wrap">
+            <table class="table--dense">
+              <thead><tr><th>Regla</th><th>Cómo aplicarla</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Elige una base de datos</strong></td><td>Usa <code>h2</code> o <code>postgres</code>; activarlos juntos mezcla propiedades incompatibles.</td></tr>
+                <tr><td><strong>Activa desde fuera</strong></td><td>Usa terminal, IntelliJ o variables. <code>spring.profiles.active</code> y <code>default</code> van fuera del YAML específico de un perfil.</td></tr>
+                <tr><td><strong>Conoce la prioridad</strong></td><td>Para estos ejemplos: argumentos → entorno → YAML del perfil → YAML común.</td></tr>
+                <tr><td><strong>Deja los secretos fuera</strong></td><td>Los perfiles se versionan; las contraseñas llegan desde variables de entorno o el <code>.env</code> importado.</td></tr>
+                <tr><td><strong>Los nombres no son mágicos</strong></td><td><code>postgres</code> elige ajustes de este curso. Producción requiere migraciones y configuración propia.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hint-card hint-card--compact">
+            <span class="hint-label">Dos mecanismos diferentes</span>
+            <p><code>SPRING_PROFILES_ACTIVE</code> selecciona configuración de Spring. <code>profiles:</code> de Compose selecciona servicios de Docker; no activa perfiles de Spring. <a href="https://docs.spring.io/spring-boot/reference/features/profiles.html" target="_blank" rel="noopener noreferrer">Documentación de Spring Boot</a>.</p>
+          </div>
+        </section>
+
+        <section id="dockerfile-jardin-db">
+          <h3>Dockerfile: Compilar una Vez y Elegir el Perfil</h3>
+          <p class="slide-lead"><code>jardin-db/Dockerfile</code> usa dos etapas: el <strong>JDK 25</strong> construye el JAR y el <strong>JRE 25</strong> lo ejecuta.</p>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">Dockerfile</span>
+                <span class="code-card__tag">incluye MapStruct al compilar</span>
+              </div>
+              <pre><code class="language-dockerfile">FROM eclipse-temurin:25-jdk AS build
+WORKDIR /workspace
+COPY gradlew build.gradle settings.gradle ./
+COPY gradle ./gradle
+RUN chmod +x gradlew
+COPY src ./src
+RUN ./gradlew --no-daemon bootJar
+
+FROM eclipse-temurin:25-jre
+WORKDIR /app
+COPY --from=build --chown=10001:10001 \
+  /workspace/build/libs/*.jar app.jar
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]</code></pre>
+            </div>
+            <div>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">Probar la imagen con H2</span>
+                  <span class="code-card__tag">sin .env ni PostgreSQL</span>
+                </div>
+                <pre><code class="language-bash">cd ejemplos-spring/jardin-db
+docker build -t jardin-db:local .
+docker run --rm -p 8080:8080 \
+  -e SPRING_PROFILES_ACTIVE=h2 jardin-db:local</code></pre>
+              </div>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">Imagen final:</span> JRE + JAR, con usuario sin privilegios. No requiere Java instalado en tu equipo.</li>
+                <li><code>.dockerignore</code> excluye <code>.env*</code>, <code>build/</code> y <code>.gradle/</code>; las credenciales se entregan al arrancar.</li>
+                <li>Con H2, los datos se pierden al detener la API. Para persistencia usamos Compose con PostgreSQL.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="compose-api-postgres">
+          <h3>Compose: API + PostgreSQL con un Comando</h3>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">compose.yaml · servicio api</span>
+                <span class="code-card__tag">junto al servicio postgres</span>
+              </div>
+              <pre><code class="language-yaml">services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_URL: jdbc:postgresql://postgres:5432/jardin
+      DB_USERNAME: "${DB_USERNAME:?Falta DB_USERNAME}"
+      DB_PASSWORD: "${DB_PASSWORD:?Falta DB_PASSWORD}"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy</code></pre>
+            </div>
+            <div>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">Terminal · dentro de jardin-db</span>
+                  <span class="code-card__tag">Docker Compose</span>
+                </div>
+                <pre><code class="language-bash"># Copia solo si todavía no tienes .env
+cp .env.example .env       # edita DB_PASSWORD
+docker compose up --build -d
+docker compose ps
+docker compose logs -f api # Ctrl+C sale del log
+
+# API: http://localhost:8080/api/flores
+docker compose down       # conserva la BD</code></pre>
+              </div>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">Red:</span> desde Docker, la BD es <code>postgres:5432</code>. Desde IntelliJ, es <code>localhost:5432</code>.</li>
+                <li><span class="accent">Arranque:</span> <code>service_healthy</code> espera a que PostgreSQL acepte conexiones.</li>
+                <li><span class="accent">Persistencia:</span> <code>jardin-datos</code> conserva la BD. Libera el puerto 8080 antes de iniciar Compose.</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -3134,7 +3309,9 @@ git push</code></li>
 ├── .env.example       plantilla (SÍ se sube)
 ├── .env               tus claves (NUNCA)
 ├── .gitignore         .env es la 1.ª regla
-├── compose.yaml       PostgreSQL 18
+├── Dockerfile         JDK 25 → JRE 25
+├── .dockerignore      excluye .env y build/
+├── compose.yaml       API + PostgreSQL 18
 ├── peticiones.http    6 secciones, 36 peticiones
 └── src/main/
     ├── java/com/curso/jardin/
@@ -3189,14 +3366,16 @@ git push</code></li>
                 <span class="code-card__tag">Docker + .env</span>
               </div>
               <pre><code class="language-bash">cp .env.example .env       # edita DB_PASSWORD
-docker compose up -d       # PostgreSQL 18
+docker compose up -d postgres  # solo la BD
 ./gradlew bootRun --args='--spring.profiles.active=postgres'
 
 # ver la tabla desde el contenedor
 docker exec -it jardin-postgres \
   psql -U jardin -d jardin -c 'SELECT * FROM flores'
 
-docker compose down        # apagar (conserva datos)</code></pre>
+# Alternativa: API + BD en contenedores
+docker compose up --build -d  # sin ejecutar Gradle
+docker compose down          # conserva datos</code></pre>
             </div>
           </div>
           <div class="hint-card hint-card--compact">

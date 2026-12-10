@@ -3,6 +3,7 @@
 ### Ábrelo en IntelliJ IDEA y pulsa el ▶ verde junto a cada petición
 ### (o copia los comandos curl del README en la terminal).
 ### Primero arranca la app: ./gradlew bootRun   (Windows: gradlew.bat bootRun)
+### O con Docker: cd ejemplos-spring/jardin-api y docker compose up --build -d
 ### =====================================================================
 
 ### 1. GET: la abeja pregunta qué flores hay

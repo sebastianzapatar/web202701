@@ -40,7 +40,8 @@ jardin-db/
 ├── .env.example                         ← plantilla de secretos (SÍ se sube)  → cp .env.example .env
 ├── .env                                 ← TUS contraseñas (NUNCA se sube: está en .gitignore)
 ├── .gitignore                           ← .env es la PRIMERA regla
-├── compose.yaml                         ← PostgreSQL 18 en Docker; lee .env automáticamente
+├── Dockerfile · .dockerignore           ← JDK 25 → JRE 25; excluye .env de la imagen
+├── compose.yaml                         ← API + PostgreSQL 18; lee .env automáticamente
 ├── peticiones.http                      ← 36 peticiones en 6 secciones: CRUD · consultas · orden · páginas · errores · relaciones
 └── src/
     ├── main/java/com/curso/jardin/
@@ -85,16 +86,42 @@ cd ejemplos-spring/jardin-db
 
 En IntelliJ: **File → Open** → `ejemplos-spring/jardin-db` → abre `JardinDbApplication.java` → ▶ **Run**.
 
-### Paso 2 · PostgreSQL
+### Paso 2 · PostgreSQL con la API en IntelliJ o Gradle
 
 ```bash
 cp .env.example .env              # Windows: copy .env.example .env  → edita DB_PASSWORD
-docker compose up -d              # lee .env: crea el usuario y la contraseña
+docker compose up -d postgres     # solo la BD; deja 8080 libre para la API local
 docker compose ps                 # espera a ver STATUS "healthy"
 ./gradlew bootRun --args='--spring.profiles.active=postgres'
 ```
 
 En IntelliJ: **Run → Edit Configurations → Active profiles: `postgres`**. Deja el *Working directory* en la carpeta `jardin-db`: ahí se busca `.env`.
+
+### API + PostgreSQL con Docker Compose
+
+Desde `ejemplos-spring/jardin-db`:
+
+```bash
+cp .env.example .env              # solo si aún no existe; edita DB_PASSWORD
+docker compose up --build -d      # compila el JAR e inicia ambos servicios
+docker compose ps
+docker compose logs -f api        # Ctrl+C deja los contenedores funcionando
+```
+
+Abre http://localhost:8080/api/flores o http://localhost:8080/swagger-ui.html. Docker compila el proyecto: no necesitas Java ni Gradle instalados en tu equipo. Si 8080 está ocupado, cambia `API_PORT=8081` en `.env` y vuelve a ejecutar `docker compose up --build -d`; entonces abre http://localhost:8081/api/flores. El puerto interno de la API sigue siendo 8080.
+
+El servicio `api` activa **`SPRING_PROFILES_ACTIVE=postgres`**, recibe `DB_USERNAME` y `DB_PASSWORD` desde Compose y usa **`jdbc:postgresql://postgres:5432/jardin`**. `postgres` es el nombre del servicio en la red de Compose; `localhost` dentro de la API apunta a ese contenedor. La `DB_URL` del `.env` conserva `localhost` para IntelliJ/Gradle; Compose establece explícitamente la URL interna para la API en Docker.
+
+`depends_on` con `condition: service_healthy` espera al `healthcheck` de PostgreSQL antes de iniciar la API. El volumen `jardin-datos` conserva la BD. El `.env` queda fuera del contexto de compilación y de la imagen gracias a `.dockerignore`; Compose pasa las credenciales mediante `environment`. Referencia: [orden de arranque en Compose](https://docs.docker.com/compose/how-tos/startup-order/).
+
+### La misma imagen con H2
+
+```bash
+docker build -t jardin-db:local .
+docker run --rm -p 8080:8080 -e SPRING_PROFILES_ACTIVE=h2 jardin-db:local
+```
+
+No necesita `.env` ni PostgreSQL. Al detener el contenedor se pierde la base H2 en memoria. Para apagar los servicios de Compose, usa `docker compose down` (conserva los datos de PostgreSQL).
 
 > **¿Sin Docker?** Instala PostgreSQL (postgresql.org/download o `brew install postgresql@18`) y crea la base de datos con los valores de tu `.env`:
 > ```sql
@@ -113,6 +140,31 @@ docker compose down -v            # detener y BORRAR los datos
 ```
 
 > Si el puerto 8080 está ocupado: `./gradlew bootRun --args='--server.port=8081'`.
+
+### Perfiles: importancia, elección y activación
+
+Un perfil agrupa configuración para ejecutar **el mismo código** de distintas maneras. Aquí permite aprender y probar con H2 sin servicios externos, y usar PostgreSQL con persistencia. Evita cambiar manualmente el YAML común y reconstruir el JAR o la imagen al cambiar de base de datos.
+
+| Archivo | Cuándo se carga | Qué aporta |
+| :--- | :--- | :--- |
+| `application.yml` | Siempre | Puerto, siembra, configuración común y `spring.profiles.default: h2` |
+| `application-h2.yml` | Perfil `h2` (también por defecto sin perfiles activos) | H2 en memoria, consola H2, SQL visible, `create-drop` |
+| `application-postgres.yml` | Perfil `postgres` explícito | JDBC con `${DB_URL}`, credenciales externas y `ddl-auto: update` |
+
+```bash
+# Gradle
+./gradlew bootRun --args='--spring.profiles.active=postgres'
+# JAR (después de ./gradlew bootJar)
+java -jar build/libs/jardin-db-0.0.1-SNAPSHOT.jar --spring.profiles.active=postgres
+# Variable de entorno (macOS/Linux)
+SPRING_PROFILES_ACTIVE=postgres java -jar build/libs/jardin-db-0.0.1-SNAPSHOT.jar
+```
+
+En IntelliJ se usa **Active profiles**; en Docker, `-e SPRING_PROFILES_ACTIVE=h2` o el `SPRING_PROFILES_ACTIVE: postgres` del Compose. Comprueba el perfil elegido en el log de arranque; si no indicas ninguno, el mensaje informa el perfil por defecto `h2`.
+
+Para los valores usados aquí, los argumentos del programa tienen prioridad sobre las variables de entorno; estas pueden sobrescribir las propiedades YAML. El YAML del perfil sobrescribe las propiedades comunes. Las listas se reemplazan, no se concatenan. Mantén `spring.profiles.active` y `spring.profiles.default` fuera de los YAML específicos de un perfil. Elige **un solo perfil de base de datos**: `h2,postgres` define propiedades incompatibles. Los perfiles de Spring y `profiles:` de Docker Compose son mecanismos distintos.
+
+`postgres` es un ejemplo de clase: **no equivale a un despliegue de producción**, pues usa `ddl-auto: update` y datos de ejemplo. En producción se definen ajustes propios y migraciones versionadas. Los secretos siguen siendo externos al perfil. Referencia: [perfiles de Spring Boot](https://docs.spring.io/spring-boot/reference/features/profiles.html).
 
 ---
 

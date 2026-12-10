@@ -40,6 +40,8 @@ Generado con **[start.spring.io](https://start.spring.io)**: *Gradle - Groovy ·
 jardin-api/
 ├── build.gradle · settings.gradle       ← dependencias (Gradle - Groovy)
 ├── gradlew / gradlew.bat · gradle/wrapper/ ← Gradle Wrapper (no necesitas instalar Gradle)
+├── Dockerfile · .dockerignore           ← compila con JDK 25; ejecuta con JRE 25 sin copiar .env
+├── compose.yaml                         ← inicia la API en memoria; puerto y perfil configurables
 ├── peticiones.http                      ← peticiones de prueba para IntelliJ IDEA
 └── src/
     ├── main/java/com/curso/jardin/
@@ -94,6 +96,40 @@ cd ejemplos-spring/jardin-api
 ./gradlew bootJar            # genera build/libs/jardin-api-0.0.1-SNAPSHOT.jar
 ```
 
+### Con Docker Compose
+
+Desde `ejemplos-spring/jardin-api` (solo necesitas Docker, sin instalar Java ni Gradle):
+
+```bash
+docker compose up --build -d      # compila el JAR e inicia la API en memoria
+docker compose ps
+docker compose logs -f api        # Ctrl+C sale de los logs; la API sigue funcionando
+docker compose down              # detiene y elimina el contenedor
+```
+
+Mientras está en marcha, abre http://localhost:8080/api/flores o http://localhost:8080/swagger-ui.html. No requiere `.env`, base de datos ni volumen. Al reiniciar la API se pierden los cambios y vuelven las flores iniciales.
+
+El puerto publicado se configura con `API_PORT` y el perfil de Spring con `SPRING_PROFILES_ACTIVE`. Por ejemplo, en macOS/Linux, para ejecutar esta API junto a `jardin-db` (que usa 8080):
+
+```bash
+API_PORT=8081 SPRING_PROFILES_ACTIVE=dev docker compose up --build -d
+```
+
+En PowerShell: `$env:API_PORT='8081'; $env:SPRING_PROFILES_ACTIVE='dev'; docker compose up --build -d`. También puedes definir `API_PORT=8081` y `SPRING_PROFILES_ACTIVE=dev` en un archivo `.env` de `jardin-api`: Compose lo lee automáticamente. En ese caso, abre http://localhost:8081/api/flores; con `dev` verás cinco flores.
+
+### Con Docker sin Compose
+
+Desde `ejemplos-spring/jardin-api` (solo necesitas Docker, sin instalar Java ni Gradle):
+
+```bash
+docker build -t jardin-api:local .
+docker run --rm -p 8080:8080 jardin-api:local
+# Ctrl+C detiene la app. Para probar el perfil dev, ejecuta en su lugar:
+docker run --rm -p 8080:8080 -e SPRING_PROFILES_ACTIVE=dev jardin-api:local
+```
+
+Abre http://localhost:8080/api/flores o http://localhost:8080/swagger-ui.html. El `Dockerfile` usa dos etapas: compila con **JDK 25 + Gradle Wrapper** y copia únicamente el JAR a **JRE 25**, ejecutándolo como usuario sin privilegios. `.dockerignore` excluye `.env`, compilaciones locales y archivos del IDE. `EXPOSE 8080` documenta el puerto; `-p 8080:8080` lo publica en tu equipo. Los datos siguen en memoria y se pierden al detener el contenedor. Compose construye esta misma imagen.
+
 ### Ver los logs (`@Slf4j`)
 `FlorService` registra cada visita con `log.info`, los rechazos con `log.warn` y las búsquedas con `log.debug`. Por defecto solo se ven INFO, WARN y ERROR. Para ver también los DEBUG, activa el perfil **dev** (`application-dev.yml`):
 
@@ -104,6 +140,25 @@ cd ejemplos-spring/jardin-api
 
 ### Configuración (`application.yml`)
 Todo lo que puede cambiar sin recompilar vive en `src/main/resources/application.yml`: nombre de la app, puerto, formato de errores, niveles de log y las **flores iniciales** del jardín (`jardin.flores-iniciales`), que lee el record `config/JardinProperties`. El perfil `dev` sobrescribe los logs y siembra 5 flores en lugar de 3.
+
+### Perfiles: por qué y cómo usarlos
+
+Los perfiles permiten ejecutar **el mismo JAR o imagen** con configuraciones distintas: logs detallados y datos de ejemplo al desarrollar; otras conexiones o niveles de log al desplegar. Evitan editar el YAML común en cada cambio de entorno y reducen errores al compartir el proyecto.
+
+En este proyecto, `application.yml` es la base (3 flores, INFO) y `application-dev.yml` aplica los cambios de `dev` (5 flores, DEBUG). Las propiedades que no se redefinen se conservan; las listas se **reemplazan completas**, por eso `dev` enumera las cinco flores.
+
+```bash
+# Gradle
+./gradlew bootRun --args='--spring.profiles.active=dev'
+# El JAR generado por bootJar (JDK/JRE 25 o superior)
+java -jar build/libs/jardin-api-0.0.1-SNAPSHOT.jar --spring.profiles.active=dev
+# O variable de entorno, en macOS/Linux
+SPRING_PROFILES_ACTIVE=dev java -jar build/libs/jardin-api-0.0.1-SNAPSHOT.jar
+```
+
+En IntelliJ: **Run → Edit Configurations → Active profiles: `dev`**. En Docker: `-e SPRING_PROFILES_ACTIVE=dev`. Comprueba en el log que aparece `profile is active: "dev"`; la API devolverá 5 flores. `dev` y `prod` son nombres elegidos por el equipo: este proyecto incluye `dev`; un perfil `prod` requeriría definir sus ajustes. Un perfil tampoco guarda secretos: las credenciales deben llegar por variables de entorno u otra fuente externa.
+
+Spring también permite seleccionar componentes con `@Profile("dev")` sobre un `@Component` o `@Configuration`; no es necesario para cambiar los valores YAML de estos ejemplos. Consulta la [documentación oficial de perfiles](https://docs.spring.io/spring-boot/reference/features/profiles.html).
 
 ### Manejo central de errores
 

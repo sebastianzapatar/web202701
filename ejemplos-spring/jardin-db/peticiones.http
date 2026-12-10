@@ -3,8 +3,9 @@
 ### Ábrelo en IntelliJ IDEA y pulsa el ▶ verde junto a cada petición.
 ###
 ### PASO 1 · H2:        ./gradlew bootRun
-### PASO 2 · Postgres:  docker compose up -d
+### PASO 2 · Postgres:  docker compose up -d postgres
 ###                     ./gradlew bootRun --args='--spring.profiles.active=postgres'
+### TODO EN DOCKER:    docker compose up --build -d
 ###
 ### Datos iniciales (bloque "siembra" de application.yml):
 ###   Jardín Botánico (id 1): Girasol, Lavanda, Rosa, Orquídea, Tulipán   (flores 1-5)

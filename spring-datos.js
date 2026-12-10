@@ -11,7 +11,7 @@
     { h: 6, num: '06', title: 'Mappers', sub: 'B · Por qué DTOs, mapper manual, MapStruct y código generado' },
     { h: 7, num: '07', title: 'Ordenar y Paginar', sub: 'B · Sort, Pageable, @SortDefault, @PageableDefault, PaginaResponse y Lab' },
     { h: 8, num: '08', title: 'Manejo de Errores', sub: 'B · Excepción central JardinException, @RestControllerAdvice, ProblemDetail y orden' },
-    { h: 9, num: '09', title: 'Paso 2 · PostgreSQL', sub: 'C · Qué cambia, Docker Compose, perfil postgres y persistencia' },
+    { h: 9, num: '09', title: 'Paso 2 · PostgreSQL', sub: 'C · Perfiles: importancia y uso, Dockerfile, Compose con API + BD y persistencia' },
     { h: 10, num: '10', title: 'Contraseñas en application.yml', sub: 'C · ${DB_PASSWORD}, prioridad de fuentes, .env importado y Lab' },
     { h: 11, num: '11', title: '.env y GitHub', sub: 'C · .env.example, .gitignore, por qué nunca subirlo y Lab' },
     { h: 12, num: '12', title: 'Proyecto jardin-db', sub: 'D · Estructura, ejecutar, pruebas por capa y ejercicios' },

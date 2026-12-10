@@ -10,7 +10,7 @@
     { h: 5, num: '05', title: 'Records y Lombok', sub: 'Qué es un record, por qué en DTOs, Lombok y ejemplos' },
     { h: 6, num: '06', title: 'Spring Initializr', sub: 'start.spring.io con Gradle, dependencias, build.gradle y application.yml' },
     { h: 7, num: '07', title: 'mvnrepository.com', sub: 'Maven Central, SpringDoc y versiones en Gradle' },
-    { h: 8, num: '08', title: 'Ejemplo: API del Jardín', sub: 'Dependencias, UML, capas en código, excepción y manejador central, ejecutar' },
+    { h: 8, num: '08', title: 'Ejemplo: API del Jardín', sub: 'Dependencias, UML, capas en código, errores, ejecutar y Dockerfile' },
     { h: 9, num: 'FIN', title: 'Cierre', sub: 'Ejecutar jardin-api y volver al repaso POO' }
   ];
 

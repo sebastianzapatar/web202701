@@ -1,7 +1,8 @@
 # =====================================================================
-# compose.yaml · PostgreSQL en un contenedor Docker (PASO 2)
+# compose.yaml · API Spring Boot + PostgreSQL en Docker (PASO 2)
 #
-#   docker compose up -d      → descarga e inicia PostgreSQL en segundo plano
+#   docker compose up --build -d → compila e inicia API + PostgreSQL
+#   docker compose up -d postgres → solo la BD, para ejecutar la API en IntelliJ
 #   docker compose ps         → ver si está corriendo (STATUS: healthy)
 #   docker compose down       → detenerlo (los datos se conservan en el volumen)
 #   docker compose down -v    → detenerlo y BORRAR los datos
@@ -11,6 +12,24 @@
 # =====================================================================
 
 services:
+  api:
+    image: jardin-db:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      # Activa application-postgres.yml; H2 sigue siendo el valor por defecto fuera de Compose.
+      SPRING_PROFILES_ACTIVE: postgres
+      # Dentro de Docker, "postgres" es el nombre del servicio, no localhost.
+      DB_URL: jdbc:postgresql://postgres:5432/jardin
+      DB_USERNAME: "${DB_USERNAME:?Falta DB_USERNAME, copia .env.example como .env}"
+      DB_PASSWORD: "${DB_PASSWORD:?Falta DB_PASSWORD, copia .env.example como .env}"
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   postgres:
     image: postgres:18-alpine
     container_name: jardin-postgres

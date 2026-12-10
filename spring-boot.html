@@ -134,7 +134,7 @@
           <button type="button" class="chapter-tile" data-jump-h="6">
             <span class="chapter-tile__num">MÓD 06</span>
             <span class="chapter-tile__name">Spring Initializr</span>
-            <span class="chapter-tile__desc">Gradle, dependencias y application.yml</span>
+            <span class="chapter-tile__desc">Gradle, application.yml y perfiles</span>
           </button>
           <button type="button" class="chapter-tile" data-jump-h="7">
             <span class="chapter-tile__num">MÓD 07</span>
@@ -2411,8 +2411,28 @@ private int puerto;   // 8080, leído del YAML</code></pre>
           </div>
         </section>
 
-        <section>
-          <h3>Perfiles: un YAML para Desarrollo y Otro para Producción</h3>
+        <section id="por-que-perfiles">
+          <h3>Perfiles: ¿Por Qué Usarlos?</h3>
+          <p class="slide-lead">El mismo programa necesita <strong>ajustes distintos</strong> al desarrollar, probar y desplegar. Un perfil reúne esos ajustes y se elige <span class="accent">al arrancar</span>.</p>
+          <div class="table-wrap">
+            <table class="table--dense">
+              <thead><tr><th>Necesidad</th><th>Qué resuelve un perfil</th><th>En nuestro jardín</th></tr></thead>
+              <tbody>
+                <tr><td>Ver qué pasa al desarrollar</td><td>Activar logs detallados</td><td><code>dev</code> habilita DEBUG</td></tr>
+                <tr><td>Preparar una demostración</td><td>Cambiar los datos iniciales</td><td>3 flores sin perfil; 5 con <code>dev</code></td></tr>
+                <tr><td>Cambiar de base de datos</td><td>Elegir otra conexión sin tocar Java</td><td><code>h2</code> o <code>postgres</code> en <code>jardin-db</code></td></tr>
+                <tr><td>Compartir y desplegar</td><td>Reutilizar el mismo JAR o imagen</td><td>El entorno decide cómo ejecutarlo</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hint-card hint-card--compact">
+            <span class="hint-label">Menos cambios manuales, menos errores</span>
+            <p>La configuración común vive en <code>application.yml</code>; cada <code>application-{perfil}.yml</code> define sus diferencias. Así no editamos el archivo común cada vez que cambiamos de entorno.</p>
+          </div>
+        </section>
+
+        <section id="activar-perfiles">
+          <h3>Perfiles: Configuración y Activación</h3>
           <p class="slide-lead">Un <strong>perfil</strong> son ajustes extra para un entorno: <code>application-dev.yml</code> solo se carga con el perfil <code>dev</code> y <span class="accent">sobrescribe</span> a <code>application.yml</code>; lo demás se hereda.</p>
           <div class="split-grid">
             <div>
@@ -2426,11 +2446,12 @@ private int puerto;   // 8080, leído del YAML</code></pre>
     com.curso.jardin: DEBUG   # ver los log.debug
 
 jardin:
-  flores-iniciales:           # Girasol, Lavanda, Rosa
-    - nombre: Orquídea        # y además...
-      color: blanco
-      nectar-ml: 12
-    - nombre: Tulipán ...</code></pre>
+  flores-iniciales:  # reemplaza la lista completa
+    - {nombre: Girasol, color: amarillo, nectar-ml: 30}
+    - {nombre: Lavanda, color: morado, nectar-ml: 8}
+    - {nombre: Rosa, color: rojo, nectar-ml: 20}
+    - {nombre: Orquídea, color: blanco, nectar-ml: 12}
+    - {nombre: Tulipán, color: naranja, nectar-ml: 15}</code></pre>
               </div>
               <div class="code-card code-card--compact">
                 <div class="code-card__bar">
@@ -2446,9 +2467,49 @@ GET /api/flores → Girasol, Lavanda, Rosa, Orquídea, Tulipán
 DEBUG FlorService : Buscando la flor con id 1</div>
               <ul class="feature-list feature-list--dense feature-list--compact">
                 <li><span class="accent">Sin perfil:</span> solo <code>application.yml</code> → 3 flores. <span class="accent">Con dev:</span> 5 flores y DEBUG. En IntelliJ: <em>Edit Configurations → Active profiles</em>.</li>
-                <li><span class="accent">prod (futuro):</span> logs en WARN y base de datos real.</li>
+                <li><span class="accent">Nombres elegidos por el equipo:</span> <code>dev</code> y <code>prod</code> no tienen ajustes mágicos. Este proyecto incluye <code>dev</code>; <code>prod</code> sería un perfil futuro.</li>
                 <li><span class="accent">¿Quién gana?</span> De más a menos fuerte: argumentos de la terminal → variables de entorno → <code>application-{perfil}.yml</code> → <code>application.yml</code>.</li>
               </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="perfiles-en-jar-y-docker">
+          <h3>El Mismo JAR, Distintos Perfiles</h3>
+          <div class="split-grid">
+            <div>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">JAR · después de ./gradlew bootJar</span>
+                  <span class="code-card__tag">Java 25+</span>
+                </div>
+                <pre><code class="language-bash">java -jar build/libs/jardin-api-0.0.1-SNAPSHOT.jar \
+  --spring.profiles.active=dev
+
+# Alternativa: variable de entorno (macOS/Linux)
+SPRING_PROFILES_ACTIVE=dev \
+  java -jar build/libs/jardin-api-0.0.1-SNAPSHOT.jar</code></pre>
+              </div>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">Docker · imagen jardin-api:local</span>
+                  <span class="code-card__tag">sin recompilar</span>
+                </div>
+                <pre><code class="language-bash">docker run --rm -p 8080:8080 \
+  -e SPRING_PROFILES_ACTIVE=dev jardin-api:local</code></pre>
+              </div>
+            </div>
+            <div>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">Verifica el log:</span> <code>profile is active: "dev"</code>. Luego lista las 5 flores en <code>/api/flores</code>.</li>
+                <li><span class="accent">Propiedades:</span> el perfil sobrescribe valores comunes. Las listas se reemplazan completas.</li>
+                <li><span class="accent">Componentes:</span> <code>@Profile("dev")</code> sobre un <code>@Component</code> o <code>@Configuration</code> permite cargarlo solo en ese perfil.</li>
+                <li><span class="peach">Credenciales:</span> un perfil no oculta contraseñas. Se entregan mediante variables de entorno u otra fuente externa.</li>
+              </ul>
+              <div class="hint-card hint-card--compact">
+                <span class="hint-label">IntelliJ IDEA</span>
+                <p><em>Run → Edit Configurations → Active profiles:</em> <code>dev</code>. Referencia: <a href="https://docs.spring.io/spring-boot/reference/features/profiles.html" target="_blank" rel="noopener noreferrer">perfiles de Spring Boot</a>.</p>
+              </div>
             </div>
           </div>
         </section>
@@ -3210,6 +3271,53 @@ curl -X POST http://localhost:8080/api/flores/1/visitas \
 
 # Arrancar la Lavanda
 curl -i -X DELETE http://localhost:8080/api/flores/2</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="docker-jardin-api">
+          <h3>jardin-api en Docker</h3>
+          <p class="slide-lead">El <code>Dockerfile</code> compila y empaqueta la aplicación. En tu equipo solo necesitas <strong>Docker</strong>.</p>
+          <div class="split-grid">
+            <div class="code-card code-card--compact">
+              <div class="code-card__bar">
+                <span class="code-card__file">Dockerfile · dos etapas</span>
+                <span class="code-card__tag">Java 25</span>
+              </div>
+              <pre><code class="language-dockerfile">FROM eclipse-temurin:25-jdk AS build
+WORKDIR /workspace
+COPY gradlew build.gradle settings.gradle ./
+COPY gradle ./gradle
+RUN chmod +x gradlew
+COPY src ./src
+RUN ./gradlew --no-daemon bootJar
+
+FROM eclipse-temurin:25-jre
+WORKDIR /app
+COPY --from=build --chown=10001:10001 \
+  /workspace/build/libs/*.jar app.jar
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]</code></pre>
+            </div>
+            <div>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">Terminal</span>
+                  <span class="code-card__tag">desde la raíz del repositorio</span>
+                </div>
+                <pre><code class="language-bash">cd ejemplos-spring/jardin-api
+docker build -t jardin-api:local .
+docker run --rm -p 8080:8080 jardin-api:local
+
+# API: http://localhost:8080/api/flores
+# Ctrl+C detiene el contenedor</code></pre>
+              </div>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">JDK → JRE:</span> compila en una etapa y ejecuta solo el JAR en la imagen final.</li>
+                <li><code>USER</code> ejecuta sin privilegios; <code>-p</code> publica el puerto que documenta <code>EXPOSE</code>.</li>
+                <li><code>.dockerignore</code> excluye <code>.env</code>, <code>build/</code> y <code>.gradle/</code>. Los datos siguen en RAM.</li>
+              </ul>
             </div>
           </div>
         </section>
