@@ -43,11 +43,24 @@ Presentación web interactiva y repositorio de ejemplos ejecutables en **Java 26
 
 ## Presentación 2: Spring Boot desde Cero
 
-`spring-boot.html` continúa el curso (enlazada desde la portada, el índice y el cierre de `index.html`): qué es una **API** con la analogía de **la abeja que consume néctar de las flores** (ventajas y desventajas), **REST** y HTTP (métodos, códigos de estado y por qué importan, qué es **JSON**, REST vs. **GraphQL**, SOAP y gRPC) con un **laboratorio** que simula la API en el navegador, qué es **Spring Boot**, la **arquitectura por capas** (modelo, controlador, servicio, repositorio e inyección de dependencias), **records** (por qué usarlos en los DTOs), **Lombok** y logs con `@Slf4j`, **`application.yml`** y perfiles, **Spring Initializr** con **Gradle**, **mvnrepository.com**, y el ejemplo ejecutable [`ejemplos-spring/jardin-api`](ejemplos-spring/README.md) (Spring Boot 4.2.0 + Gradle, datos en memoria, sin H2 ni base de datos).
+`spring-boot.html` continúa el curso (enlazada desde la portada, el índice y el cierre de `index.html`): qué es una **API** con la analogía de **la abeja que consume néctar de las flores** (ventajas y desventajas), **REST** y HTTP (métodos, códigos de estado y por qué importan, qué es **JSON**, REST vs. **GraphQL**, SOAP y gRPC) con un **laboratorio** que simula la API en el navegador, qué es **Spring Boot**, la **arquitectura por capas** (modelo, controlador, servicio, repositorio e inyección de dependencias), una **excepción central** (`JardinException`) con **manejador central** de errores (`@RestControllerAdvice` + `ProblemDetail`), **records** (por qué usarlos en los DTOs), **Lombok** y logs con `@Slf4j`, **`application.yml`** y perfiles, **Spring Initializr** con **Gradle**, **mvnrepository.com**, y el ejemplo ejecutable [`ejemplos-spring/jardin-api`](ejemplos-spring/README.md) (Spring Boot 4.2.0 + Gradle, datos en memoria, sin H2 ni base de datos).
 
 ## Presentación 3: Git y GitHub desde Cero
 
 `git-github.html` complementa el curso (basada en *Git y GitHub: Fundamentos y Buenas Prácticas para Desarrolladores*, MSc. Kenji Kawaida Villegas, 2026): arranca con un **quiz diagnóstico interactivo** de 6 preguntas (con **Modo Autoevaluación** y **Modo Proyector** para aula), explica por qué es clave el control de versiones, deja clarísima la **diferencia entre Git y GitHub** (diagrama, tabla y 6 mitos desmentidos), incluye un **simulador visual de las 3 áreas de Git + GitHub Remoto**, cubre commits atómicos, `.gitignore`, ramas, merge/conflictos, SSH/PAT, Pull Requests, `git reflog`, SemVer/Actions y cierra comparando **GitHub, GitLab y Bitbucket**.
+
+## Presentación 4: Spring Boot con Bases de Datos
+
+`spring-datos.html` continúa `spring-boot.html` en **4 etapas y 12 módulos**:
+
+| Etapa | Módulos |
+| :--- | :--- |
+| **A · Fundamentos** | 1. ¿Por qué una base de datos? (la RAM olvida, tablas, SQL/CRUD) · 2. JPA, Hibernate y Spring Data (ORM, `@Entity`, por qué no `record`) |
+| **B · Construir con H2** | 3. Paso 1 con H2 · 4. Repositorios y `@Transactional` · 5. **Relaciones** (diagrama de clases UML, modelo de tablas, `@ManyToOne`, `@OneToMany`, `@ManyToMany`, lado dueño y `mappedBy`, `cascade`, entidad intermedia, LAZY/EAGER y N+1) · 6. **Mappers** (por qué DTOs, mapper manual, MapStruct, código generado) · 7. Ordenar y paginar · 8. Manejo de errores (excepción central `JardinException` + `ManejadorErrores`) |
+| **C · Producción y secretos** | 9. Paso 2 con PostgreSQL · 10. Contraseñas en `application.yml` con `${DB_PASSWORD}` · 11. El `.env` y por qué nunca subirlo a GitHub |
+| **D · Proyecto** | 12. `jardin-db`: estructura, ejecución, 66 pruebas por capa y ejercicios |
+
+Incluye **cuatro laboratorios** (sigue las claves foráneas, páginas del jardín, ¿qué valor recibe `${DB_PASSWORD}`? y ¿qué llega a GitHub?) y el ejemplo ejecutable [`ejemplos-spring/jardin-db`](ejemplos-spring/jardin-db/README.md) (Spring Boot 4.2.0 + Gradle + MapStruct, H2 → PostgreSQL 18).
 
 ---
 
@@ -93,7 +106,10 @@ Consulta más detalles y comandos de transición a **Maven / Gradle + Spring Boo
 ├── git-github.html     # Presentación 3: Quiz diagnóstico, Git vs GitHub, flujo local, PRs, GitLab y Bitbucket
 ├── git-github.css      # Estilos propios del deck de Git/GitHub (quiz diagnóstico, simulador de 3 áreas, comparativas)
 ├── git-github.js       # Navegación del deck 3 + quiz diagnóstico interactivo + simulador visual Git/GitHub
-├── ejemplos-spring/    # jardin-api: API REST Spring Boot 4.2 + Gradle, en memoria (sin base de datos)
+├── spring-datos.html   # Presentación 4: JPA, relaciones, mappers, orden/paginación, errores, PostgreSQL y .env
+├── spring-datos.css    # Estilos propios del deck 4 (escalera de prioridad, laboratorios de secretos)
+├── spring-datos.js     # Navegación del deck 4 + labs de claves foráneas, paginación, ${DB_PASSWORD} y "¿qué llega a GitHub?"
+├── ejemplos-spring/    # jardin-api (en memoria) y jardin-db (H2 → PostgreSQL con .env)
 ├── ejemplos-java/      # Proyecto IntelliJ IDEA con 18 archivos .java (Cap. 1–11)
 │   ├── README.md
 │   ├── ejemplos-java.iml

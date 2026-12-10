@@ -1,0 +1,37 @@
+# =====================================================================
+# application-h2.yml · PASO 1: base de datos H2 EN MEMORIA
+# Perfil por defecto (spring.profiles.default: h2 en application.yml).
+#
+# H2 vive DENTRO de la aplicación: no se instala nada. Al detener la app, se borra.
+# Ideal para aprender, para pruebas automáticas y para prototipos.
+# =====================================================================
+
+spring:
+  datasource:
+    # jdbc:h2:mem:jardin → base de datos llamada "jardin" en la RAM.
+    #   DB_CLOSE_DELAY=-1 → no la borres mientras la app siga encendida.
+    # ¿Quieres que sobreviva a los reinicios? Usa un archivo:
+    #   url: jdbc:h2:file:./datos/jardin     (y agrega datos/ al .gitignore)
+    url: jdbc:h2:mem:jardin;DB_CLOSE_DELAY=-1
+    username: sa
+    # Contraseña vacía: es una base de datos de juguete, en memoria y solo en tu equipo.
+    # Aun así, cuando la base de datos sea real, NUNCA escribas aquí la contraseña.
+    password: ""
+
+  h2:
+    console:
+      enabled: true                 # consola web: http://localhost:8080/h2-console
+      path: /h2-console             # JDBC URL: jdbc:h2:mem:jardin · User: sa · Password: (vacío)
+
+  jpa:
+    hibernate:
+      # create-drop → crea las tablas a partir de las @Entity al arrancar y las borra al apagar.
+      ddl-auto: create-drop
+    show-sql: true                  # imprime en consola cada SQL que genera Hibernate
+    properties:
+      hibernate:
+        format_sql: true            # ...con saltos de línea, para leerlo mejor
+
+logging:
+  level:
+    com.curso.jardin: DEBUG

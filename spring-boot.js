@@ -10,7 +10,7 @@
     { h: 5, num: '05', title: 'Records y Lombok', sub: 'Qué es un record, por qué en DTOs, Lombok y ejemplos' },
     { h: 6, num: '06', title: 'Spring Initializr', sub: 'start.spring.io con Gradle, dependencias, build.gradle y application.yml' },
     { h: 7, num: '07', title: 'mvnrepository.com', sub: 'Maven Central, SpringDoc y versiones en Gradle' },
-    { h: 8, num: '08', title: 'Ejemplo: API del Jardín', sub: 'Dependencias, UML, capas en código, ejecutar con Gradle' },
+    { h: 8, num: '08', title: 'Ejemplo: API del Jardín', sub: 'Dependencias, UML, capas en código, excepción y manejador central, ejecutar' },
     { h: 9, num: 'FIN', title: 'Cierre', sub: 'Ejecutar jardin-api y volver al repaso POO' }
   ];
 
@@ -249,9 +249,12 @@
     return Array.from(flores.values()).sort(function (a, b) { return a.id - b.id; });
   }
 
-  function errorBody(status, message, path, errors) {
-    const body = { status: status, error: STATUS_TEXT[status], message: message, path: path };
-    if (errors) body.errors = errors;
+  // Mismo formato que ManejadorErrores (ProblemDetail): detail, status, title y codigo.
+  // Los errores propios de Spring (405, ruta inexistente) no llevan "codigo".
+  function errorBody(status, title, detail, codigo, extra) {
+    const body = { detail: detail, status: status, title: title };
+    if (codigo) body.codigo = codigo;
+    if (extra) Object.keys(extra).forEach(function (k) { body[k] = extra[k]; });
     return body;
   }
 
@@ -295,9 +298,9 @@
   function validacionFallida(objeto, errores, path) {
     return {
       status: 400,
-      body: errorBody(400, "Validation failed for object='" + objeto + "'. Error count: " + errores.length, path,
-        errores.map(function (e) { return { field: e.field, defaultMessage: e.defaultMessage }; })),
-      nota: 'Spring rechazó el JSON con @Valid antes de entrar al controlador: ' +
+      body: errorBody(400, 'Datos inválidos', 'La petición tiene ' + errores.length + ' campo(s) con errores',
+        'DATOS_INVALIDOS', { errores: errores.reduce(function (m, e) { if (!(e.field in m)) m[e.field] = e.defaultMessage; return m; }, {}) }),
+      nota: '@Valid falló antes de entrar al controlador y ManejadorErrores respondió un mensaje por campo: ' +
         errores.map(function (e) { return e.defaultMessage; }).join(' · ') + '.'
     };
   }
@@ -305,15 +308,15 @@
   function noEncontrada(id, path) {
     return {
       status: 404,
-      body: errorBody(404, 'No existe una flor con id ' + id, path),
-      nota: 'FlorService lanzó FlorNoEncontradaException y @ResponseStatus la convirtió en 404.'
+      body: errorBody(404, 'Flor no encontrada', 'No existe una flor con id ' + id, 'FLOR_NO_ENCONTRADA'),
+      nota: 'FlorService lanzó FlorNoEncontradaException (hija de JardinException, tipo NO_ENCONTRADO) y ManejadorErrores la convirtió en 404.'
     };
   }
 
   function metodoNoPermitido(method, path) {
     return {
       status: 405,
-      body: errorBody(405, "Request method '" + method + "' is not supported", path),
+      body: errorBody(405, 'Method Not Allowed', "Method '" + method + "' is not supported."),
       nota: 'La ruta existe, pero el controlador no tiene un @' +
         method.charAt(0) + method.slice(1).toLowerCase() + 'Mapping para ella.'
     };
@@ -332,7 +335,7 @@
       if (rawBody.trim() === '') {
         return {
           status: 400,
-          body: errorBody(400, 'Required request body is missing', path),
+          body: errorBody(400, 'JSON mal formado', 'Revisa la sintaxis del cuerpo: llaves, comillas y comas', 'JSON_MAL_FORMADO'),
           nota: method + ' necesita un cuerpo JSON (@RequestBody) y llegó vacío.'
         };
       }
@@ -340,7 +343,7 @@
       if (!parsed.ok) {
         return {
           status: 400,
-          body: errorBody(400, 'JSON parse error: el cuerpo no es un objeto JSON válido', path),
+          body: errorBody(400, 'JSON mal formado', 'Revisa la sintaxis del cuerpo: llaves, comillas y comas', 'JSON_MAL_FORMADO'),
           nota: 'Jackson no pudo convertir el texto a objeto Java. Revisa comillas dobles y llaves.'
         };
       }
@@ -405,9 +408,9 @@
       if (v.ml > flor.nectarMl) {
         return {
           status: 409,
-          body: errorBody(409, 'La flor ' + flor.nombre + ' solo tiene ' + flor.nectarMl +
-            ' ml de néctar y la abeja pidió ' + v.ml + ' ml', path),
-          nota: 'Regla de negocio en FlorService: NectarInsuficienteException → 409 Conflict.'
+          body: errorBody(409, 'Néctar insuficiente', 'La flor ' + flor.nombre + ' solo tiene ' + flor.nectarMl +
+            ' ml de néctar y la abeja pidió ' + v.ml + ' ml', 'NECTAR_INSUFICIENTE'),
+          nota: 'Regla de negocio en FlorService: NectarInsuficienteException (tipo CONFLICTO) → ManejadorErrores → 409 Conflict.'
         };
       }
       const nueva = { id: flor.id, nombre: flor.nombre, color: flor.color, nectarMl: flor.nectarMl - v.ml };
@@ -421,7 +424,7 @@
 
     return {
       status: 404,
-      body: errorBody(404, 'No static resource ' + path.replace(/^\//, '') + '.', path),
+      body: errorBody(404, 'Not Found', 'No static resource ' + path.replace(/^\//, '') + '.'),
       nota: 'Ningún @RequestMapping coincide con esa ruta. ¿Escribiste /api/flores?'
     };
   }
@@ -471,6 +474,7 @@
     }
     lineas.push('');
     lineas.push('<span class="' + clase(res.status) + '">HTTP/1.1 ' + res.status + ' ' + STATUS_TEXT[res.status] + '</span>');
+    if (res.status >= 400) lineas.push('<span class="log-dim">Content-Type: application/problem+json</span>');
     if (res.headers) {
       Object.keys(res.headers).forEach(function (k) {
         lineas.push('<span class="log-dim">' + escapeHtml(k + ': ' + res.headers[k]) + '</span>');

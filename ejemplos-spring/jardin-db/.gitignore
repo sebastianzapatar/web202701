@@ -1,0 +1,49 @@
+# =====================================================================
+# ¡SECRETOS! Lo PRIMERO del .gitignore, para que nadie lo pase por alto.
+# .env tiene contraseñas reales: NUNCA se sube a GitHub.
+# .env.example SÍ se sube: es la plantilla con valores falsos.
+# =====================================================================
+.env
+.env.*
+!.env.example
+
+# Base de datos H2 en archivo (si usas jdbc:h2:file:./datos/jardin)
+datos/
+
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/

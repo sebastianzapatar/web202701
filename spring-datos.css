@@ -1,0 +1,484 @@
+@charset "utf-8";
+
+/* =====================================================================
+   Spring Boot con Bases de Datos · extensiones sobre styles.css + spring-boot.css
+   Misma paleta (DESIGN.md): cian = estructura, menta = acción/correcto,
+   coral = peligro/secreto expuesto, ámbar = secretos/pistas, cobalto = cabeceras.
+   ===================================================================== */
+
+/* ===== Tabla con título (Módulo 1) ===== */
+.reveal .db-caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 6px;
+  color: var(--steam-text-muted);
+  font-size: 0.95em;
+}
+
+/* ===== Tarjeta de código "mala práctica" ===== */
+.reveal .code-card--danger {
+  border-color: var(--steam-border-warm);
+}
+
+.reveal .code-card--danger .code-card__bar {
+  background: rgba(244, 122, 102, 0.14);
+}
+
+.reveal .code-card--danger .code-card__file {
+  color: var(--steam-primary);
+}
+
+/* ===== Bloque de comandos dentro de una lista ===== */
+.reveal code.code--block {
+  display: block;
+  margin-top: 6px;
+  padding: 7px 10px;
+  white-space: pre;
+  line-height: 1.45;
+  background: #0b1120;
+  border: 1px solid rgba(0, 219, 194, 0.28);
+  border-radius: 6px;
+  color: #d6fff9;
+}
+
+/* ===== Árbol de carpetas en consola ===== */
+.console-out--tree {
+  margin-top: 0;
+  font-size: 0.31em;
+  line-height: 1.5;
+}
+
+/* ===== Escalera de prioridad (Módulo 6) ===== */
+.priority-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: var(--space-2) 0;
+  font-size: 0.46em;
+  text-align: left;
+}
+
+.priority-step {
+  display: grid;
+  grid-template-columns: 2.1em minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--steam-surface);
+}
+
+.priority-step strong {
+  color: var(--steam-text);
+}
+
+.priority-step span:not(.priority-step__num) {
+  display: block;
+  color: var(--steam-text-muted);
+  font-size: 0.88em;
+}
+
+.priority-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 999px;
+  background: var(--steam-secondary);
+  color: var(--steam-ink);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 600;
+}
+
+.priority-step--accent { border-color: var(--steam-border-accent); background: rgba(0, 219, 194, 0.07); }
+.priority-step--accent .priority-step__num { background: var(--steam-accent); }
+.priority-step--warm { border-color: rgba(255, 188, 125, 0.45); background: rgba(255, 188, 125, 0.07); }
+.priority-step--warm .priority-step__num { background: var(--steam-peach); }
+
+/* ===== Rejilla de 6 razones (Módulo 7) ===== */
+.reason-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: var(--space-3);
+}
+
+/* ===== Lab 1: ¿Qué valor recibe ${DB_PASSWORD}? ===== */
+.lab-intro {
+  margin: 0;
+  font-size: 0.4em;
+  line-height: 1.45;
+  color: var(--steam-text-muted);
+  text-align: left;
+}
+
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 0.36em;
+}
+
+.source-toggle {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.14s ease-out, background-color 0.14s ease-out;
+}
+
+.source-toggle:hover {
+  border-color: var(--steam-secondary);
+}
+
+.source-toggle.is-on {
+  border-color: var(--steam-border);
+  background: rgba(33, 184, 210, 0.08);
+}
+
+.source-toggle.is-winner {
+  border-color: var(--steam-accent);
+  background: rgba(0, 219, 194, 0.13);
+}
+
+.source-toggle input {
+  width: 1.15em;
+  height: 1.15em;
+  accent-color: var(--steam-accent);
+}
+
+.source-toggle input:focus-visible {
+  outline: 2px solid var(--steam-accent);
+  outline-offset: 2px;
+}
+
+.source-toggle__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--steam-text);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 600;
+}
+
+.source-toggle.is-winner .source-toggle__num {
+  background: var(--steam-accent);
+  color: var(--steam-ink);
+}
+
+.source-toggle strong {
+  display: block;
+  color: var(--steam-text);
+}
+
+.source-toggle code {
+  font-size: 0.92em;
+}
+
+#precedence-lab .lab-feedback {
+  align-items: flex-start;
+  font-size: 0.38em;
+}
+
+#precedence-lab .poly-log {
+  min-height: 150px;
+}
+
+/* ===== Lab 2: ¿Qué llega a GitHub? ===== */
+.leak-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 18px;
+  font-size: 0.36em;
+  text-align: left;
+}
+
+.leak-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.leak-control__label {
+  flex-basis: 100%;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.9em;
+  color: var(--steam-text-muted);
+}
+
+.leak-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.leak-check input {
+  width: 1.15em;
+  height: 1.15em;
+  accent-color: var(--steam-accent);
+}
+
+.leak-check input:focus-visible {
+  outline: 2px solid var(--steam-accent);
+  outline-offset: 2px;
+}
+
+.leak-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.leak-history {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 232px;
+  overflow-y: auto;
+}
+
+.leak-commit {
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.32em;
+  text-align: left;
+}
+
+.leak-commit--leak {
+  border-color: var(--steam-border-warm);
+  background: rgba(244, 122, 102, 0.1);
+}
+
+.leak-commit--rotated {
+  border-color: rgba(255, 188, 125, 0.45);
+  background: rgba(255, 188, 125, 0.07);
+}
+
+.leak-commit--clean {
+  border-color: var(--steam-border-accent);
+  background: rgba(0, 219, 194, 0.07);
+}
+
+.leak-commit__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: var(--steam-peach);
+  font-weight: 600;
+}
+
+.leak-commit__files {
+  margin-top: 3px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: var(--steam-text-muted);
+  word-break: break-word;
+}
+
+.leak-commit__alert {
+  margin-top: 3px;
+  color: var(--steam-text);
+}
+
+.leak-empty {
+  color: var(--steam-text-muted);
+  font-size: 0.34em;
+  padding: 18px 8px;
+  text-align: center;
+}
+
+/* ===== Portada: 10 módulos + 2 laboratorios en 4 columnas ===== */
+.chapter-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ===== Ruta de 4 etapas (Módulo 1) ===== */
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: var(--space-3) 0;
+}
+
+.route-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--steam-border);
+  background: var(--steam-surface);
+  color: var(--steam-text);
+  font-family: Poppins, sans-serif;
+  font-size: 0.4em;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease-out, background-color 0.14s ease-out;
+}
+
+.route-card:hover { border-color: var(--steam-secondary); background: rgba(33, 184, 210, 0.08); }
+.route-card:focus-visible { outline: 2px solid var(--steam-accent); outline-offset: 2px; }
+
+.route-card__part {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--steam-secondary);
+  letter-spacing: 0.04em;
+}
+
+.route-card__title { font-size: 1.15em; font-weight: 600; }
+.route-card__mods { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.85em; color: var(--steam-peach); }
+.route-card__desc { color: var(--steam-text-muted); }
+
+.route-card--warm { border-color: rgba(255, 188, 125, 0.45); }
+.route-card--warm .route-card__part { color: var(--steam-peach); }
+.route-card--accent { border-color: var(--steam-border-accent); background: rgba(0, 219, 194, 0.06); }
+.route-card--accent .route-card__part { color: var(--steam-accent); }
+
+/* ===== Respuestas de error "antes" (Módulo 6) ===== */
+.console-out--errors {
+  margin-top: 0;
+  font-size: 0.29em;
+  line-height: 1.45;
+}
+
+/* ===== Lab: páginas del jardín (Módulo 5) ===== */
+.page-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+  font-size: 0.34em;
+  text-align: left;
+}
+
+.page-control {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.page-control > span {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.9em;
+  color: var(--steam-text-muted);
+}
+
+.page-tiebreak { padding-bottom: 6px; }
+
+.page-nav {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+#page-lab .lab-feedback { font-size: 0.35em; }
+
+/* ===== Lab: sigue las claves foráneas (Módulo 5) ===== */
+.fk-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.35fr 0.9fr 0.85fr;
+  gap: 10px;
+  align-items: start;
+  font-size: 0.29em;
+}
+
+.fk-table {
+  border: 1px solid var(--steam-border);
+  border-radius: 8px;
+  background: #0b1120;
+  overflow: hidden;
+}
+
+.fk-table__title {
+  display: block;
+  padding: 5px 9px;
+  background: rgba(24, 64, 244, 0.34);
+  color: var(--steam-text);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 600;
+}
+
+.fk-table--join .fk-table__title { background: rgba(255, 188, 125, 0.2); }
+
+.fk-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+  padding: 3px 9px;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  color: var(--steam-text-muted);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 1em;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.14s ease-out, color 0.14s ease-out;
+}
+
+.fk-row--head { color: var(--steam-peach); font-weight: 600; }
+button.fk-row { cursor: pointer; }
+button.fk-row:hover { background: rgba(33, 184, 210, 0.12); color: var(--steam-text); }
+button.fk-row:focus-visible { outline: 2px solid var(--steam-accent); outline-offset: -2px; }
+.fk-row.is-sel { background: rgba(0, 219, 194, 0.24); color: #ffffff; font-weight: 600; }
+.fk-row.is-rel { background: rgba(255, 188, 125, 0.18); color: #ffffff; }
+
+.reveal pre.fk-log { min-height: 150px; max-height: 175px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .chapter-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .route-grid { grid-template-columns: 1fr; }
+  .route-card { font-size: 0.88rem; }
+  .console-out--errors { font-size: 11px; overflow-x: auto; white-space: pre; }
+  .page-controls { font-size: 0.86rem; }
+  .page-nav { margin-left: 0; }
+  #page-lab .lab-feedback { font-size: 0.86rem; }
+  .fk-grid { grid-template-columns: 1fr; font-size: 0.8rem; }
+  .priority-ladder { font-size: 0.9rem; }
+  .reason-grid { grid-template-columns: 1fr; }
+  .lab-intro { font-size: 0.9rem; }
+  .source-grid { grid-template-columns: 1fr; font-size: 0.86rem; }
+  .leak-controls { font-size: 0.86rem; }
+  .leak-actions { margin-left: 0; }
+  .leak-commit { font-size: 0.82rem; }
+  .leak-empty { font-size: 0.86rem; }
+  .console-out--tree { font-size: 11.5px; overflow-x: auto; white-space: pre; }
+  #precedence-lab .lab-feedback { font-size: 0.88rem; }
+}
+
+@media (pointer: coarse) {
+  .source-toggle,
+  .leak-check { min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .source-toggle,
+  .route-card,
+  .fk-row { transition: none; }
+}

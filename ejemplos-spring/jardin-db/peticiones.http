@@ -1,0 +1,211 @@
+### =====================================================================
+### Peticiones de prueba para jardin-db (API del Jardín CON BASE DE DATOS)
+### Ábrelo en IntelliJ IDEA y pulsa el ▶ verde junto a cada petición.
+###
+### PASO 1 · H2:        ./gradlew bootRun
+### PASO 2 · Postgres:  docker compose up -d
+###                     ./gradlew bootRun --args='--spring.profiles.active=postgres'
+###
+### Datos iniciales (bloque "siembra" de application.yml):
+###   Jardín Botánico (id 1): Girasol, Lavanda, Rosa, Orquídea, Tulipán   (flores 1-5)
+###   Huerta Escolar  (id 2): Diente de león, Jazmín, Hortensia           (flores 6-8)
+###   Abejas: Melisa (1) → Girasol, Lavanda, Jazmín · Zumbo (2) → Girasol, Rosa · Polen (3) → Hortensia
+###
+### Secciones:  1. CRUD  ·  2. Consultas  ·  3. Ordenar  ·  4. Paginar  ·  5. Errores  ·  6. Relaciones
+### =====================================================================
+
+
+### ============================ 1. CRUD ============================
+
+### 1.1 GET: listar todas las flores (SELECT ... ORDER BY id)
+GET http://localhost:8080/api/flores
+
+### 1.2 GET: una flor (SELECT ... WHERE id = 1)
+GET http://localhost:8080/api/flores/1
+
+### 1.3 POST: plantar una flor en la Huerta Escolar (INSERT con jardin_id = 2) → 201 Created
+POST http://localhost:8080/api/flores
+Content-Type: application/json
+
+{
+  "nombre": "Margarita",
+  "color": "blanco",
+  "nectarMl": 15,
+  "jardinId": 2
+}
+
+### 1.4 PUT: reemplazar la Rosa y MUDARLA a la Huerta Escolar (UPDATE ... jardin_id = 2)
+PUT http://localhost:8080/api/flores/3
+Content-Type: application/json
+
+{
+  "nombre": "Rosa",
+  "color": "rosado",
+  "nectarMl": 25,
+  "jardinId": 2
+}
+
+### 1.5 POST: la abeja visita el Girasol (UPDATE nectar_ml)
+POST http://localhost:8080/api/flores/1/visitas
+Content-Type: application/json
+
+{
+  "ml": 5
+}
+
+### 1.6 DELETE: arrancar la Lavanda → 204 (primero borra sus filas en abeja_flor_favorita)
+DELETE http://localhost:8080/api/flores/2
+
+
+### ========================= 2. CONSULTAS =========================
+
+### 2.1 Filtrar por color (consulta derivada, ignora mayúsculas)
+GET http://localhost:8080/api/flores?color=AMARILLO
+
+### 2.2 Flores con al menos 10 ml (orden FIJO en el nombre del método)
+GET http://localhost:8080/api/flores/con-nectar?min=10
+
+### 2.3 Néctar total del jardín (@Query en JPQL)
+GET http://localhost:8080/api/flores/nectar-total
+
+
+### ========================== 3. ORDENAR ==========================
+
+### 3.1 Por néctar, de mayor a menor
+GET http://localhost:8080/api/flores?sort=nectarMl,desc
+
+### 3.2 Varios criterios: primero color (A→Z), y dentro de cada color por nombre
+GET http://localhost:8080/api/flores?sort=color&sort=nombre
+
+### 3.3 Filtrar Y ordenar a la vez
+GET http://localhost:8080/api/flores?color=blanco&sort=nectarMl,desc
+
+
+### ========================== 4. PAGINAR ==========================
+
+### 4.1 Sin parámetros: página 0, 5 flores, orden por id (@PageableDefault)
+GET http://localhost:8080/api/flores/pagina
+
+### 4.2 Página 1 de 3 en 3, por néctar descendente (y por id para desempatar)
+GET http://localhost:8080/api/flores/pagina?page=1&size=3&sort=nectarMl,desc&sort=id
+
+### 4.3 Intentar pedir 100000 por página → el servidor entrega máximo 50 (max-page-size)
+GET http://localhost:8080/api/flores/pagina?size=100000
+
+### 4.4 Paginar solo las flores blancas
+GET http://localhost:8080/api/flores/pagina?color=blanco&size=2
+
+
+### ========================== 5. ERRORES ==========================
+### Todas las respuestas de error tienen la misma forma (ProblemDetail, application/problem+json):
+###   {"title":"...","status":...,"detail":"..."}
+
+### 5.1 404 · la flor no existe
+GET http://localhost:8080/api/flores/99
+
+### 5.2 400 · validación: nombre vacío, néctar negativo y sin jardinId → "errores": {campo: mensaje}
+POST http://localhost:8080/api/flores
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "color": "azul",
+  "nectarMl": -3
+}
+
+### 5.3 400 · JSON mal formado (falta cerrar la llave)
+POST http://localhost:8080/api/flores
+Content-Type: application/json
+
+{ "nombre": "Rosa",
+
+### 5.4 400 · el id no es un número
+GET http://localhost:8080/api/flores/abc
+
+### 5.5 400 · ordenar por un campo que no existe
+GET http://localhost:8080/api/flores?sort=precio
+
+### 5.6 409 · más néctar del disponible (Lavanda tiene 8) → ROLLBACK: nada cambia
+POST http://localhost:8080/api/flores/2/visitas
+Content-Type: application/json
+
+{
+  "ml": 10
+}
+
+### 5.7 409 · nombre repetido (ya existe "Rosa", sin importar mayúsculas)
+POST http://localhost:8080/api/flores
+Content-Type: application/json
+
+{
+  "nombre": "ROSA",
+  "color": "rojo",
+  "nectarMl": 5,
+  "jardinId": 1
+}
+
+### 5.8 405 · método no permitido (la API no tiene PATCH)
+PATCH http://localhost:8080/api/flores/1
+
+### 5.9 404 · plantar en un jardín que no existe
+POST http://localhost:8080/api/flores
+Content-Type: application/json
+
+{
+  "nombre": "Margarita",
+  "color": "blanco",
+  "nectarMl": 15,
+  "jardinId": 99
+}
+
+
+### ======================== 6. RELACIONES ========================
+
+### --- @OneToMany / @ManyToOne · Jardín 1 ── * Flor ---
+
+### 6.1 Jardines con cuántas flores tiene cada uno
+GET http://localhost:8080/api/jardines
+
+### 6.2 Un jardín CON sus flores (lista @OneToMany, cargada con @EntityGraph)
+GET http://localhost:8080/api/jardines/2
+
+### 6.3 Las flores de un jardín, ordenadas (consulta derivada findByJardinId)
+GET http://localhost:8080/api/jardines/1/flores?sort=nectarMl,desc
+
+### 6.4 Crear un jardín vacío
+POST http://localhost:8080/api/jardines
+Content-Type: application/json
+
+{
+  "nombre": "Vivero Central",
+  "ubicacion": "Bello"
+}
+
+### 6.5 Desde la flor: su jardín viene "aplanado" (jardinId, jardinNombre) por FlorMapper
+GET http://localhost:8080/api/flores/6
+
+### --- @ManyToMany · Abeja * ── * Flor (tabla abeja_flor_favorita) ---
+
+### 6.6 Abejas con sus flores favoritas (lado DUEÑO)
+GET http://localhost:8080/api/abejas
+
+### 6.7 Una abeja
+GET http://localhost:8080/api/abejas/1
+
+### 6.8 Lado INVERSO: ¿qué abejas prefieren el Girasol?
+GET http://localhost:8080/api/flores/1/abejas
+
+### 6.9 Polen agrega la Lavanda como favorita (INSERT en la tabla intermedia). Repetirlo no duplica.
+PUT http://localhost:8080/api/abejas/3/favoritas/2
+
+### 6.10 Zumbo deja el Girasol (DELETE en la tabla intermedia; la flor sigue existiendo)
+DELETE http://localhost:8080/api/abejas/2/favoritas/1
+
+### 6.11 Crear una abeja nueva (sin favoritas)
+POST http://localhost:8080/api/abejas
+Content-Type: application/json
+
+{
+  "nombre": "Ámbar",
+  "colmena": "Sur"
+}

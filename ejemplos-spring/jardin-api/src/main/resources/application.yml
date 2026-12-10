@@ -16,9 +16,9 @@ spring:
     name: jardin-api            # aparece en cada línea de log: [jardin-api]
   web:
     error:
-      # Incluir el mensaje de nuestras excepciones en el JSON de error
-      # (desde Spring Boot 4 se llaman spring.web.error.*; antes server.error.*)
-      include-message: always
+      # Los errores de NUESTROS controladores los responde excepcion/ManejadorErrores
+      # (ProblemDetail). Esto cubre solo los errores que ocurren FUERA de los controladores.
+      # (Desde Spring Boot 4 se llaman spring.web.error.*; antes server.error.*)
       # Nunca enviar la traza (stack trace) de Java al cliente
       include-stacktrace: never
 

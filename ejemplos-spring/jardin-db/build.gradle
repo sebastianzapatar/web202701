@@ -1,0 +1,83 @@
+// =====================================================================
+// build.gradle · API del jardín CON BASE DE DATOS (Gradle - Groovy)
+// Generado en https://start.spring.io: Gradle - Groovy · Java · Spring Boot 4.2.0
+// Dependencias elegidas: Spring Web, Validation, Spring Boot DevTools, Lombok,
+//                        Spring Data JPA, H2 Database y PostgreSQL Driver.
+// Agregadas desde mvnrepository.com: SpringDoc (Swagger UI) y MapStruct (mappers).
+// =====================================================================
+
+plugins {
+	id 'java'
+	// Plugin de Spring Boot: tareas bootRun (ejecutar) y bootJar (empaquetar el .jar ejecutable)
+	id 'org.springframework.boot' version '4.2.0'
+	// Administra las versiones: por eso los starters de Spring Boot NO llevan versión
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.curso'
+version = '0.0.1-SNAPSHOT'
+description = 'API REST del jardín con Spring Data JPA: primero H2, luego PostgreSQL'
+
+// Igual que en jardin-api: Initializr genera un "toolchain" que EXIGE el JDK 25 exacto.
+// Con "release = 25" compilamos para Java 25 usando el JDK que tengas (25 o 26).
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// ===== Las mismas de jardin-api =====
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'      // Spring Web
+	implementation 'org.springframework.boot:spring-boot-starter-validation'  // @NotBlank, @Valid...
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'           // reinicio automático
+	compileOnly 'org.projectlombok:lombok'                                    // Lombok
+	annotationProcessor 'org.projectlombok:lombok'
+
+	// ===== NUEVAS: base de datos =====
+
+	// "Spring Data JPA": trae JPA (la especificación), Hibernate (la implementación),
+	// HikariCP (el pool de conexiones) y Spring Data (repositorios sin escribir SQL).
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+	// PASO 1 · "H2 Database": base de datos en memoria, escrita en Java. Cero instalación.
+	//   runtimeOnly → nuestro código NUNCA importa clases de H2; solo se necesita al ejecutar.
+	runtimeOnly 'com.h2database:h2'
+	// Consola web de H2 en http://localhost:8080/h2-console (Spring Boot 4 la separó en su propio módulo)
+	implementation 'org.springframework.boot:spring-boot-h2console'
+
+	// PASO 2 · "PostgreSQL Driver": el "traductor" JDBC para hablar con PostgreSQL.
+	//   Cambiar de H2 a PostgreSQL = agregar el driver + cambiar la URL en application.yml.
+	//   El código Java NO cambia.
+	runtimeOnly 'org.postgresql:postgresql'
+
+	// ===== Agregadas a mano desde https://mvnrepository.com (pestaña "Gradle (Short)") =====
+	// No las administra Spring Boot: por eso SÍ llevan versión.
+
+	// Swagger UI: http://localhost:8080/swagger-ui.html
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
+
+	// MapStruct: genera AL COMPILAR las clases que convierten entidades ↔ DTOs (los "mappers").
+	//   implementation        → las anotaciones @Mapper, @Mapping...
+	//   annotationProcessor   → el procesador que ESCRIBE FlorMapperImpl.java por nosotros
+	// Igual que Lombok: código generado, sin reflexión en tiempo de ejecución.
+	implementation 'org.mapstruct:mapstruct:1.6.3'
+	annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+	// Para que Lombok (getters/setters) y MapStruct trabajen juntos: Lombok primero, luego MapStruct.
+	annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+
+	// ===== Solo para pruebas =====
+	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test' // @DataJpaTest
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testCompileOnly 'org.projectlombok:lombok'
+	testAnnotationProcessor 'org.projectlombok:lombok'
+	testAnnotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

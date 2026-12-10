@@ -87,6 +87,10 @@
         <span>Siguiente presentación: Git y GitHub desde Cero →</span>
         <span class="drawer-series-link__meta">git-github.html</span>
       </a>
+      <a class="drawer-series-link" href="spring-datos.html">
+        <span>Continuación: Spring Boot con Bases de Datos (H2, PostgreSQL, .env) →</span>
+        <span class="drawer-series-link__meta">spring-datos.html</span>
+      </a>
     </div>
   </dialog>
 
@@ -1415,7 +1419,7 @@ public class TodoEnUnoController {
                 <tr><td><code>@GetMapping</code> · <code>@PostMapping</code> · <code>@PutMapping</code> · <code>@DeleteMapping</code></td><td>Métodos</td><td>Qué verbo + ruta ejecuta este método</td></tr>
                 <tr><td><code>@PathVariable</code></td><td>Parámetro</td><td>Toma un valor de la URL: <code>/api/flores/{id}</code></td></tr>
                 <tr><td><code>@RequestBody</code> + <code>@Valid</code></td><td>Parámetro</td><td>Convierte el JSON del body a objeto y lo valida (si falla: <code>400</code>)</td></tr>
-                <tr><td><code>@ResponseStatus(HttpStatus.NOT_FOUND)</code></td><td>Clase de excepción</td><td>Si se lanza esta excepción, responde con ese código</td></tr>
+                <tr><td><code>@RestControllerAdvice</code> + <code>@ExceptionHandler</code></td><td>Clase <code>ManejadorErrores</code></td><td>Atiende las excepciones de <strong>todos</strong> los controladores en un solo lugar (Módulo 8)</td></tr>
               </tbody>
             </table>
           </div>
@@ -2278,7 +2282,7 @@ tasks.named('test') {
                 <span class="code-card__tag">clave=valor, una por línea</span>
               </div>
               <pre><code class="language-properties">spring.application.name=jardin-api
-spring.web.error.include-message=always
+spring.web.error.include-stacktrace=never
 server.port=8080
 
 # Listas: índices a mano
@@ -2299,7 +2303,7 @@ jardin.flores-iniciales[1].nectar-ml=8</code></pre>
     name: jardin-api
   web:
     error:
-      include-message: always
+      include-stacktrace: never
 server:
   port: 8080
 
@@ -2606,7 +2610,7 @@ implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'</code><
         <section class="slide-cover">
           <h2>Módulo 8</h2>
           <p class="section-subtitle">Ejemplo: la API del Jardín (en Memoria)</p>
-          <p class="cover-meta">Todo junto en un proyecto real y probado: <code>ejemplos-spring/jardin-api/</code>. Seis rutas REST, validación, errores <code>404</code>/<code>409</code> y datos en un <code>ConcurrentHashMap</code>. <strong>Sin base de datos y sin H2</strong>: al reiniciar, el jardín vuelve a su estado inicial.</p>
+          <p class="cover-meta">Todo junto en un proyecto real y probado: <code>ejemplos-spring/jardin-api/</code>. Seis rutas REST, validación, errores <code>404</code>/<code>409</code> manejados en <strong>un solo lugar</strong> y datos en un <code>ConcurrentHashMap</code>. <strong>Sin base de datos y sin H2</strong>: al reiniciar, el jardín vuelve a su estado inicial.</p>
           <div class="chapter-topics">
             <span class="topic-chip">Dependencias usadas (con Lombok)</span>
             <span class="topic-chip">Diagrama de clases UML</span>
@@ -2614,6 +2618,7 @@ implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'</code><
             <span class="topic-chip">Repositorio en memoria</span>
             <span class="topic-chip">Servicio y reglas</span>
             <span class="topic-chip">FlorController</span>
+            <span class="topic-chip">Excepción y manejador central</span>
             <span class="topic-chip">Ejecutar y probar</span>
             <span class="topic-chip">Ejercicios</span>
           </div>
@@ -2735,7 +2740,7 @@ implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'</code><
               <text x="455" y="250" text-anchor="middle" fill="#ffbc7d" font-size="11">◆ composición (Cap. 8)</text>
             </svg>
           </div>
-          <p class="muted-note">Además: <code>dto/FlorRequest</code> y <code>dto/VisitaRequest</code> (lo que envía el cliente) y <code>excepcion/FlorNoEncontradaException</code> (<code>404</code>) y <code>NectarInsuficienteException</code> (<code>409</code>), ambas <code>extends RuntimeException</code> (Cap. 9).</p>
+          <p class="muted-note">Además: <code>dto/FlorRequest</code> y <code>dto/VisitaRequest</code> (lo que envía el cliente) y el paquete <code>excepcion/</code>: la excepción central <code>JardinException</code>, sus hijas <code>FlorNoEncontradaException</code> (<code>404</code>) y <code>NectarInsuficienteException</code> (<code>409</code>), y el manejador central <code>ManejadorErrores</code>.</p>
         </section>
 
         <section>
@@ -2923,23 +2928,25 @@ public class FlorService {
               <div class="code-card code-card--compact">
                 <div class="code-card__bar">
                   <span class="code-card__file">excepcion/NectarInsuficienteException.java</span>
-                  <span class="code-card__tag">→ 409</span>
+                  <span class="code-card__tag">CONFLICTO</span>
                 </div>
-                <pre><code class="language-java">@ResponseStatus(HttpStatus.CONFLICT)
-public class NectarInsuficienteException
-        extends RuntimeException {   // herencia (Cap. 9)
+                <pre><code class="language-java">public class NectarInsuficienteException
+        extends JardinException {   // la excepción CENTRAL
 
     public NectarInsuficienteException(
             String flor, int hay, int pedido) {
-        super("La flor " + flor + " solo tiene " + hay
-            + " ml de néctar y la abeja pidió "
-            + pedido + " ml");
+        super(TipoError.CONFLICTO,           // → 409
+              "Néctar insuficiente",          // → title
+              "NECTAR_INSUFICIENTE",          // → codigo
+              "La flor " + flor + " solo tiene " + hay
+              + " ml de néctar y la abeja pidió "
+              + pedido + " ml");              // → detail
     }
 }</code></pre>
               </div>
               <div class="hint-card hint-card--compact">
                 <span class="hint-label">El servicio no sabe de HTTP:</span>
-                <p>Lanza excepciones de Java; <code>@ResponseStatus</code> las traduce a <code>404</code>/<code>409</code>. Por eso se prueba con JUnit <strong>sin</strong> levantar Spring (<code>FlorServiceTest</code>).</p>
+                <p>Lanza excepciones de Java; el <strong>manejador central</strong> (<code>ManejadorErrores</code>) las traduce a <code>404</code>/<code>409</code>. Por eso se prueba con JUnit <strong>sin</strong> levantar Spring (<code>FlorServiceTest</code>).</p>
               </div>
             </div>
           </div>
@@ -3007,6 +3014,167 @@ public class FlorController {
         </section>
 
         <section>
+          <h3>La Excepción Central: JardinException</h3>
+          <div class="split-grid">
+            <div class="diagram-stage">
+              <svg viewBox="0 0 440 330" width="430" height="322" role="img" aria-label="Diagrama de clases: JardinException abstracta hereda de RuntimeException y tiene tipo, titulo y codigo; FlorNoEncontradaException con tipo NO_ENCONTRADO y NectarInsuficienteException con tipo CONFLICTO heredan de JardinException">
+                <g font-family="JetBrains Mono, monospace">
+                  <rect x="135" y="6" width="170" height="32" rx="8" fill="#0b1120" stroke="#b8c4e0" stroke-width="1.4"></rect>
+                  <text x="220" y="27" text-anchor="middle" fill="#b8c4e0" font-size="12.5">RuntimeException</text>
+                  <line x1="220" y1="52" x2="220" y2="70" stroke="#b8c4e0" stroke-width="1.6"></line>
+                  <path d="M212 52 L220 38 L228 52 Z" fill="#0d1117" stroke="#b8c4e0" stroke-width="1.6"></path>
+
+                  <rect x="55" y="70" width="330" height="140" rx="10" fill="#0b1120" stroke="#ffbc7d" stroke-width="2"></rect>
+                  <rect x="55" y="70" width="330" height="44" rx="10" fill="rgba(255,188,125,0.18)"></rect>
+                  <text x="220" y="87" text-anchor="middle" fill="#b8c4e0" font-size="10.5">«abstract» · la excepción CENTRAL</text>
+                  <text x="220" y="106" text-anchor="middle" fill="#f4f7fb" font-size="15" font-weight="700" font-style="italic" font-family="Poppins, sans-serif">JardinException</text>
+                  <line x1="55" y1="114" x2="385" y2="114" stroke="#ffbc7d" stroke-width="1.4"></line>
+                  <text x="67" y="134" fill="#f47a66" font-size="12">- tipo : TipoError</text>
+                  <text x="67" y="152" fill="#f47a66" font-size="12">- titulo : String</text>
+                  <text x="67" y="170" fill="#f47a66" font-size="12">- codigo : String</text>
+                  <line x1="55" y1="180" x2="385" y2="180" stroke="#ffbc7d" stroke-width="1.4"></line>
+                  <text x="67" y="200" fill="#00dbc2" font-size="11.5"># JardinException(tipo, titulo, codigo, msg)</text>
+
+                  <line x1="220" y1="224" x2="220" y2="240" stroke="#ffbc7d" stroke-width="1.6"></line>
+                  <path d="M212 224 L220 210 L228 224 Z" fill="#0d1117" stroke="#ffbc7d" stroke-width="1.6"></path>
+                  <path d="M110 256 L110 240 L330 240 L330 256" fill="none" stroke="#ffbc7d" stroke-width="1.6"></path>
+
+                  <rect x="5" y="256" width="210" height="66" rx="8" fill="#0b1120" stroke="#21b8d2" stroke-width="1.8"></rect>
+                  <text x="110" y="276" text-anchor="middle" fill="#f4f7fb" font-size="11.5" font-weight="700">FlorNoEncontrada</text>
+                  <text x="110" y="292" text-anchor="middle" fill="#f4f7fb" font-size="11.5" font-weight="700">Exception</text>
+                  <text x="110" y="312" text-anchor="middle" fill="#00dbc2" font-size="11">NO_ENCONTRADO → 404</text>
+
+                  <rect x="225" y="256" width="210" height="66" rx="8" fill="#0b1120" stroke="#21b8d2" stroke-width="1.8"></rect>
+                  <text x="330" y="276" text-anchor="middle" fill="#f4f7fb" font-size="11.5" font-weight="700">NectarInsuficiente</text>
+                  <text x="330" y="292" text-anchor="middle" fill="#f4f7fb" font-size="11.5" font-weight="700">Exception</text>
+                  <text x="330" y="312" text-anchor="middle" fill="#00dbc2" font-size="11">CONFLICTO → 409</text>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <div class="code-card code-card--compact">
+                <div class="code-card__bar">
+                  <span class="code-card__file">excepcion/JardinException.java</span>
+                  <span class="code-card__tag">abstracta</span>
+                </div>
+                <pre><code class="language-java">@Getter
+public abstract class JardinException
+        extends RuntimeException {
+    private final TipoError tipo;  // → código HTTP
+    private final String titulo;   // → "title"
+    private final String codigo;   // → "codigo"
+    protected JardinException(TipoError tipo, String titulo,
+                              String codigo, String mensaje) {
+        super(mensaje);            // → "detail"
+        this.tipo = tipo; this.titulo = titulo;
+        this.codigo = codigo;
+    }
+}
+public enum TipoError {
+    NO_ENCONTRADO, CONFLICTO, SOLICITUD_INVALIDA
+}</code></pre>
+              </div>
+              <p class="muted-note">El servicio sigue sin saber de HTTP: la excepción dice el <strong>tipo</strong> de problema (<code>CONFLICTO</code>), no el número <code>409</code>. Es <strong>herencia</strong> (Cap. 9) y una clase <strong>abstracta</strong> (Cap. 10).</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>El Manejador Central: ManejadorErrores</h3>
+          <div class="split-grid split-grid--code">
+            <div class="code-card code-card--compact code-card--tall">
+              <div class="code-card__bar">
+                <span class="code-card__file">excepcion/ManejadorErrores.java</span>
+                <span class="code-card__tag">@RestControllerAdvice</span>
+              </div>
+              <pre><code class="language-java">@RestControllerAdvice      // vigila a TODOS los controladores
+public class ManejadorErrores extends ResponseEntityExceptionHandler {
+    // 1. UN método para TODA la familia JardinException
+    @ExceptionHandler(JardinException.class)
+    public ProblemDetail errorDelJardin(JardinException ex) {
+        HttpStatus estado = switch (ex.getTipo()) {   // Cap. 5
+            case NO_ENCONTRADO -&gt; HttpStatus.NOT_FOUND;
+            case CONFLICTO -&gt; HttpStatus.CONFLICT;
+            case SOLICITUD_INVALIDA -&gt; HttpStatus.BAD_REQUEST;
+        };
+        return problema(estado, ex.getTitulo(),
+                ex.getMessage(), ex.getCodigo());
+    }
+    // 2. Los que detecta Spring: @Valid ("errores" por
+    //    campo), JSON roto, /api/flores/abc...  (@Override)
+
+    // 3. Red de seguridad: cualquier otro error → 500
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail inesperado(Exception ex) { ... }
+}</code></pre>
+            </div>
+            <div>
+              <div class="console-out"><span class="console-out__label">RESPUESTA REAL · GET /api/flores/99</span>HTTP 404
+Content-Type: application/problem+json
+{
+  "title": "Flor no encontrada",
+  "status": 404,
+  "detail": "No existe una flor con id 99",
+  "codigo": "FLOR_NO_ENCONTRADA"
+}</div>
+              <ul class="feature-list feature-list--dense feature-list--compact">
+                <li><span class="accent">Un solo lugar</span> convierte excepciones en HTTP.</li>
+                <li><span class="accent">Gana el más específico:</span> <code>Exception</code> solo atiende lo que nadie más atendió.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>¿Por qué Centralizar los Errores?</h3>
+          <div class="split-grid">
+            <div class="console-out"><span class="console-out__label">ANTES · @ResponseStatus en cada excepción</span>
+<span class="peach">GET /api/flores/99</span>
+{"timestamp":"…","status":404,"error":"Not Found",
+ "message":"No existe una flor con id 99",
+ "path":"/api/flores/99"}
+
+<span class="peach">POST /api/flores  {"nombre":"","nectarMl":-3}</span>
+{"status":400,"error":"Bad Request",
+ "message":"Validation failed for object=…",
+ "errors":[{"objectName":"florRequest",
+  "codes":["NotBlank.florRequest.nombre",…
+  … 1.300 caracteres más …
+
+<span class="peach">GET /api/flores/abc</span>
+{"message":"Failed to convert value of type
+ 'java.lang.String' to required type
+ 'java.lang.Long'…"}</div>
+            <div class="console-out"><span class="console-out__label">DESPUÉS · ManejadorErrores (respuestas reales)</span>
+<span class="accent">GET /api/flores/99</span>
+{"title":"Flor no encontrada","status":404,
+ "detail":"No existe una flor con id 99",
+ "codigo":"FLOR_NO_ENCONTRADA"}
+
+<span class="accent">POST /api/flores  {"nombre":"","nectarMl":-3}</span>
+{"title":"Datos inválidos","status":400,
+ "codigo":"DATOS_INVALIDOS",
+ "errores":{"nombre":"El nombre es obligatorio",
+   "nectarMl":"El néctar no puede ser negativo"}}
+
+<span class="accent">GET /api/flores/abc</span>
+{"title":"Parámetro inválido","status":400,
+ "detail":"El valor 'abc' no es válido para 'id'",
+ "codigo":"PARAMETRO_INVALIDO"}</div>
+          </div>
+          <div class="table-wrap">
+            <table class="table--dense">
+              <thead><tr><th></th><th><code>@ResponseStatus</code> en cada excepción</th><th>Excepción + manejador central</th></tr></thead>
+              <tbody>
+                <tr><td>Formato</td><td>distinto según el error; filtra detalles de Java</td><td><strong>uno solo</strong> (ProblemDetail) con <code>codigo</code> estable</td></tr>
+                <tr><td>Nueva excepción</td><td>otra anotación y otro formato</td><td><code>extends JardinException</code>: <strong>0 cambios</strong> en el manejador</td></tr>
+                <tr><td>Errores inesperados</td><td>traza y mensajes internos</td><td>500 genérico; la traza solo en el log</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
           <h3>Ejecutar y Probar la API</h3>
           <div class="split-grid">
             <div>
@@ -3059,15 +3227,15 @@ curl -i -X DELETE http://localhost:8080/api/flores/2</code></pre>
                 <tr><td><span class="http-badge http-badge--post">POST</span> <code>/api/flores</code> Margarita</td><td><span class="status-badge status-badge--ok">201</span></td><td><code>Location: …/api/flores/4</code> · <code>{"id":4,…,"nectarMl":15}</code></td></tr>
                 <tr><td><span class="http-badge http-badge--post">POST</span> <code>/api/flores/1/visitas</code> <code>{"ml":5}</code></td><td><span class="status-badge status-badge--ok">200</span></td><td><code>{"id":1,"nombre":"Girasol",…,"nectarMl":25}</code></td></tr>
                 <tr><td><span class="http-badge http-badge--delete">DELETE</span> <code>/api/flores/2</code></td><td><span class="status-badge status-badge--ok">204</span></td><td><em>(vacío)</em></td></tr>
-                <tr><td><span class="http-badge http-badge--get">GET</span> <code>/api/flores/99</code></td><td><span class="status-badge status-badge--client">404</span></td><td><code>"message":"No existe una flor con id 99"</code></td></tr>
-                <tr><td><span class="http-badge http-badge--post">POST</span> <code>/api/flores/2/visitas</code> <code>{"ml":10}</code></td><td><span class="status-badge status-badge--client">409</span></td><td><code>"message":"La flor Lavanda solo tiene 8 ml de néctar y la abeja pidió 10 ml"</code></td></tr>
-                <tr><td><span class="http-badge http-badge--post">POST</span> <code>/api/flores</code> <code>{"nombre":"","nectarMl":-3}</code></td><td><span class="status-badge status-badge--client">400</span></td><td><code>"El nombre es obligatorio"</code>, <code>"El néctar no puede ser negativo"</code></td></tr>
+                <tr><td><span class="http-badge http-badge--get">GET</span> <code>/api/flores/99</code></td><td><span class="status-badge status-badge--client">404</span></td><td><code>"title":"Flor no encontrada"</code> · <code>"codigo":"FLOR_NO_ENCONTRADA"</code></td></tr>
+                <tr><td><span class="http-badge http-badge--post">POST</span> <code>/api/flores/2/visitas</code> <code>{"ml":10}</code></td><td><span class="status-badge status-badge--client">409</span></td><td><code>"detail":"La flor Lavanda solo tiene 8 ml…"</code> · <code>"codigo":"NECTAR_INSUFICIENTE"</code></td></tr>
+                <tr><td><span class="http-badge http-badge--post">POST</span> <code>/api/flores</code> <code>{"nombre":"","nectarMl":-3}</code></td><td><span class="status-badge status-badge--client">400</span></td><td><code>"errores":{"nombre":"El nombre es obligatorio",…}</code></td></tr>
               </tbody>
             </table>
           </div>
           <div class="hint-card hint-card--compact">
-            <span class="hint-label">Detalle de Spring Boot 4:</span>
-            <p>Para que el JSON de error incluya <code>message</code> y oculte la traza de Java, en <code>application.yml</code> usamos <code>spring.web.error.include-message: always</code> e <code>include-stacktrace: never</code> (en Boot 3 se llamaban <code>server.error.*</code>).</p>
+            <span class="hint-label">Todos los errores, el mismo formato:</span>
+            <p>Los <code>4xx</code> salen de <code>ManejadorErrores</code> como <code>application/problem+json</code> con <code>title</code>, <code>status</code>, <code>detail</code> y <code>codigo</code>. En <code>application.yml</code> queda <code>spring.web.error.include-stacktrace: never</code> para errores fuera de los controladores (en Boot 3 era <code>server.error.*</code>).</p>
           </div>
         </section>
 
@@ -3076,7 +3244,7 @@ curl -i -X DELETE http://localhost:8080/api/flores/2</code></pre>
           <div class="split-grid">
             <ol class="step-list step-list--compact">
               <li><strong>Filtrar por color:</strong> <code>GET /api/flores?color=amarillo</code> con <code>@RequestParam(required = false)</code> y un <code>stream().filter(...)</code> (Cap. 11).</li>
-              <li><strong>Recargar néctar:</strong> <code>POST /api/flores/{id}/recargas</code> con <code>{"ml": 10}</code>; regla: una flor no puede superar 50 ml (<code>409</code>).</li>
+              <li><strong>Recargar néctar:</strong> <code>POST /api/flores/{id}/recargas</code> con <code>{"ml": 10}</code>; regla: una flor no puede superar 50 ml. Crea <code>FlorLlenaException extends JardinException</code> (<code>CONFLICTO</code>): el manejador central ya la convierte en <code>409</code>.</li>
               <li><strong>Contar visitas:</strong> agrega <code>visitas</code> al record <code>Flor</code> y súmale 1 en cada visita exitosa.</li>
               <li><strong>Nuevo recurso:</strong> crea <code>/api/abejas</code> (<code>Abeja</code>: id, nombre, colmena) con su controlador, servicio y repositorio en memoria.</li>
               <li><strong>Prueba unitaria:</strong> en <code>FlorServiceTest</code> verifica que <code>eliminar(99L)</code> lanza <code>FlorNoEncontradaException</code>.</li>
@@ -3095,7 +3263,7 @@ public List&lt;Flor&gt; listar(
               </div>
               <div class="hint-card hint-card--compact">
                 <span class="hint-label">Lo que viene:</span>
-                <p>Reemplazar <code>FlorRepositoryEnMemoria</code> por una base de datos con <strong>Spring Data JPA</strong>: otra implementación del mismo contrato. El controlador y el servicio <strong>no cambian</strong>.</p>
+                <p>Reemplazar <code>FlorRepositoryEnMemoria</code> por una base de datos con <strong>Spring Data JPA</strong> (H2 y luego PostgreSQL): mismas rutas y mismo JSON, las abejas no lo notan. En <a href="spring-datos.html">Spring Boot con Bases de Datos</a>.</p>
               </div>
             </div>
           </div>

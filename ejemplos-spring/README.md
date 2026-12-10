@@ -1,4 +1,13 @@
-# Ejemplos Spring Boot · API REST del Jardín (en memoria)
+# Ejemplos Spring Boot · API REST del Jardín
+
+| Proyecto | Presentación | Datos |
+| :--- | :--- | :--- |
+| [`jardin-api`](jardin-api) | `spring-boot.html` | En memoria (`ConcurrentHashMap`) — este README |
+| [`jardin-db`](jardin-db/README.md) | `spring-datos.html` | **Spring Data JPA**: H2 → PostgreSQL, relaciones (`@ManyToOne`, `@OneToMany`, `@ManyToMany`), mappers con MapStruct, orden y paginación, errores con `ProblemDetail`, contraseñas en `.env` |
+
+---
+
+## jardin-api (en memoria)
 
 Proyecto que acompaña la presentación **`spring-boot.html`**. Es una API REST pequeña, **sin base de datos** (los datos viven en un `ConcurrentHashMap` en la RAM), construida con la analogía de la clase:
 
@@ -42,11 +51,16 @@ jardin-api/
     │   ├── modelo/Flor                  ← record del dominio
     │   ├── dto/FlorRequest, VisitaRequest ← lo que envía el cliente (+ validaciones)
     │   ├── config/JardinProperties      ← record con @ConfigurationProperties (lee jardin.* del YAML)
-    │   └── excepcion/…                  ← 404 y 409 con @ResponseStatus
+    │   └── excepcion/                   ← manejo CENTRAL de errores:
+    │       ├── JardinException          ←   la excepción central (abstracta): tipo · titulo · codigo
+    │       ├── TipoError                ←   NO_ENCONTRADO · CONFLICTO · SOLICITUD_INVALIDA
+    │       ├── FlorNoEncontradaException, NectarInsuficienteException ← sus hijas (404 y 409)
+    │       └── ManejadorErrores         ←   @RestControllerAdvice: TODAS las excepciones → ProblemDetail
     ├── main/resources/application.yml      ← configuración: puerto, errores, logs y flores iniciales
     ├── main/resources/application-dev.yml  ← perfil dev: logs DEBUG y 5 flores iniciales
     └── test/java/com/curso/jardin/
         ├── servicio/FlorServiceTest     ← pruebas unitarias de las reglas de negocio
+        ├── excepcion/ManejadorErroresTest ← @WebMvcTest: cada error como ProblemDetail con "codigo"
         └── ejemplos/                    ← ejemplos ejecutables de la presentación (Módulo 5)
             ├── FlorRequestClasica       ← el DTO escrito como clase a mano (~50 líneas)
             ├── Abeja                    ← clase mutable con Lombok: @Data, @Builder...
@@ -76,7 +90,7 @@ jardin-api/
 ```bash
 cd ejemplos-spring/jardin-api
 ./gradlew bootRun            # Windows: gradlew.bat bootRun
-./gradlew test               # ejecuta las 14 pruebas
+./gradlew test               # ejecuta las 20 pruebas
 ./gradlew bootJar            # genera build/libs/jardin-api-0.0.1-SNAPSHOT.jar
 ```
 
@@ -91,6 +105,25 @@ cd ejemplos-spring/jardin-api
 ### Configuración (`application.yml`)
 Todo lo que puede cambiar sin recompilar vive en `src/main/resources/application.yml`: nombre de la app, puerto, formato de errores, niveles de log y las **flores iniciales** del jardín (`jardin.flores-iniciales`), que lee el record `config/JardinProperties`. El perfil `dev` sobrescribe los logs y siembra 5 flores en lugar de 3.
 
+### Manejo central de errores
+
+Ninguna excepción lleva `@ResponseStatus`. Todas heredan de la **excepción central** `JardinException` (con un `TipoError`, un título y un código) y las atiende **un solo** `@ExceptionHandler` en `excepcion/ManejadorErrores` (`@RestControllerAdvice`). Todos los errores salen con el mismo formato `ProblemDetail` (`application/problem+json`):
+
+```json
+{"title":"Flor no encontrada","status":404,"detail":"No existe una flor con id 99","codigo":"FLOR_NO_ENCONTRADA"}
+```
+
+| Situación | `codigo` | HTTP |
+| :--- | :--- | :--- |
+| Flor inexistente | `FLOR_NO_ENCONTRADA` | 404 |
+| Más néctar del disponible | `NECTAR_INSUFICIENTE` | 409 |
+| `@Valid` falló (+ `"errores": {campo: mensaje}`) | `DATOS_INVALIDOS` | 400 |
+| JSON mal escrito | `JSON_MAL_FORMADO` | 400 |
+| `/api/flores/abc` | `PARAMETRO_INVALIDO` | 400 |
+| Cualquier error inesperado (la traza queda solo en el log) | `ERROR_INTERNO` | 500 |
+
+Para una regla nueva basta con crear `class MiException extends JardinException` con su `TipoError`: el manejador ya la atiende.
+
 ### Probar con curl
 ```bash
 curl http://localhost:8080/api/flores
@@ -103,4 +136,4 @@ curl -X POST http://localhost:8080/api/flores/1/visitas \
 curl -X DELETE http://localhost:8080/api/flores/2
 ```
 
-> **Recuerda:** los datos están en memoria. Al reiniciar la aplicación el jardín vuelve a tener solo las flores de `application.yml`: Girasol (30 ml), Lavanda (8 ml) y Rosa (20 ml). En la siguiente unidad cambiaremos `FlorRepositoryEnMemoria` por una base de datos **sin tocar** el servicio ni el controlador.
+> **Recuerda:** los datos están en memoria. Al reiniciar la aplicación el jardín vuelve a tener solo las flores de `application.yml`: Girasol (30 ml), Lavanda (8 ml) y Rosa (20 ml). En [`jardin-db`](jardin-db/README.md) cambiamos `FlorRepositoryEnMemoria` por una base de datos con Spring Data JPA (mismas rutas y mismo JSON) y reemplazamos los `@ResponseStatus` por un manejador global de errores.

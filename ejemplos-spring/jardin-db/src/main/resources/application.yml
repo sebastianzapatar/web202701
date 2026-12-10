@@ -1,0 +1,81 @@
+# =====================================================================
+# application.yml · Configuración COMÚN de jardin-db (vale para H2 y PostgreSQL)
+#
+# Lo propio de cada base de datos vive en su PERFIL:
+#   application-h2.yml        → PASO 1: H2 en memoria (perfil por defecto)
+#   application-postgres.yml  → PASO 2: PostgreSQL con usuario y contraseña desde .env
+#
+# REGLA DE ORO: en este archivo NUNCA va una contraseña real.
+# Este archivo SÍ se sube a GitHub; las contraseñas viven en .env, que NO se sube.
+# =====================================================================
+
+spring:
+  application:
+    name: jardin-db
+
+  # Lee el archivo .env de la carpeta del proyecto como si fuera un .properties.
+  #   optional: → si .env no existe, la app arranca igual (con H2 no hace falta).
+  #   [.properties] → le dice a Spring en qué formato está (CLAVE=valor).
+  # Así ${DB_PASSWORD} se puede resolver desde .env, sin escribir la contraseña aquí.
+  config:
+    import: optional:file:.env[.properties]
+
+  # Si no activas ningún perfil, se usa "h2".
+  # Para PostgreSQL:  ./gradlew bootRun --args='--spring.profiles.active=postgres'
+  profiles:
+    default: h2
+
+  data:
+    web:
+      pageable:
+        # Protección: aunque el cliente pida ?size=100000, nunca se devuelven más de 50 por página
+        max-page-size: 50
+
+  jpa:
+    # No mantener abierta la conexión a la BD mientras se escribe el JSON de la respuesta.
+    # (Spring Boot avisa con un WARN si no lo decides tú; false es la opción recomendada.)
+    open-in-view: false
+
+  # Los errores de NUESTROS controladores los responde error/ManejadorErrores (ProblemDetail).
+  # Esto cubre solo los errores que ocurren FUERA de los controladores:
+  web:
+    error:
+      include-stacktrace: never     # nunca enviar la traza de Java al cliente
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+
+# ===== Datos con los que se siembra la base de datos la PRIMERA vez (config/SembradorJardin) =====
+# 2 jardines (8 flores) y 3 abejas. Cambia, agrega o quita datos aquí y reinicia (con H2).
+#   jardines → @OneToMany: cada jardín con SUS flores
+#   abejas   → @ManyToMany: cada abeja con los NOMBRES de sus flores favoritas
+siembra:
+  jardines:
+    - nombre: Jardín Botánico
+      ubicacion: Medellín
+      flores:
+        - { nombre: Girasol,  color: amarillo, nectar-ml: 30 }
+        - { nombre: Lavanda,  color: morado,   nectar-ml: 8 }
+        - { nombre: Rosa,     color: rojo,     nectar-ml: 20 }
+        - { nombre: Orquídea, color: blanco,   nectar-ml: 12 }
+        - { nombre: Tulipán,  color: naranja,  nectar-ml: 15 }
+    - nombre: Huerta Escolar
+      ubicacion: Envigado
+      flores:
+        - { nombre: Diente de león, color: amarillo, nectar-ml: 6 }
+        - { nombre: Jazmín,         color: blanco,   nectar-ml: 18 }
+        - { nombre: Hortensia,      color: azul,     nectar-ml: 25 }
+  abejas:
+    - nombre: Melisa
+      colmena: Norte
+      flores-favoritas: [Girasol, Lavanda, Jazmín]
+    - nombre: Zumbo
+      colmena: Norte
+      flores-favoritas: [Girasol, Rosa]
+    - nombre: Polen
+      colmena: Sur
+      flores-favoritas: [Hortensia]

@@ -1,18 +1,14 @@
 package com.curso.jardin.excepcion;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
-
 /**
- * Se lanza cuando la abeja pide una flor que no existe.
- *
- * Hereda de RuntimeException (Cap. 9: herencia) y @ResponseStatus le indica a Spring
- * que, si esta excepción escapa del controlador, responda 404 Not Found.
+ * La abeja pidió una flor que no existe.
+ * Ya NO lleva @ResponseStatus: hereda de JardinException y el ManejadorErrores
+ * la convierte en 404 porque su tipo es NO_ENCONTRADO.
  */
-@ResponseStatus(HttpStatus.NOT_FOUND)
-public class FlorNoEncontradaException extends RuntimeException {
+public class FlorNoEncontradaException extends JardinException {
 
     public FlorNoEncontradaException(Long id) {
-        super("No existe una flor con id " + id); // llama al constructor de la superclase
+        super(TipoError.NO_ENCONTRADO, "Flor no encontrada", "FLOR_NO_ENCONTRADA",
+                "No existe una flor con id " + id);
     }
 }

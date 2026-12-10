@@ -1,0 +1,31 @@
+# =====================================================================
+# application-postgres.yml · PASO 2: PostgreSQL
+# Se activa con:  ./gradlew bootRun --args='--spring.profiles.active=postgres'
+#            o en IntelliJ: Run → Edit Configurations → Active profiles: postgres
+#
+# Fíjate: NO hay ninguna contraseña escrita. Solo "huecos" ${...} que Spring llena,
+# en este orden de prioridad (gana el primero que encuentre):
+#   1. Argumentos de línea de comandos   --spring.datasource.password=...
+#   2. Variables de ENTORNO del sistema  DB_PASSWORD=...   (así se hace en producción)
+#   3. El archivo .env                   (importado en application.yml; solo en tu equipo)
+#   4. El valor por defecto después de ":"  ${DB_URL:valor-por-defecto}
+# =====================================================================
+
+spring:
+  datasource:
+    # La URL no es secreta: le damos un valor por defecto (localhost, puerto 5432, BD "jardin").
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jardin}
+    # Usuario y contraseña SIN valor por defecto: mejor fallar que usar una clave inventada.
+    # Si .env no existe (o le falta la variable), Spring deja el texto TAL CUAL y la app
+    # no arranca con este error:
+    #   FATAL: password authentication failed for user "${DB_USERNAME}"
+    # Ver ${...} literal en un error = Spring no encontró la variable → revisa tu .env.
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      # update → crea las tablas que falten y agrega columnas nuevas, SIN borrar datos.
+      # En producción se usa "validate" + migraciones versionadas (Flyway o Liquibase).
+      ddl-auto: update
+    show-sql: false
